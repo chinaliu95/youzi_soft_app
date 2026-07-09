@@ -20,6 +20,17 @@ python -m http.server 4177 --bind 127.0.0.1
 http://127.0.0.1:4177/index.html
 ```
 
+## Docker 部署
+
+正式服务器推荐使用 Docker：
+
+```bash
+docker compose up -d --build
+curl http://127.0.0.1:8008/api/health
+```
+
+GitHub 自动部署见 `docs/youzi-github-docker-deploy.md`。
+
 ## 结构
 
 - `index.html`：页面目录和手机预览壳。

@@ -1,0 +1,78 @@
+# 柚子 GitHub + Docker 自动部署
+
+目标：以后代码推送到 GitHub `main` 后，由 GitHub Actions 自动同步到宝塔服务器并重建 Docker 服务。
+
+## 服务器准备
+
+1. 宝塔服务器安装 Docker 与 Docker Compose。
+2. 项目目录建议：
+
+```bash
+mkdir -p /www/wwwroot/youzi_soft_app/server/storage/uploads
+```
+
+3. 在服务器创建 `/www/wwwroot/youzi_soft_app/server/.env`。这个文件不要提交到 GitHub。
+
+```env
+YOUZI_ENV=production
+YOUZI_DATABASE_URL=sqlite:///./youzi.db
+YOUZI_SECRET_KEY=换成长随机字符串
+YOUZI_ENCRYPTION_KEY=
+YOUZI_ALLOWED_ORIGINS=https://cc.tutuaiyouzi.dpdns.org
+YOUZI_UPLOAD_DIR=storage/uploads
+YOUZI_MAX_UPLOAD_MB=30
+YOUZI_ADMIN_EMAIL=你的后台账号
+YOUZI_ADMIN_PASSWORD=你的后台强密码
+```
+
+## GitHub Secrets
+
+在 GitHub 仓库 `Settings -> Secrets and variables -> Actions -> New repository secret` 添加：
+
+- `BT_HOST`: 服务器 IP 或域名
+- `BT_USER`: SSH 用户，例如 `root`
+- `BT_PORT`: SSH 端口，默认可填 `22`
+- `BT_SSH_KEY`: 可登录服务器的 SSH 私钥内容
+- `BT_APP_DIR`: `/www/wwwroot/youzi_soft_app`
+
+## 部署行为
+
+每次 push 到 `main`：
+
+1. GitHub Actions 检查 Python 与前端 JS 语法。
+2. Deploy 工作流通过 SSH 连接服务器。
+3. 使用 `rsync` 同步代码，但保留服务器上的：
+   - `server/.env`
+   - `server/storage/uploads/`
+   - `server/youzi.db`
+4. 执行：
+
+```bash
+docker compose up -d --build
+```
+
+5. 验证：
+
+```bash
+curl http://127.0.0.1:8008/api/health
+```
+
+## 宝塔 Nginx
+
+站点反向代理到：
+
+```text
+http://127.0.0.1:8008
+```
+
+健康检查地址：
+
+```text
+https://cc.tutuaiyouzi.dpdns.org/api/health
+```
+
+H5 地址：
+
+```text
+https://cc.tutuaiyouzi.dpdns.org/h5/index.html
+```

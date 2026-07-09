@@ -68,6 +68,8 @@ base64 -w0 ~/.ssh/youzi_github_actions
 docker compose up -d --build
 ```
 
+如果服务器没有 Docker，部署脚本会先用 Docker 官方安装脚本安装 Docker Engine，并启动 Docker 服务。
+
 6. 验证：
 
 ```bash

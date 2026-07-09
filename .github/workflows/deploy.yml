@@ -87,6 +87,30 @@ jobs:
             set -e
             cd '$BT_APP_DIR'
             test -f server/.env
+            if ! command -v docker >/dev/null 2>&1; then
+              echo 'Docker not found. Installing Docker Engine...'
+              if ! command -v curl >/dev/null 2>&1; then
+                if command -v dnf >/dev/null 2>&1; then
+                  dnf install -y curl
+                elif command -v yum >/dev/null 2>&1; then
+                  yum install -y curl
+                elif command -v apt-get >/dev/null 2>&1; then
+                  apt-get update && apt-get install -y curl ca-certificates
+                else
+                  echo 'No supported package manager found to install curl.'
+                  exit 1
+                fi
+              fi
+              curl -fsSL https://get.docker.com -o /tmp/get-docker.sh
+              sh /tmp/get-docker.sh
+            fi
+            if command -v systemctl >/dev/null 2>&1; then
+              systemctl enable --now docker
+            else
+              service docker start || true
+            fi
+            docker --version
+            docker compose version
             docker compose up -d --build
             docker compose ps
             python3 -c \"import json, urllib.request; data=urllib.request.urlopen('http://127.0.0.1:8008/api/health', timeout=15).read().decode(); print(data); assert json.loads(data)['status'] == 'ok'\"

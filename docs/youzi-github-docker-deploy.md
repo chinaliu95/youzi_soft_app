@@ -40,7 +40,16 @@ MYSQL_PASSWORD=换成数据库密码
 - `BT_USER`: SSH 用户，例如 `root`
 - `BT_PORT`: SSH 端口，默认可填 `22`
 - `BT_SSH_KEY`: 可登录服务器的 SSH 私钥内容
+- `BT_SSH_KEY_B64`: 可选，推荐。私钥 base64 单行内容；配置后优先使用它，避免多行私钥复制损坏
 - `BT_APP_DIR`: `/www/wwwroot/youzi_soft_app`
+
+推荐用单行 base64 方式填写 `BT_SSH_KEY_B64`：
+
+```bash
+base64 -w0 ~/.ssh/youzi_github_actions
+```
+
+把输出的一整行填到 GitHub Secret `BT_SSH_KEY_B64`。
 
 ## 部署行为
 

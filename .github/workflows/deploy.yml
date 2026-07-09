@@ -19,14 +19,15 @@ jobs:
         id: preflight
         env:
           BT_SSH_KEY: ${{ secrets.BT_SSH_KEY }}
+          BT_SSH_KEY_B64: ${{ secrets.BT_SSH_KEY_B64 }}
           BT_HOST: ${{ secrets.BT_HOST }}
           BT_USER: ${{ secrets.BT_USER }}
         run: |
-          if [ -n "$BT_SSH_KEY" ] && [ -n "$BT_HOST" ] && [ -n "$BT_USER" ]; then
+          if { [ -n "$BT_SSH_KEY" ] || [ -n "$BT_SSH_KEY_B64" ]; } && [ -n "$BT_HOST" ] && [ -n "$BT_USER" ]; then
             echo "ready=true" >> "$GITHUB_OUTPUT"
           else
             echo "ready=false" >> "$GITHUB_OUTPUT"
-            echo "Deploy skipped: set BT_HOST, BT_USER and BT_SSH_KEY repository secrets first."
+            echo "Deploy skipped: set BT_HOST, BT_USER and BT_SSH_KEY or BT_SSH_KEY_B64 repository secrets first."
           fi
 
       - name: Install rsync
@@ -37,14 +38,19 @@ jobs:
         if: steps.preflight.outputs.ready == 'true'
         env:
           BT_SSH_KEY: ${{ secrets.BT_SSH_KEY }}
+          BT_SSH_KEY_B64: ${{ secrets.BT_SSH_KEY_B64 }}
           BT_HOST: ${{ secrets.BT_HOST }}
           BT_PORT: ${{ secrets.BT_PORT || '22' }}
         run: |
-          test -n "$BT_SSH_KEY"
           test -n "$BT_HOST"
           mkdir -p ~/.ssh
-          printf '%s\n' "$BT_SSH_KEY" > ~/.ssh/id_ed25519
+          if [ -n "$BT_SSH_KEY_B64" ]; then
+            printf '%s' "$BT_SSH_KEY_B64" | base64 -d > ~/.ssh/id_ed25519
+          else
+            printf '%s\n' "$BT_SSH_KEY" > ~/.ssh/id_ed25519
+          fi
           chmod 600 ~/.ssh/id_ed25519
+          ssh-keygen -y -f ~/.ssh/id_ed25519 > /dev/null
           ssh-keyscan -p "$BT_PORT" "$BT_HOST" >> ~/.ssh/known_hosts
 
       - name: Sync code to server

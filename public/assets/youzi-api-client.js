@@ -7,7 +7,7 @@
 
   async function request(path, options = {}) {
     if (isStaticPreview) {
-      throw new Error("本地预览未连接云端模型");
+      throw new Error("模型服务暂时不可用");
     }
     const headers = new Headers(options.headers || {});
     if (options.body && !(options.body instanceof FormData) && !headers.has("Content-Type")) {

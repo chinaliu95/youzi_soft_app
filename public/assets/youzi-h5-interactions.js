@@ -1,5 +1,5 @@
 (function () {
-  const appVersion = "20260709b";
+  const appVersion = "20260709e";
   const routeMap = {
     workbench: "_36",
     assistant: "ai_4",
@@ -60,6 +60,19 @@
     [/^叠叠消挑战$|^小憩一下$|^解压小游戏$/, routeMap.game]
   ];
 
+  const phraseRoutes = [
+    ["拍发票", routeMap.invoiceCamera],
+    ["拍照上传", routeMap.invoiceCamera],
+    ["发票识别", routeMap.invoiceCamera],
+    ["上传资料", routeMap.upload],
+    ["AI识别", routeMap.ocr],
+    ["图片识别", routeMap.ocr],
+    ["智能分析", routeMap.ocr],
+    ["流水识别", routeMap.ocr],
+    ["老板汇报", routeMap.bossReport],
+    ["资产配置建议", routeMap.plan]
+  ];
+
   const iconRoutes = {
     home: routeMap.workbench,
     home_app_logo: routeMap.workbench,
@@ -87,6 +100,32 @@
     edit_note: routeMap.entry,
     assignment: routeMap.taskDetail
   };
+
+  const iconLabels = {
+    add_circle: "上传资料",
+    arrow_back: "返回",
+    arrow_forward_ios: "打开详情",
+    close: "关闭",
+    content_copy: "复制",
+    download: "下载",
+    history: "识别记录",
+    menu: "菜单",
+    mic: "语音输入",
+    notifications: "消息中心",
+    notifications_active: "消息中心",
+    person: "我的",
+    picture_as_pdf: "导出 PDF",
+    search: "搜索",
+    send: "发送消息",
+    settings: "设置",
+    share: "分享",
+    upload_file: "上传文件"
+  };
+
+  const immersiveToolFolders = new Set([
+    routeMap.invoiceCamera,
+    routeMap.ocr
+  ]);
 
   const genericButtonIgnore = /^(|[0-9]+|[+\-*/×÷=.%]+|C|AC|CE|⌫|退格|标准|科学|财税|全部任务|待收集资料|待确认发票|待完成)$/;
 
@@ -132,8 +171,22 @@
     for (const [pattern, folder] of actionRoutes) {
       if (pattern.test(label)) return folder;
     }
+    for (const [phrase, folder] of phraseRoutes) {
+      if (label.includes(phrase)) return folder;
+    }
     if (icon && iconRoutes[icon]) return iconRoutes[icon];
     return "";
+  }
+
+  function normalizeMaterialIcons() {
+    document.querySelectorAll(".material-symbols-outlined").forEach((icon) => {
+      const name = (icon.textContent || "").trim();
+      const control = icon.closest("button, a, [role='button']");
+      if (control && !chineseLabel(control) && !control.getAttribute("aria-label")) {
+        control.setAttribute("aria-label", iconLabels[name] || "打开功能");
+      }
+      icon.setAttribute("aria-hidden", "true");
+    });
   }
 
   function explicitRoute(element) {
@@ -376,9 +429,14 @@
     } catch (error) {
       if (status) status.textContent = "本地待上传";
       if (progress) progress.style.width = "28%";
-      showToast(error.message && /authenticated|登录|401/i.test(error.message)
-        ? "请先登录后再上传，文件还没有发送。"
-        : `上传没有完成：${error.message || "请稍后重试"}`);
+      const message = error.message || "";
+      if (/authenticated|登录|401/i.test(message)) {
+        showToast("请先登录后再上传，文件还没有发送。");
+      } else if (/模型服务|API 客户端|Failed to fetch|NetworkError/i.test(message)) {
+        showToast("图片已选好，稍后可继续识别。");
+      } else {
+        showToast("上传没有完成，请稍后重试。");
+      }
     }
   }
 
@@ -847,6 +905,7 @@
 
   function installUnifiedTabBar() {
     const folder = currentFolder();
+    if (immersiveToolFolders.has(folder)) return;
     if (folder.startsWith("admin_") || folder === "_44" || folder === "_11" || folder === "_2" || folder === "_54") return;
     if (document.querySelector(".youzi-global-tabbar")) return;
 
@@ -1055,6 +1114,7 @@
   function init() {
     installToast();
     ensureApiClient().catch(() => {});
+    normalizeMaterialIcons();
     bindDeviceInputs();
     bindNavigation();
     bindAssistantChat();
@@ -1067,6 +1127,7 @@
     bindUtilityActions();
     bindGenericFeedback();
     installUnifiedTabBar();
+    normalizeMaterialIcons();
   }
 
   if (document.readyState === "loading") {

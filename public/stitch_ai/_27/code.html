@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 
 <html class="light" lang="zh-CN"><head>
 <meta charset="utf-8"/>
@@ -376,16 +376,17 @@
             });
         });
 
-        // Simple switch logic
         const toggle = document.querySelector('input[type="checkbox"]');
         toggle.addEventListener('change', (e) => {
-            console.log('Accounting alert enabled:', e.target.checked);
+            const label = toggle.closest('label') || toggle.parentElement;
+            if (label) {
+                label.dataset.enabled = e.target.checked ? 'true' : 'false';
+            }
         });
     </script>
   <script src="../../assets/youzi-motion.js?v=20260707"></script>
-  <script src="../../assets/youzi-h5-interactions.js?v=20260709b"></script>
+  <script src="../../assets/youzi-h5-interactions.js?v=20260709e"></script>
 </body></html>
-
 
 
 

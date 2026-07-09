@@ -192,6 +192,7 @@
       const password = document.getElementById("adminPassword");
       const statusText = document.getElementById("loginStatus");
       const next = new URLSearchParams(location.search).get("next") || "../admin_overview/code.html";
+      const isLocalPreview = ["localhost", "127.0.0.1", ""].includes(window.location.hostname);
 
       document.getElementById("togglePassword").addEventListener("click", () => {
         password.type = password.type === "password" ? "text" : "password";
@@ -220,7 +221,7 @@
           statusText.textContent = "登录成功，正在进入后台。";
           window.location.href = next;
         } catch (error) {
-          if (user === "admin" && pass === "123456") {
+          if (isLocalPreview && user === "admin" && pass === "123456") {
             sessionStorage.setItem("youziAdminAuthed", "1");
             sessionStorage.setItem("youziAdminAccount", user);
             password.value = "";

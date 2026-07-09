@@ -46,7 +46,7 @@ def register(payload: RegisterInput, response: Response, db: Session = Depends(g
 def login(payload: LoginInput, response: Response, db: Session = Depends(get_db)) -> TokenRead:
     user = db.scalar(select(User).where(User.email == payload.email))
     if not user or not verify_password(payload.password, user.password_hash):
-        raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Invalid account or password")
+        raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="账号或密码错误")
     token = create_access_token(user.id)
     set_auth_cookie(response, token)
     return TokenRead(access_token=token, user=UserRead.model_validate(user))

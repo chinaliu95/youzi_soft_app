@@ -7,7 +7,7 @@ from sqlalchemy import select
 
 from app.core.config import get_settings
 from app.core.database import Base, SessionLocal, engine
-from app.core.security import hash_password
+from app.core.security import hash_password, verify_password
 from app.models import User
 from app.routers import admin, ai_chat, ai_jobs, auth, companies, documents, health, integrations, tasks
 
@@ -44,16 +44,31 @@ def startup() -> None:
 def seed_admin() -> None:
     db = SessionLocal()
     try:
-        exists = db.scalar(select(User).where(User.email == settings.admin_email))
-        if exists:
+        admin_user = db.scalar(select(User).where(User.email == settings.admin_email))
+        if admin_user:
+            changed = False
+            if admin_user.role != "admin":
+                admin_user.role = "admin"
+                changed = True
+            if not admin_user.is_active:
+                admin_user.is_active = True
+                changed = True
+            if admin_user.display_name != "平台管理员":
+                admin_user.display_name = "平台管理员"
+                changed = True
+            if not verify_password(settings.admin_password, admin_user.password_hash):
+                admin_user.password_hash = hash_password(settings.admin_password)
+                changed = True
+            if changed:
+                db.commit()
             return
-        admin_user = User(
+        new_admin = User(
             email=settings.admin_email,
             display_name="平台管理员",
             password_hash=hash_password(settings.admin_password),
             role="admin",
         )
-        db.add(admin_user)
+        db.add(new_admin)
         db.commit()
     finally:
         db.close()

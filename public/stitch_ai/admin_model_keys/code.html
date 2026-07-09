@@ -1070,71 +1070,71 @@
           </div>
 
           <div class="integration-grid" id="integrationGrid">
-            <button class="integration-card active" data-category="ai" data-module="AI 模型网关" data-provider="OpenAI 兼容接口" data-keyalias="生产环境主密钥" data-endpoint="https://api.example.com/v1" type="button">
+            <button class="integration-card active" data-category="ai" data-module="AI 模型网关" data-provider="OpenAI 兼容接口" data-keyalias="生产环境主密钥" data-endpoint="https://api.openai.com/v1" type="button">
               <div class="integration-head"><span class="integration-icon material-symbols-outlined">smart_toy</span><span class="provider-chip">已配置</span></div>
               <strong>AI 模型网关</strong>
               <p>助手问答、月报、风险解释、老板汇报、凭证草稿。</p>
               <div class="integration-foot"><span class="health-dot"></span><span class="row-sub">99% / 生产</span></div>
             </button>
 
-            <button class="integration-card" data-category="document" data-module="OCR 文档识别" data-provider="OCR 服务商 / 自建引擎" data-keyalias="OCR 生产密钥" data-endpoint="https://ocr.example.com/v1" type="button">
+            <button class="integration-card" data-category="document" data-module="OCR 文档识别" data-provider="OCR 服务商 / 自建引擎" data-keyalias="OCR 生产密钥" data-endpoint="" type="button">
               <div class="integration-head"><span class="integration-icon material-symbols-outlined">document_scanner</span><span class="provider-chip">已配置</span></div>
               <strong>OCR 文档识别</strong>
               <p>发票拍照、资料上传、图片转文字、PDF 版面还原。</p>
               <div class="integration-foot"><span class="health-dot"></span><span class="row-sub">96% / 生产</span></div>
             </button>
 
-            <button class="integration-card" data-category="business" data-module="电子发票查验" data-provider="发票查验 API" data-keyalias="发票查验密钥" data-endpoint="https://invoice.example.com/v1" type="button">
+            <button class="integration-card" data-category="business" data-module="电子发票查验" data-provider="发票查验 API" data-keyalias="发票查验密钥" data-endpoint="" type="button">
               <div class="integration-head"><span class="integration-icon material-symbols-outlined">receipt_long</span><span class="provider-chip">待配置</span></div>
               <strong>电子发票查验</strong>
               <p>真伪查验、重复票、抬头税号、金额税额一致性。</p>
-              <div class="integration-foot"><span class="health-dot warn"></span><span class="row-sub">沙箱 / 待 Key</span></div>
+              <div class="integration-foot"><span class="health-dot warn"></span><span class="row-sub">测试 / 待 Key</span></div>
             </button>
 
-            <button class="integration-card" data-category="document" data-module="银行流水解析" data-provider="银行流水适配器" data-keyalias="流水解析密钥" data-endpoint="https://bankflow.example.com/v1" type="button">
+            <button class="integration-card" data-category="document" data-module="银行流水解析" data-provider="银行流水适配器" data-keyalias="流水解析密钥" data-endpoint="" type="button">
               <div class="integration-head"><span class="integration-icon material-symbols-outlined">account_balance</span><span class="provider-chip">已配置</span></div>
               <strong>银行流水解析</strong>
               <p>流水导入、交易分类、票据匹配、异常交易提示。</p>
               <div class="integration-foot"><span class="health-dot"></span><span class="row-sub">97% / 生产</span></div>
             </button>
 
-            <button class="integration-card" data-category="infra" data-module="短信通知" data-provider="短信服务商" data-keyalias="短信模板密钥" data-endpoint="https://sms.example.com/v1" type="button">
+            <button class="integration-card" data-category="infra" data-module="短信通知" data-provider="短信服务商" data-keyalias="短信模板密钥" data-endpoint="" type="button">
               <div class="integration-head"><span class="integration-icon material-symbols-outlined">sms</span><span class="provider-chip">待配置</span></div>
               <strong>短信通知</strong>
               <p>验证码、税期提醒、材料补传、导出完成通知。</p>
               <div class="integration-foot"><span class="health-dot warn"></span><span class="row-sub">待模板</span></div>
             </button>
 
-            <button class="integration-card" data-category="infra" data-module="对象存储" data-provider="S3 / OSS / COS 兼容" data-keyalias="文件存储密钥" data-endpoint="https://storage.example.com" type="button">
+            <button class="integration-card" data-category="infra" data-module="对象存储" data-provider="S3 / OSS / COS 兼容" data-keyalias="文件存储密钥" data-endpoint="" type="button">
               <div class="integration-head"><span class="integration-icon material-symbols-outlined">cloud_upload</span><span class="provider-chip">已配置</span></div>
               <strong>对象存储</strong>
               <p>票据图片、PDF、Word、导出文件、临时预览链接。</p>
               <div class="integration-foot"><span class="health-dot"></span><span class="row-sub">99% / 加密桶</span></div>
             </button>
 
-            <button class="integration-card" data-category="document" data-module="PDF/Word 导出" data-provider="本地优先 / 导出服务" data-keyalias="导出服务 Token" data-endpoint="https://export.example.com/v1" type="button">
+            <button class="integration-card" data-category="document" data-module="PDF/Word 导出" data-provider="本地优先 / 导出服务" data-keyalias="导出服务 Token" data-endpoint="" type="button">
               <div class="integration-head"><span class="integration-icon material-symbols-outlined">picture_as_pdf</span><span class="provider-chip">本地优先</span></div>
               <strong>PDF/Word 导出</strong>
               <p>月报、模板详情、老板汇报、OCR 识别结果导出。</p>
               <div class="integration-foot"><span class="health-dot"></span><span class="row-sub">本地 + API</span></div>
             </button>
 
-            <button class="integration-card" data-category="business" data-module="工商企业信息" data-provider="企业信息 API" data-keyalias="企业信息密钥" data-endpoint="https://company.example.com/v1" type="button">
+            <button class="integration-card" data-category="business" data-module="工商企业信息" data-provider="企业信息 API" data-keyalias="企业信息密钥" data-endpoint="" type="button">
               <div class="integration-head"><span class="integration-icon material-symbols-outlined">domain_verification</span><span class="provider-chip">可选</span></div>
               <strong>工商企业信息</strong>
               <p>公司主体、统一社会信用代码、地址电话、经营状态。</p>
               <div class="integration-foot"><span class="health-dot warn"></span><span class="row-sub">灰度</span></div>
             </button>
 
-            <button class="integration-card" data-category="business" data-module="汇率与税期日历" data-provider="汇率/日历 API" data-keyalias="汇率税期密钥" data-endpoint="https://calendar.example.com/v1" type="button">
+            <button class="integration-card" data-category="business" data-module="汇率与税期日历" data-provider="汇率/日历 API" data-keyalias="汇率税期密钥" data-endpoint="" type="button">
               <div class="integration-head"><span class="integration-icon material-symbols-outlined">event_available</span><span class="provider-chip">已配置</span></div>
               <strong>汇率与税期日历</strong>
               <p>跨币种换算、申报截止日、地区节假日顺延提醒。</p>
               <div class="integration-foot"><span class="health-dot"></span><span class="row-sub">每日同步</span></div>
             </button>
 
-            <button class="integration-card" data-category="infra" data-module="Webhook 回调" data-provider="企业回调地址" data-keyalias="Webhook 签名密钥" data-endpoint="https://hooks.example.com/youzi" type="button">
-              <div class="integration-head"><span class="integration-icon material-symbols-outlined">webhook</span><span class="provider-chip">沙箱</span></div>
+            <button class="integration-card" data-category="infra" data-module="Webhook 回调" data-provider="企业回调地址" data-keyalias="Webhook 签名密钥" data-endpoint="" type="button">
+              <div class="integration-head"><span class="integration-icon material-symbols-outlined">webhook</span><span class="provider-chip">测试</span></div>
               <strong>Webhook 回调</strong>
               <p>队列完成、导出完成、异常告警、企业系统同步。</p>
               <div class="integration-foot"><span class="health-dot"></span><span class="row-sub">签名校验</span></div>
@@ -1171,12 +1171,12 @@
               </div>
               <div class="key-card">
                 <span class="key-icon material-symbols-outlined">receipt_long</span>
-                <div><p class="row-title">电子发票查验</p><div class="row-sub">真伪、抬头、金额税额一致性；沙箱待接入</div></div>
+                <div><p class="row-title">电子发票查验</p><div class="row-sub">真伪、抬头、金额税额一致性；未配置时保留人工核验入口</div></div>
                 <span class="key-mask warn">待 Key</span>
               </div>
               <div class="key-card">
                 <span class="key-icon material-symbols-outlined">webhook</span>
-                <div><p class="row-title">Webhook 签名</p><div class="row-sub">队列完成、导出完成、异常告警回调；仅沙箱</div></div>
+                <div><p class="row-title">Webhook 签名</p><div class="row-sub">队列完成、导出完成、异常告警回调；未配置前关闭外发</div></div>
                 <span class="key-mask">whsec-••••-7F20</span>
               </div>
             </div>
@@ -1221,7 +1221,7 @@
                 <label for="environment">运行环境</label>
                 <select id="environment">
                   <option>生产</option>
-                  <option>沙箱</option>
+                  <option>预发</option>
                   <option>测试</option>
                 </select>
               </div>
@@ -1231,7 +1231,7 @@
               </div>
               <div class="field">
                 <label for="endpoint">Endpoint / Base URL</label>
-                <input id="endpoint" type="url" value="https://api.example.com/v1" autocomplete="off" />
+                <input id="endpoint" type="url" value="https://api.openai.com/v1" placeholder="https://服务商域名/v1" autocomplete="off" />
               </div>
               <div class="field">
                 <label for="apiKey">API Key</label>
@@ -1284,7 +1284,7 @@
               <div class="policy-row">
                 <div><p class="row-title">发票验真与重复票</p><div class="row-sub">抬头税号、金额税额、重复报销风险</div></div>
                 <span class="tag">发票查验</span>
-                <span class="tag warn">待接入</span>
+                <span class="tag warn">需配置</span>
                 <div class="row-sub">失败时保留人工核验入口</div>
                 <span class="tag">¥180/日</span>
               </div>
@@ -1407,7 +1407,7 @@
 
       const envMap = {
         "生产": "production",
-        "沙箱": "sandbox",
+        "预发": "staging",
         "测试": "test"
       };
 
@@ -1483,11 +1483,26 @@
         });
       });
 
-      document.getElementById("verifyKey").addEventListener("click", () => {
-        keyStatus.textContent = apiKeyInput.value.trim() ? "连接通过" : "待输入 Key";
-        keyStatus.classList.toggle("good", Boolean(apiKeyInput.value.trim()));
-        if (apiKeyInput.value.trim()) {
-          prependAudit("刚刚", `${moduleSelect.value} 连接校验通过`, `${providerSelect.value} / ${endpointInput.value}`, "通过");
+      document.getElementById("verifyKey").addEventListener("click", async () => {
+        let payload;
+        try {
+          payload = currentIntegrationPayload();
+        } catch (error) {
+          keyStatus.textContent = error.message;
+          keyStatus.classList.remove("good");
+          return;
+        }
+        keyStatus.textContent = "正在校验";
+        keyStatus.classList.remove("good");
+        try {
+          const result = await window.YouziApi.validateIntegration(payload);
+          keyStatus.textContent = result.message || "配置格式通过";
+          keyStatus.classList.add("good");
+          prependAudit("刚刚", `${moduleSelect.value} 配置格式通过`, `${providerSelect.value} / ${endpointInput.value}`, "通过");
+        } catch (error) {
+          keyStatus.textContent = error.message || "校验失败";
+          keyStatus.classList.remove("good");
+          prependAudit("刚刚", `${moduleSelect.value} 校验失败`, error.message || "请检查 Endpoint 和 Key", "失败");
         }
       });
 
@@ -1510,11 +1525,9 @@
           apiSecretInput.value = "";
           prependAudit("刚刚", `${saved.module} 密钥已加密保存`, `${saved.provider} / ${saved.api_key_masked}`, "审计");
         } catch (error) {
-          keyStatus.textContent = "本地预览已保存";
-          keyStatus.classList.add("good");
-          apiKeyInput.value = "";
-          apiSecretInput.value = "";
-          prependAudit("刚刚", `${payload.module} 密钥轮换已提交`, `${categoryName[payload.category]} / 后端未连接，使用本地预览`, "本地");
+          keyStatus.textContent = `保存失败：${error.message || "请检查登录状态和接口配置"}`;
+          keyStatus.classList.remove("good");
+          prependAudit("刚刚", `${payload.module} 保存失败`, error.message || "后端没有接受本次配置", "失败");
         }
       });
 

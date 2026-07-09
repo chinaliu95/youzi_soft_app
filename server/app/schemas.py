@@ -159,3 +159,14 @@ class AiChatResponse(BaseModel):
     provider: str
     review_required: bool = True
     source: str = "ai"
+
+
+class AiOcrResponse(BaseModel):
+    text: str
+    layout_markdown: str
+    fields: dict[str, Any] = Field(default_factory=dict)
+    confidence: float = Field(ge=0, le=1)
+    model: str
+    provider: str
+    review_required: bool = True
+    source: str = "ai_vision"

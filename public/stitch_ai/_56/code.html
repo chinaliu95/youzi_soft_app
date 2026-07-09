@@ -308,55 +308,140 @@
 </a>
 </nav>
 <script>
-        // Micro-interactions for buttons
-        document.querySelectorAll('.jelly-button').forEach(button => {
+        const resultDisplay = document.getElementById('result');
+        const expressionDisplay = document.getElementById('expression');
+        const modeTabs = Array.from(document.querySelectorAll('.flex.gap-2.p-1.bg-surface-container button'));
+        const formulaCards = Array.from(document.querySelectorAll('.cloud-card.group'));
+        let expression = '1280+4500';
+        let mode = '标准';
+
+        function format(value) {
+            if (!Number.isFinite(value)) return '0';
+            return value.toLocaleString('zh-CN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        }
+
+        function safeEval(raw) {
+            const normalized = raw.replace(/×/g, '*').replace(/÷/g, '/').replace(/−/g, '-');
+            if (!/^[0-9+\-*/().\s%]+$/.test(normalized)) throw new Error('invalid');
+            return Function(`"use strict"; return (${normalized.replace(/%/g, '/100')})`)();
+        }
+
+        function renderExpression() {
+            expressionDisplay.textContent = expression || '0';
+            try {
+                resultDisplay.textContent = format(safeEval(expression || '0'));
+            } catch {
+                resultDisplay.textContent = '无法计算';
+            }
+        }
+
+        function setMode(nextMode) {
+            mode = nextMode;
+            modeTabs.forEach((tab) => {
+                const active = tab.textContent.trim() === mode;
+                tab.classList.toggle('bg-surface-container-lowest', active);
+                tab.classList.toggle('text-primary', active);
+                tab.classList.toggle('font-bold', active);
+                tab.classList.toggle('shadow-sm', active);
+                tab.classList.toggle('text-on-surface-variant', !active);
+                tab.classList.toggle('font-medium', !active);
+            });
+            const presets = {
+                标准: [['百分比', '当前表达式加 % 可直接算比例'], ['退格', '删除最后一位输入']],
+                科学: [['平方', '把当前结果做 x²'], ['开方', '把当前结果做 √x']],
+                财税: [['含税拆分', '按 13% 拆出不含税额'], ['个税预估', '按月薪快速估算']]
+            };
+            formulaCards.forEach((card, index) => {
+                const title = card.querySelector('span.font-bold');
+                const desc = card.querySelector('span.text-xs');
+                if (title) title.textContent = presets[mode][index][0];
+                if (desc) desc.textContent = presets[mode][index][1];
+            });
+        }
+
+        function currentValue() {
+            try {
+                return Number(safeEval(expression || '0'));
+            } catch {
+                return 0;
+            }
+        }
+
+        function applyFormula(index) {
+            const value = currentValue();
+            if (mode === '标准') {
+                if (index === 0) expression = `${value}/100`;
+                if (index === 1) expression = expression.slice(0, -1) || '0';
+            }
+            if (mode === '科学') {
+                if (index === 0) expression = `${value}*${value}`;
+                if (index === 1) expression = `${Math.sqrt(Math.max(0, value))}`;
+            }
+            if (mode === '财税') {
+                if (index === 0) {
+                    const tax = value / 1.13 * 0.13;
+                    expressionDisplay.textContent = `含税 ${format(value)}，税额 ${format(tax)}`;
+                    resultDisplay.textContent = format(value - tax);
+                    return;
+                }
+                if (index === 1) {
+                    const taxable = Math.max(0, value - 5000);
+                    const tax = taxable <= 3000 ? taxable * 0.03 : taxable <= 12000 ? taxable * 0.1 - 210 : taxable * 0.2 - 1410;
+                    expressionDisplay.textContent = `月薪 ${format(value)}，个税预估`;
+                    resultDisplay.textContent = format(Math.max(0, tax));
+                    return;
+                }
+            }
+            renderExpression();
+        }
+
+        document.querySelectorAll('.jelly-button').forEach((button) => {
+            button.dataset.youziBound = 'calculator';
             button.addEventListener('touchstart', () => {
                 window.navigator.vibrate && window.navigator.vibrate(10);
             });
-            
-            button.addEventListener('click', function() {
-                const text = this.innerText.trim();
-                const resultDisplay = document.getElementById('result');
-                const expressionDisplay = document.getElementById('expression');
-                
-                if (text === '清空') {
-                    resultDisplay.innerText = '0';
-                    expressionDisplay.innerText = '';
-                } else if (text === '=') {
-                    // Animation effect for result
-                    resultDisplay.style.transform = 'scale(1.1)';
-                    setTimeout(() => {
-                        resultDisplay.style.transform = 'scale(1)';
-                    }, 200);
-                } else if (this.querySelector('.material-symbols-outlined')) {
-                    // Skip icons for display logic
-                } else {
-                    if (resultDisplay.innerText === '0' || resultDisplay.innerText === '5,780.00') {
-                        resultDisplay.innerText = text;
-                    } else {
-                        resultDisplay.innerText += text;
-                    }
+            button.addEventListener('click', (event) => {
+                event.preventDefault();
+                event.stopPropagation();
+                const text = button.innerText.trim();
+                const icon = button.querySelector('.material-symbols-outlined')?.textContent.trim();
+                if (icon === 'calculate') return setMode('科学');
+                if (icon === 'receipt_long') return setMode('财税');
+                if (icon === 'history') {
+                    expressionDisplay.textContent = '上次：1,280.00 + 4,500.00';
+                    resultDisplay.textContent = '5,780.00';
+                    return;
                 }
+                if (icon === 'backspace') {
+                    expression = expression.slice(0, -1);
+                    return renderExpression();
+                }
+                if (text === '清空') expression = '';
+                else if (text === '=') {
+                    resultDisplay.style.transform = 'scale(1.08)';
+                    window.setTimeout(() => { resultDisplay.style.transform = 'scale(1)'; }, 180);
+                } else {
+                    expression += text;
+                }
+                renderExpression();
             });
         });
 
-        // Toggle mode highlighting
-        const tabs = document.querySelectorAll('.flex.gap-2.p-1.bg-surface-container button');
-        tabs.forEach(tab => {
-            tab.addEventListener('click', () => {
-                tabs.forEach(t => {
-                    t.classList.remove('bg-surface-container-lowest', 'text-primary', 'font-bold', 'shadow-sm');
-                    t.classList.add('text-on-surface-variant', 'font-medium');
-                });
-                tab.classList.remove('text-on-surface-variant', 'font-medium');
-                tab.classList.add('bg-surface-container-lowest', 'text-primary', 'font-bold', 'shadow-sm');
-            });
+        modeTabs.forEach((tab) => {
+            tab.dataset.youziBound = 'calculator-mode';
+            tab.addEventListener('click', () => setMode(tab.textContent.trim()));
         });
+
+        formulaCards.forEach((card, index) => {
+            card.addEventListener('click', () => applyFormula(index));
+        });
+
+        setMode(mode);
+        renderExpression();
     </script>
   <script src="../../assets/youzi-motion.js?v=20260707"></script>
-  <script src="../../assets/youzi-h5-interactions.js?v=20260709a"></script>
+  <script src="../../assets/youzi-h5-interactions.js?v=20260709b"></script>
 </body></html>
-
 
 
 

@@ -36,6 +36,7 @@ app.include_router(admin.router, prefix="/api")
 
 @app.on_event("startup")
 def startup() -> None:
+    settings.validate_runtime_security()
     Base.metadata.create_all(bind=engine)
     settings.upload_path.mkdir(parents=True, exist_ok=True)
     seed_admin()

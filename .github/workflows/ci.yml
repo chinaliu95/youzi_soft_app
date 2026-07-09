@@ -28,10 +28,14 @@ jobs:
       - name: Check backend syntax
         run: python -m compileall -q server/app
 
+      - name: Run backend unit tests
+        run: PYTHONPATH=server python -m unittest discover server/tests
+
       - name: Check frontend scripts
         run: |
           node --check public/assets/youzi-api-client.js
           node --check public/assets/youzi-h5-interactions.js
           node --check public/assets/youzi-motion.js
           node --check public/assets/yuzu-pet.js
-
+          python scripts/check_inline_scripts.py
+          python scripts/check_product_copy.py

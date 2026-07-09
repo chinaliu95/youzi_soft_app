@@ -146,12 +146,17 @@
   <body>
     <main class="h5-stage">
       <section class="phone-shell" aria-label="柚子手机端 H5">
-        <iframe class="app-frame" src="../stitch_ai/_36/code.html?v=20260709a" title="柚子手机端"></iframe>
-        <a class="download-app" href="/downloads/youzi.apk" download title="下载柚子 Android 安装包" aria-label="下载柚子 App 安装包">
+        <iframe class="app-frame" src="../stitch_ai/_36/code.html?v=20260709b" title="柚子手机端"></iframe>
+        <button class="download-app" id="downloadApp" type="button" title="下载柚子 Android 安装包" aria-label="下载柚子 App 安装包">
           <span class="material-symbols-outlined" aria-hidden="true">download</span>
           <span>下载APP</span>
-        </a>
+        </button>
       </section>
     </main>
+    <script>
+      document.getElementById("downloadApp").addEventListener("click", () => {
+        window.alert("Android 原生安装包完成后会放在这里下载。现在可以先使用 H5 正式版。");
+      });
+    </script>
   </body>
 </html>

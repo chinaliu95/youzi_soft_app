@@ -890,7 +890,7 @@
       <section class="result-panel" aria-label="识别结果">
         <div class="section-title">
           <h2><span class="material-symbols-outlined">fact_check</span>识别结果</h2>
-          <p id="resultStatus">示例版式</p>
+          <p id="resultStatus">等待图片</p>
         </div>
 
         <div class="result-tabs" role="tablist" aria-label="结果视图">
@@ -903,76 +903,50 @@
           <article class="paper-result" id="exportLayout">
             <div class="paper-head">
               <div>
-                <h3>电子发票 / 报表截图识别稿</h3>
-                <p>按原图结构保留标题、字段区、明细行和备注区</p>
+                <h3 id="layoutTitle">等待识别</h3>
+                <p id="layoutSubtitle">选择图片后，小柚会尽量保留原图阅读顺序。</p>
               </div>
-              <div class="confidence">96%</div>
+              <div class="confidence" id="confidenceBadge">--</div>
             </div>
 
             <div class="layout-grid">
               <div class="layout-cell">
                 <span>购买方 / 主体</span>
-                <strong>青禾科技有限公司</strong>
+                <strong id="fieldCompany">待识别</strong>
               </div>
               <div class="layout-cell">
                 <span>识别日期</span>
-                <strong>2026-07-08</strong>
+                <strong id="fieldDate">待识别</strong>
               </div>
               <div class="layout-cell">
                 <span>发票号码</span>
-                <strong>2451200000007821</strong>
+                <strong id="fieldInvoice">待识别</strong>
               </div>
               <div class="layout-cell">
                 <span>税额合计</span>
-                <strong>¥82.54</strong>
+                <strong id="fieldTax">待识别</strong>
               </div>
             </div>
 
-            <div class="receipt-lines">
+            <div class="receipt-lines" id="lineItems">
               <div class="receipt-line">
-                <span>服务费 / 咨询服务</span>
-                <strong>¥450.00</strong>
-              </div>
-              <div class="receipt-line">
-                <span>税率 6% · 增值税</span>
-                <strong>¥27.00</strong>
-              </div>
-              <div class="receipt-line">
-                <span>价税合计</span>
-                <strong>¥477.00</strong>
+                <span>明细</span>
+                <strong>待识别</strong>
               </div>
             </div>
 
-            <div class="layout-note">关键字段入库前复核。</div>
+            <div class="layout-note" id="layoutNote">关键字段入库前复核。</div>
           </article>
         </div>
 
         <div class="view" id="textView">
-          <textarea class="ocr-text" id="ocrText">电子发票 / 报表截图识别稿
-
-购买方 / 主体：青禾科技有限公司
-识别日期：2026-07-08
-发票号码：2451200000007821
-税额合计：¥82.54
-
-明细：
-1. 服务费 / 咨询服务：¥450.00
-2. 税率 6% · 增值税：¥27.00
-3. 价税合计：¥477.00
-
-复核提示：
-关键字段入库前复核。</textarea>
+          <textarea class="ocr-text" id="ocrText" placeholder="识别后的文字会出现在这里。"></textarea>
         </div>
 
         <div class="view" id="fieldsView">
           <div class="field-table">
-            <ul>
-              <li><span>主体名称</span><strong>青禾科技有限公司</strong></li>
-              <li><span>发票号码</span><strong>2451200000007821</strong></li>
-              <li><span>不含税金额</span><strong>¥450.00</strong></li>
-              <li><span>税额</span><strong>¥27.00</strong></li>
-              <li><span>价税合计</span><strong>¥477.00</strong></li>
-              <li><span>复核状态</span><strong>关键字段待确认</strong></li>
+            <ul id="fieldsList">
+              <li><span>状态</span><strong>等待图片</strong></li>
             </ul>
           </div>
         </div>
@@ -1021,6 +995,7 @@
   </div>
 
   <script src="../../assets/youzi-motion.js?v=20260707"></script>
+  <script src="../../assets/youzi-api-client.js?v=20260709b"></script>
   <script>
     const imageInput = document.getElementById("imageInput");
     const previewImage = document.getElementById("previewImage");
@@ -1032,7 +1007,25 @@
     const progressFill = document.getElementById("progressFill");
     const resultStatus = document.getElementById("resultStatus");
     const ocrText = document.getElementById("ocrText");
+    const layoutTitle = document.getElementById("layoutTitle");
+    const layoutSubtitle = document.getElementById("layoutSubtitle");
+    const confidenceBadge = document.getElementById("confidenceBadge");
+    const fieldCompany = document.getElementById("fieldCompany");
+    const fieldDate = document.getElementById("fieldDate");
+    const fieldInvoice = document.getElementById("fieldInvoice");
+    const fieldTax = document.getElementById("fieldTax");
+    const lineItems = document.getElementById("lineItems");
+    const layoutNote = document.getElementById("layoutNote");
+    const fieldsList = document.getElementById("fieldsList");
+    const copyButton = document.getElementById("copyButton");
+    const wordButton = document.getElementById("wordButton");
+    const pdfButton = document.getElementById("pdfButton");
     const toast = document.getElementById("toast");
+    let selectedFile = null;
+
+    [recognizeButton, copyButton, wordButton, pdfButton, ...document.querySelectorAll(".tab-button")].forEach((button) => {
+      button.dataset.youziBound = "local";
+    });
 
     function showToast(text) {
       toast.textContent = text;
@@ -1047,41 +1040,145 @@
       progressText.textContent = text;
     }
 
+    function escapeHTML(value) {
+      return String(value ?? "").replace(/[&<>"]/g, (s) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;" }[s]));
+    }
+
+    function normalizedField(fields, keys) {
+      for (const key of keys) {
+        const value = fields && fields[key];
+        if (value !== undefined && value !== null && String(value).trim()) return String(value).trim();
+      }
+      return "";
+    }
+
+    function confidenceText(value) {
+      const score = Number(value);
+      if (!Number.isFinite(score)) return "--";
+      return `${Math.round(Math.max(0, Math.min(1, score)) * 100)}%`;
+    }
+
+    function renderFields(fields, confidence) {
+      const rows = [
+        ["文档类型", normalizedField(fields, ["document_type", "type"]) || "其他"],
+        ["标题", normalizedField(fields, ["title"]) || "未识别"],
+        ["主体名称", normalizedField(fields, ["company", "buyer", "seller"]) || "待复核"],
+        ["发票号码", normalizedField(fields, ["invoice_no", "invoice_number"]) || "待复核"],
+        ["日期", normalizedField(fields, ["date", "issue_date"]) || "待复核"],
+        ["金额", normalizedField(fields, ["amount", "subtotal"]) || "待复核"],
+        ["税额", normalizedField(fields, ["tax", "tax_amount"]) || "待复核"],
+        ["合计", normalizedField(fields, ["total", "total_amount"]) || "待复核"],
+        ["识别置信度", confidenceText(confidence)]
+      ];
+      const notes = Array.isArray(fields?.notes) ? fields.notes.filter(Boolean) : [];
+      if (notes.length) rows.push(["复核提示", notes.join("；")]);
+      fieldsList.innerHTML = rows.map(([label, value]) => `<li><span>${escapeHTML(label)}</span><strong>${escapeHTML(value)}</strong></li>`).join("");
+    }
+
+    function renderLineItems(fields, layout) {
+      const items = Array.isArray(fields?.line_items) ? fields.line_items : [];
+      if (items.length) {
+        lineItems.innerHTML = items.slice(0, 6).map((item) => {
+          const name = item && (item.name || item.item || item.project || "明细");
+          const amount = item && (item.amount || item.total || item.value || "待复核");
+          return `<div class="receipt-line"><span>${escapeHTML(name)}</span><strong>${escapeHTML(amount)}</strong></div>`;
+        }).join("");
+        return;
+      }
+      const lines = String(layout || "").split(/\r?\n/).map((line) => line.trim()).filter(Boolean).slice(0, 4);
+      lineItems.innerHTML = (lines.length ? lines : ["暂无可见明细"]).map((line, index) => (
+        `<div class="receipt-line"><span>${index === 0 ? "版式行" : "文字行"}</span><strong>${escapeHTML(line)}</strong></div>`
+      )).join("");
+    }
+
+    function resetResultState(statusText) {
+      resultStatus.textContent = statusText;
+      layoutTitle.textContent = selectedFile ? "图片已载入" : "等待识别";
+      layoutSubtitle.textContent = selectedFile ? "点击开始识别，结果会按原图阅读顺序整理。" : "选择图片后，小柚会尽量保留原图阅读顺序。";
+      confidenceBadge.textContent = "--";
+      fieldCompany.textContent = "待识别";
+      fieldDate.textContent = "待识别";
+      fieldInvoice.textContent = "待识别";
+      fieldTax.textContent = "待识别";
+      lineItems.innerHTML = `<div class="receipt-line"><span>明细</span><strong>待识别</strong></div>`;
+      layoutNote.textContent = "关键字段入库前复核。";
+      fieldsList.innerHTML = `<li><span>状态</span><strong>${escapeHTML(statusText)}</strong></li>`;
+      ocrText.value = "";
+    }
+
+    function renderOcrResult(result) {
+      const fields = result.fields || {};
+      const layout = result.layout_markdown || result.text || "";
+      const docType = normalizedField(fields, ["document_type", "type"]) || "图片";
+      layoutTitle.textContent = normalizedField(fields, ["title"]) || `${docType}识别稿`;
+      layoutSubtitle.textContent = "已按原图阅读顺序整理，关键字段请复核。";
+      confidenceBadge.textContent = confidenceText(result.confidence);
+      fieldCompany.textContent = normalizedField(fields, ["company", "buyer", "seller"]) || "待复核";
+      fieldDate.textContent = normalizedField(fields, ["date", "issue_date"]) || "待复核";
+      fieldInvoice.textContent = normalizedField(fields, ["invoice_no", "invoice_number"]) || "待复核";
+      fieldTax.textContent = normalizedField(fields, ["tax", "tax_amount", "total", "amount"]) || "待复核";
+      renderLineItems(fields, layout);
+      const notes = Array.isArray(fields.notes) ? fields.notes.filter(Boolean) : [];
+      layoutNote.textContent = notes.length ? notes.join("；") : "关键字段入库前复核。";
+      ocrText.value = layout || result.text || "";
+      renderFields(fields, result.confidence);
+      resultStatus.textContent = `AI识别 ${confidenceText(result.confidence)}`;
+    }
+
     imageInput.addEventListener("change", () => {
       const file = imageInput.files && imageInput.files[0];
       if (!file) return;
+      selectedFile = file;
       fileName.textContent = file.name.length > 14 ? `${file.name.slice(0, 11)}...` : file.name;
       const reader = new FileReader();
       reader.onload = () => {
         previewImage.src = reader.result;
         dropZone.classList.add("has-file");
         setProgress(28, "图片已载入");
+        resetResultState("等待识别");
       };
       reader.readAsDataURL(file);
     });
 
-    recognizeButton.addEventListener("click", () => {
+    recognizeButton.addEventListener("click", async () => {
+      if (!selectedFile) {
+        setProgress(18, "等待图片");
+        showToast("先选择一张图片");
+        return;
+      }
+      if (!window.YouziApi || !window.YouziApi.ocrImage) {
+        showToast("识别服务正在加载，请再点一次");
+        return;
+      }
       recognizeButton.disabled = true;
       resultStatus.textContent = "识别中";
       const steps = [
-        [42, "正在校正文档角度"],
-        [63, "正在识别文字块"],
-        [82, "正在还原排版"],
-        [96, "识别完成"]
+        [42, "正在上传图片"],
+        [58, "正在识别文字"],
+        [74, "正在还原版式"],
+        [88, "正在整理字段"]
       ];
       let index = 0;
       setProgress(34, "开始识别");
       const timer = window.setInterval(() => {
         const step = steps[index];
         setProgress(step[0], step[1]);
-        index += 1;
-        if (index >= steps.length) {
-          window.clearInterval(timer);
-          recognizeButton.disabled = false;
-          resultStatus.textContent = "版式复刻 96%";
-          showToast("识别完成");
-        }
+        index = Math.min(index + 1, steps.length - 1);
       }, 420);
+      try {
+        const result = await window.YouziApi.ocrImage(selectedFile);
+        window.clearInterval(timer);
+        setProgress(96, "识别完成");
+        renderOcrResult(result);
+        showToast("识别完成，记得复核关键字段");
+      } catch (error) {
+        window.clearInterval(timer);
+        setProgress(28, "识别未完成");
+        resultStatus.textContent = "需要重试";
+        showToast(error.message || "识别失败，请稍后再试");
+      } finally {
+        recognizeButton.disabled = false;
+      }
     });
 
     document.querySelectorAll(".tab-button").forEach((button) => {
@@ -1093,8 +1190,12 @@
       });
     });
 
-    document.getElementById("copyButton").addEventListener("click", async () => {
+    copyButton.addEventListener("click", async () => {
       const text = ocrText.value;
+      if (!text.trim()) {
+        showToast("先识别图片，再复制文字");
+        return;
+      }
       try {
         await navigator.clipboard.writeText(text);
         showToast("文字已复制");
@@ -1106,8 +1207,12 @@
       }
     });
 
-    document.getElementById("wordButton").addEventListener("click", () => {
-      const html = `<!doctype html><html><head><meta charset="utf-8"><title>柚子OCR识别结果</title></head><body><pre style="font-family:'Microsoft YaHei',sans-serif;line-height:1.7;white-space:pre-wrap;">${ocrText.value.replace(/[&<>]/g, (s) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[s]))}</pre></body></html>`;
+    wordButton.addEventListener("click", () => {
+      if (!ocrText.value.trim()) {
+        showToast("先识别图片，再导出 Word");
+        return;
+      }
+      const html = `<!doctype html><html><head><meta charset="utf-8"><title>柚子OCR识别结果</title></head><body><pre style="font-family:'Microsoft YaHei',sans-serif;line-height:1.7;white-space:pre-wrap;">${escapeHTML(ocrText.value)}</pre></body></html>`;
       const blob = new Blob(["\ufeff", html], { type: "application/msword;charset=utf-8" });
       const link = document.createElement("a");
       link.href = URL.createObjectURL(blob);
@@ -1117,23 +1222,23 @@
       showToast("Word 已导出");
     });
 
-    document.getElementById("pdfButton").addEventListener("click", () => {
+    pdfButton.addEventListener("click", () => {
+      if (!ocrText.value.trim()) {
+        showToast("先识别图片，再导出 PDF");
+        return;
+      }
       const win = window.open("", "_blank");
       if (!win) {
         showToast("请允许弹窗后导出 PDF");
         return;
       }
-      win.document.write(`<!doctype html><html><head><meta charset="utf-8"><title>柚子OCR识别结果</title><style>body{font-family:'Microsoft YaHei',sans-serif;margin:32px;color:#302421}.paper{border:1px solid #ead8d4;border-radius:18px;padding:24px}pre{white-space:pre-wrap;line-height:1.8;font-size:14px}</style></head><body><div class="paper"><h1>柚子 OCR 识别结果</h1><pre>${ocrText.value.replace(/[&<>]/g, (s) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[s]))}</pre></div></body></html>`);
+      win.document.write(`<!doctype html><html><head><meta charset="utf-8"><title>柚子OCR识别结果</title><style>body{font-family:'Microsoft YaHei',sans-serif;margin:32px;color:#302421}.paper{border:1px solid #ead8d4;border-radius:18px;padding:24px}pre{white-space:pre-wrap;line-height:1.8;font-size:14px}</style></head><body><div class="paper"><h1>柚子 OCR 识别结果</h1><pre>${escapeHTML(ocrText.value)}</pre></div></body></html>`);
       win.document.close();
       win.focus();
       window.setTimeout(() => win.print(), 180);
       showToast("选择保存为 PDF");
     });
   </script>
-  <script src="../../assets/youzi-h5-interactions.js?v=20260709a"></script>
+  <script src="../../assets/youzi-h5-interactions.js?v=20260709b"></script>
 </body>
 </html>
-
-
-
-

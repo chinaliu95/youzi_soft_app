@@ -1,7 +1,14 @@
 (function () {
   const apiBase = window.YOUZI_API_BASE || "/api";
+  const isStaticPreview =
+    !window.YOUZI_API_BASE &&
+    ["127.0.0.1", "localhost"].includes(window.location.hostname) &&
+    window.location.port === "4177";
 
   async function request(path, options = {}) {
+    if (isStaticPreview) {
+      throw new Error("本地预览未连接云端模型");
+    }
     const headers = new Headers(options.headers || {});
     if (options.body && !(options.body instanceof FormData) && !headers.has("Content-Type")) {
       headers.set("Content-Type", "application/json");
@@ -38,8 +45,14 @@
         : payloadOrMessage;
       return request("/ai/chat", { method: "POST", body: JSON.stringify(payload) });
     },
+    ocrImage: (file) => {
+      const form = new FormData();
+      form.append("file", file);
+      return request("/ai/ocr", { method: "POST", body: form });
+    },
     adminOverview: () => request("/admin/overview"),
     integrations: () => request("/integrations"),
+    validateIntegration: (payload) => request("/integrations/validate", { method: "POST", body: JSON.stringify(payload) }),
     upsertIntegration: (payload) => request("/integrations", { method: "POST", body: JSON.stringify(payload) }),
     uploadDocument: (file, fields = {}) => {
       const form = new FormData();

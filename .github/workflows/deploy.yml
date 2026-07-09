@@ -111,6 +111,16 @@ jobs:
             fi
             docker --version
             docker compose version
+            docker rm -f youzi-api >/dev/null 2>&1 || true
+            if command -v ss >/dev/null 2>&1; then
+              PIDS=\$(ss -ltnp 'sport = :8008' 2>/dev/null | awk -F'pid=' 'NR > 1 { split(\$2, a, \",\"); print a[1] }' | sort -u)
+              if [ -n \"\$PIDS\" ]; then
+                echo \"Port 8008 is busy. Stopping old process(es): \$PIDS\"
+                kill -TERM \$PIDS || true
+                sleep 2
+                kill -KILL \$PIDS >/dev/null 2>&1 || true
+              fi
+            fi
             docker compose up -d --build
             docker compose ps
             python3 -c \"import json, urllib.request; data=urllib.request.urlopen('http://127.0.0.1:8008/api/health', timeout=15).read().decode(); print(data); assert json.loads(data)['status'] == 'ok'\"

@@ -1,5 +1,5 @@
 (function () {
-  const appVersion = "20260709e";
+  const appVersion = "20260709f";
   const routeMap = {
     workbench: "_36",
     assistant: "ai_4",
@@ -42,7 +42,7 @@
     [/^马上看看$|^去处理$|^立即处理$/, routeMap.task],
     [/^报销草稿$|^日常记账$/, routeMap.bookkeeping],
     [/^手录$|^手动录入$|^记账明细$|^记账明细录入$|^添加支出收入$|^添加收入支出$/, routeMap.entry],
-    [/^账单统计$|^收支统计$|^统计$|^查看全部$/, routeMap.stats],
+    [/^账单统计$|^收支统计$|^统计$/, routeMap.stats],
     [/^工具$|^工具箱$|^小工具$|^个人工具箱$/, routeMap.tools],
     [/^我的$|^个人$|^我的资料$/, routeMap.profile],
     [/^安全与隐私$|^隐私与安全$/, routeMap.privacy],
@@ -54,7 +54,7 @@
     [/^老板汇报$|^老板汇报生成$|^重新生成草稿$/, routeMap.bossReport],
     [/^风险详情$|^风险提醒$/, routeMap.risk],
     [/^消息$|^消息中心$|^通知$/, routeMap.message],
-    [/^资料详情$|^查看资料$|^查看详情$/, routeMap.materialDetail],
+    [/^资料详情$|^查看资料$/, routeMap.materialDetail],
     [/^登录$|^立即登录$|^进入登录$/, routeMap.login],
     [/^身份与场景$|^角色与场景$|^切换场景$/, routeMap.roleSelect],
     [/^叠叠消挑战$|^小憩一下$|^解压小游戏$/, routeMap.game]
@@ -65,6 +65,11 @@
     ["拍照上传", routeMap.invoiceCamera],
     ["发票识别", routeMap.invoiceCamera],
     ["上传资料", routeMap.upload],
+    ["去上传", routeMap.upload],
+    ["去发票", routeMap.invoice],
+    ["继续处理", routeMap.taskDetail],
+    ["开始收集", routeMap.upload],
+    ["查看记录", routeMap.taskDetail],
     ["AI识别", routeMap.ocr],
     ["图片识别", routeMap.ocr],
     ["智能分析", routeMap.ocr],
@@ -124,10 +129,12 @@
 
   const immersiveToolFolders = new Set([
     routeMap.invoiceCamera,
-    routeMap.ocr
+    routeMap.ocr,
+    routeMap.entry,
+    routeMap.risk
   ]);
 
-  const genericButtonIgnore = /^(|[0-9]+|[+\-*/×÷=.%]+|C|AC|CE|⌫|退格|标准|科学|财税|全部任务|待收集资料|待确认发票|待完成)$/;
+  const genericButtonIgnore = /^(|[0-9]+|[+\-*/×÷=.%]+|C|AC|CE|⌫|退格|标准|科学|财税|全部任务|待收集资料|待确认发票|待完成申报|待检查风险|待生成汇报)$/;
 
   function currentFolder() {
     const parts = location.pathname.split("/").filter(Boolean);
@@ -361,9 +368,21 @@
     return label ? chineseLabel(label) || "other" : "other";
   }
 
+  function setCaptureState(state, message) {
+    if (currentFolder() !== routeMap.invoiceCamera) return;
+    document.body.classList.toggle("capture-active", state === "active");
+    document.body.classList.toggle("capture-idle", state !== "active");
+    const status = document.querySelector(".status-pill");
+    if (!status || !message) return;
+    const icon = status.querySelector(".icon");
+    const iconClone = icon ? icon.cloneNode(true) : null;
+    status.textContent = "";
+    if (iconClone) status.appendChild(iconClone);
+    status.append(document.createTextNode(` ${message}`));
+  }
+
   function updateCapturePreview(file) {
     const frame = document.querySelector(".focus-frame");
-    const status = document.querySelector(".status-pill");
     if (!frame || !file || !file.type.startsWith("image/")) return;
     const old = frame.querySelector(".youzi-capture-preview");
     if (old) old.remove();
@@ -373,7 +392,7 @@
     image.src = URL.createObjectURL(file);
     image.onload = () => window.setTimeout(() => URL.revokeObjectURL(image.src), 1200);
     frame.appendChild(image);
-    if (status) status.lastChild.textContent = ` 已选择 ${file.name}`;
+    setCaptureState("active", `已选择 ${file.name}，正在识别`);
   }
 
   function appendUploadQueueItem(file) {
@@ -463,17 +482,37 @@
   function bindDeviceInputs() {
     const folder = currentFolder();
     if (!["_26", "_38"].includes(folder)) return;
+    if (folder === routeMap.invoiceCamera) setCaptureState("idle", "请先拍照或选相册");
 
     document.querySelectorAll("button").forEach((button) => {
       if (button.dataset.youziBound) return;
       const label = chineseLabel(button);
+      const aria = (button.getAttribute("aria-label") || "").trim();
       const icon = iconName(button);
       const isShutter = button.classList.contains("shutter-button");
       let mode = "";
-      if (isShutter || label === "拍照" || icon === "photo_camera" || icon === "camera_alt") mode = "camera";
+      if (aria === "关闭" || label === "关闭") {
+        button.dataset.youziBound = "close-capture";
+        button.addEventListener("click", (event) => {
+          event.preventDefault();
+          event.stopPropagation();
+          routeTo(routeMap.invoice);
+        });
+        return;
+      }
+      if (label === "手录" || aria === "手录") {
+        button.dataset.youziBound = "manual-entry";
+        button.addEventListener("click", (event) => {
+          event.preventDefault();
+          event.stopPropagation();
+          routeTo(routeMap.entry);
+        });
+        return;
+      }
+      if (isShutter || label === "拍照" || /拍照/.test(aria) || icon === "photo_camera" || icon === "camera_alt") mode = "camera";
       if (label === "相册" || icon === "photo_library") mode = "gallery";
       if (label === "文件" || icon === "upload_file" || label === "重新上传") mode = "file";
-      if (label === "闪光灯") {
+      if (label === "闪光灯" || aria === "闪光灯") {
         button.dataset.youziBound = "flash";
         button.addEventListener("click", () => showToast("H5 暂不能直接控制闪光灯，请使用系统相机补光。"));
         return;
@@ -483,6 +522,7 @@
       button.addEventListener("click", (event) => {
         event.preventDefault();
         event.stopPropagation();
+        if (folder === routeMap.invoiceCamera && mode === "camera") setCaptureState("idle", "相机打开后拍一张票据");
         openFilePicker(mode);
       });
     });
@@ -963,20 +1003,51 @@
       localStorage.setItem(storageKey, JSON.stringify(records.slice(0, 50)));
     }
 
-    function addRecord(category) {
-      const rawAmount = window.prompt(`记录${category}金额`, "28");
-      if (rawAmount === null) return;
+    function commitRecord(category, rawAmount, note) {
       const amount = Number(String(rawAmount).replace(/[^\d.-]/g, ""));
       if (!Number.isFinite(amount) || amount <= 0) {
         showToast("金额需要是大于 0 的数字。");
-        return;
+        return false;
       }
-      const note = window.prompt("备注", category) || category;
       const records = readRecords();
-      records.unshift({ category, amount, note, createdAt: new Date().toISOString() });
+      records.unshift({ category, amount, note: note || category, createdAt: new Date().toISOString() });
       saveRecords(records);
       render();
       showToast("已记上，月底统计会带上它。");
+      return true;
+    }
+
+    function openRecordSheet(category) {
+      document.querySelector(".youzi-record-sheet")?.remove();
+      const sheet = document.createElement("div");
+      sheet.className = "youzi-record-sheet";
+      sheet.style.cssText = "position:fixed;inset:0;z-index:9999;background:rgba(58,39,35,.16);display:flex;align-items:flex-end;justify-content:center;padding:18px;";
+      sheet.innerHTML = `
+        <div style="width:min(430px,100%);border-radius:30px;background:rgba(255,250,247,.96);border:1px solid rgba(255,255,255,.78);box-shadow:0 24px 60px rgba(135,79,76,.18);padding:22px;">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px;">
+            <strong style="font-size:20px;color:#874f4c;">记录${escapeHtml(category)}</strong>
+            <button type="button" data-close style="width:40px;height:40px;border:0;border-radius:999px;background:rgba(255,255,255,.74);color:#874f4c;">关闭</button>
+          </div>
+          <label style="display:block;color:#8a655d;font-weight:700;margin-bottom:8px;">金额</label>
+          <input data-amount inputmode="decimal" autocomplete="off" placeholder="例如 28.50" style="width:100%;height:54px;border:1px solid rgba(135,79,76,.14);border-radius:20px;padding:0 16px;background:white;font-size:22px;color:#6f4a43;outline:none;" />
+          <label style="display:block;color:#8a655d;font-weight:700;margin:16px 0 8px;">备注</label>
+          <input data-note autocomplete="off" value="${escapeHtml(category)}" style="width:100%;height:48px;border:1px solid rgba(135,79,76,.12);border-radius:18px;padding:0 14px;background:rgba(255,255,255,.82);color:#6f4a43;outline:none;" />
+          <button type="button" data-save style="width:100%;height:54px;margin-top:18px;border:0;border-radius:999px;background:linear-gradient(135deg,#ffd9ce,#b16a64);color:white;font-weight:800;font-size:17px;box-shadow:0 14px 28px rgba(177,106,100,.22);">存入账本</button>
+        </div>
+      `;
+      const close = () => sheet.remove();
+      sheet.addEventListener("click", (event) => {
+        if (event.target === sheet || event.target.closest("[data-close]")) close();
+        const save = event.target.closest("[data-save]");
+        if (!save) return;
+        event.preventDefault();
+        event.stopPropagation();
+        const amount = sheet.querySelector("[data-amount]").value;
+        const note = sheet.querySelector("[data-note]").value.trim();
+        if (commitRecord(category, amount, note)) close();
+      });
+      document.body.appendChild(sheet);
+      window.setTimeout(() => sheet.querySelector("[data-amount]")?.focus(), 50);
     }
 
     function render() {
@@ -1010,7 +1081,7 @@
       button.addEventListener("click", (event) => {
         event.preventDefault();
         event.stopPropagation();
-        addRecord(chineseLabel(button).replace(/spa|restaurant|shopping_bag|directions_bus|more_horiz/g, "") || "支出");
+        openRecordSheet(chineseLabel(button).replace(/spa|restaurant|shopping_bag|directions_bus|more_horiz/g, "") || "支出");
       });
     });
 
@@ -1019,11 +1090,303 @@
       addButton.addEventListener("click", (event) => {
         event.preventDefault();
         event.stopPropagation();
-        addRecord("支出");
+        openRecordSheet("支出");
       });
     }
 
     render();
+  }
+
+  function bindTaskWorkflowActions() {
+    const folder = currentFolder();
+    if (![routeMap.task, routeMap.taskDetail].includes(folder)) return;
+
+    if (folder === routeMap.task) {
+      const cards = Array.from(document.querySelectorAll(".task-list-card"));
+      document.querySelectorAll(".task-filter-chip").forEach((chip) => {
+        chip.dataset.youziBound = "task-filter";
+        chip.addEventListener("click", (event) => {
+          event.preventDefault();
+          event.stopPropagation();
+          const filter = chineseLabel(chip);
+          document.querySelectorAll(".task-filter-chip").forEach((item) => {
+            item.classList.toggle("bg-primary-container/20", item === chip);
+            item.classList.toggle("text-primary", item === chip);
+          });
+          cards.forEach((card) => {
+            const show = filter === "全部任务" || (card.textContent || "").includes(filter.replace("待", ""));
+            card.style.display = show ? "" : "none";
+          });
+          showToast(`已筛选：${filter}`);
+        });
+      });
+
+      document.querySelectorAll("main button").forEach((button) => {
+        if (button.dataset.youziBound) return;
+        const label = chineseLabel(button);
+        if (label === "新建任务") {
+          button.dataset.youziBound = "task-create";
+          button.addEventListener("click", (event) => {
+            event.preventDefault();
+            event.stopPropagation();
+            const list = document.querySelector(".space-y-3");
+            const item = document.createElement("div");
+            item.className = "bento-card task-list-card p-4 md:p-6 flex flex-col gap-2";
+            item.innerHTML = `
+              <div class="flex items-center justify-between gap-3">
+                <h3 class="font-headline-sm text-headline-sm text-on-background">新建待办</h3>
+                <span class="status-badge status-progress">草稿</span>
+              </div>
+              <p class="font-body-sm text-body-sm text-on-surface-variant">待补充资料 · 刚刚创建</p>
+            `;
+            list && list.prepend(item);
+            showToast("已创建任务草稿，可进入详情继续补充。");
+          });
+        }
+        if (/查看详情|立即处理|继续处理|查看记录/.test(label)) {
+          button.dataset.youziBound = "task-open";
+          button.addEventListener("click", (event) => {
+            event.preventDefault();
+            event.stopPropagation();
+            routeTo(routeMap.taskDetail);
+          });
+        }
+        if (/开始收集/.test(label)) {
+          button.dataset.youziBound = "task-upload";
+          button.addEventListener("click", (event) => {
+            event.preventDefault();
+            event.stopPropagation();
+            routeTo(routeMap.upload);
+          });
+        }
+      });
+      return;
+    }
+
+    document.querySelectorAll("main button, header button").forEach((button) => {
+      if (button.dataset.youziBound && button.dataset.youziBound !== "back") return;
+      const label = chineseLabel(button);
+      if (/更多选项/.test(button.getAttribute("aria-label") || "") || iconName(button) === "more_vert") {
+        button.dataset.youziBound = "task-more";
+        button.addEventListener("click", (event) => {
+          event.preventDefault();
+          event.stopPropagation();
+          showToast("更多操作：复制任务、删除任务、导出记录。");
+        });
+      }
+      if (/生成处理建议/.test(label)) {
+        button.dataset.youziBound = "task-ai";
+        button.addEventListener("click", (event) => {
+          event.preventDefault();
+          event.stopPropagation();
+          const step = button.closest(".relative") || document.querySelector("main section");
+          if (!document.getElementById("youzi-task-suggestion")) {
+            const panel = document.createElement("div");
+            panel.id = "youzi-task-suggestion";
+            panel.className = "mt-sm bg-white border border-secondary/20 rounded-lg p-sm text-body-sm text-on-surface-variant";
+            panel.textContent = "建议先核对研发费用台账、业务招待费限额和未抵扣进项税，再生成申报草稿。";
+            step && step.appendChild(panel);
+          }
+          showToast("处理建议已生成。");
+        });
+      }
+      if (/编辑备注/.test(label) || /编辑备注/.test(button.getAttribute("aria-label") || "")) {
+        button.dataset.youziBound = "task-note";
+        button.addEventListener("click", (event) => {
+          event.preventDefault();
+          event.stopPropagation();
+          const note = button.closest("section")?.querySelector("p");
+          if (note) {
+            note.contentEditable = "true";
+            note.focus();
+          }
+          showToast("备注已可编辑。");
+        });
+      }
+      if (/标记完成/.test(label)) {
+        button.dataset.youziBound = "task-complete";
+        button.addEventListener("click", (event) => {
+          event.preventDefault();
+          event.stopPropagation();
+          button.textContent = "已完成";
+          button.classList.add("opacity-90");
+          localStorage.setItem("youzi-last-task-status", "completed");
+          showToast("任务已标记完成。");
+        });
+      }
+      if (/延后提醒/.test(label)) {
+        button.dataset.youziBound = "task-delay";
+        button.addEventListener("click", (event) => {
+          event.preventDefault();
+          event.stopPropagation();
+          button.textContent = "已延后";
+          showToast("已延后到明天上午提醒。");
+        });
+      }
+      if (/添加资料/.test(label)) {
+        button.dataset.youziBound = "task-add-doc";
+        button.addEventListener("click", (event) => {
+          event.preventDefault();
+          event.stopPropagation();
+          routeTo(routeMap.upload);
+        });
+      }
+    });
+  }
+
+  function bindEntryWorkflowActions() {
+    if (currentFolder() !== routeMap.entry) return;
+    const amountDisplay = document.getElementById("amount-display");
+    const noteInput = document.querySelector("main input:not([type='hidden'])");
+    const saveBtn = document.getElementById("save-btn");
+    const storageKey = "youzi-bookkeeping-records";
+    let selectedCategory = "支出";
+
+    document.querySelectorAll(".flex-shrink-0").forEach((item) => {
+      const label = chineseLabel(item);
+      if (!/餐饮|购物|交通|医疗|娱乐|其他/.test(label)) return;
+      item.dataset.youziBound = "entry-category";
+      item.addEventListener("click", () => {
+        selectedCategory = label.replace(/[a-z_]+/g, "") || "支出";
+        document.querySelectorAll(".flex-shrink-0 .w-16").forEach((node) => node.classList.remove("bg-primary-container", "text-primary"));
+        item.querySelector(".w-16")?.classList.add("bg-primary-container", "text-primary");
+        showToast(`已选择${selectedCategory}`);
+      });
+    });
+
+    function readAmount() {
+      const text = amountDisplay ? amountDisplay.textContent : "";
+      const value = Number(text.replace(/[^\d.-]/g, ""));
+      return Number.isFinite(value) ? value : 0;
+    }
+
+    function openAmountSheet() {
+      document.querySelector(".youzi-entry-amount-sheet")?.remove();
+      const sheet = document.createElement("div");
+      sheet.className = "youzi-entry-amount-sheet";
+      sheet.style.cssText = "position:fixed;inset:0;z-index:9999;background:rgba(58,39,35,.16);display:flex;align-items:flex-end;justify-content:center;padding:18px;";
+      sheet.innerHTML = `
+        <div style="width:min(430px,100%);border-radius:30px;background:rgba(255,250,247,.96);border:1px solid rgba(255,255,255,.78);box-shadow:0 24px 60px rgba(135,79,76,.18);padding:22px;">
+          <strong style="display:block;font-size:20px;color:#874f4c;margin-bottom:14px;">输入金额</strong>
+          <input data-amount inputmode="decimal" autocomplete="off" placeholder="例如 28.00" value="${readAmount() || ""}" style="width:100%;height:58px;border:1px solid rgba(135,79,76,.14);border-radius:20px;padding:0 16px;background:white;font-size:24px;color:#6f4a43;outline:none;" />
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px;">
+            <button type="button" data-close style="height:48px;border:0;border-radius:999px;background:rgba(255,255,255,.78);color:#874f4c;font-weight:800;">取消</button>
+            <button type="button" data-save style="height:48px;border:0;border-radius:999px;background:linear-gradient(135deg,#ffd9ce,#b16a64);color:white;font-weight:800;">确定</button>
+          </div>
+        </div>
+      `;
+      sheet.addEventListener("click", (event) => {
+        if (event.target === sheet || event.target.closest("[data-close]")) sheet.remove();
+        const save = event.target.closest("[data-save]");
+        if (!save) return;
+        const input = sheet.querySelector("[data-amount]");
+        const value = Number(String(input.value).replace(/[^\d.-]/g, ""));
+        if (!Number.isFinite(value) || value <= 0) {
+          showToast("请输入大于 0 的金额。");
+          input.focus();
+          return;
+        }
+        if (amountDisplay) amountDisplay.textContent = `¥ ${value.toFixed(2)}`;
+        sheet.remove();
+        showToast("金额已填好。");
+      });
+      document.body.appendChild(sheet);
+      window.setTimeout(() => sheet.querySelector("[data-amount]")?.focus(), 50);
+    }
+
+    if (amountDisplay) {
+      amountDisplay.style.cursor = "pointer";
+      amountDisplay.addEventListener("click", (event) => {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        openAmountSheet();
+      }, true);
+    }
+
+    if (saveBtn) {
+      saveBtn.dataset.youziBound = "entry-save";
+      saveBtn.addEventListener("click", (event) => {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        const amount = readAmount();
+        if (amount <= 0) {
+          openAmountSheet();
+          showToast("先把金额填上。");
+          return;
+        }
+        const records = JSON.parse(localStorage.getItem(storageKey) || "[]");
+        records.unshift({
+          category: selectedCategory,
+          amount,
+          note: noteInput && noteInput.value ? noteInput.value.trim() : selectedCategory,
+          createdAt: new Date().toISOString()
+        });
+        localStorage.setItem(storageKey, JSON.stringify(records.slice(0, 50)));
+        saveBtn.innerHTML = '<span class="material-symbols-outlined" data-icon="done_all">done_all</span><span>已存入</span>';
+        showToast("已存入账本，可到统计里查看。");
+      }, true);
+    }
+
+    document.querySelectorAll("button").forEach((button) => {
+      if (button.dataset.youziBound) return;
+      const label = chineseLabel(button);
+      const icon = iconName(button);
+      if (icon === "close") {
+        button.dataset.youziBound = "entry-close";
+        button.addEventListener("click", (event) => {
+          event.preventDefault();
+          event.stopPropagation();
+          routeTo(routeMap.bookkeeping);
+        });
+      }
+      if (/拍照识别/.test(label)) {
+        button.dataset.youziBound = "entry-photo";
+        button.addEventListener("click", (event) => {
+          event.preventDefault();
+          event.stopPropagation();
+          routeTo(routeMap.invoiceCamera);
+        });
+      }
+    });
+  }
+
+  function bindRiskWorkflowActions() {
+    if (currentFolder() !== routeMap.risk) return;
+    document.querySelectorAll("main button, .fixed.bottom-0 button").forEach((button) => {
+      if (button.dataset.youziBound) return;
+      const label = chineseLabel(button);
+      if (/生成说明报告草稿/.test(label)) {
+        button.dataset.youziBound = "risk-report";
+        button.addEventListener("click", (event) => {
+          event.preventDefault();
+          event.stopPropagation();
+          localStorage.setItem("youzi-risk-report-draft", "增值税专用发票连号作废异常说明草稿");
+          routeTo(routeMap.bossReport);
+        });
+      }
+      if (/忽略/.test(label)) {
+        button.dataset.youziBound = "risk-ignore";
+        button.addEventListener("click", (event) => {
+          event.preventDefault();
+          event.stopPropagation();
+          button.textContent = "已忽略";
+          document.querySelector("main")?.classList.add("opacity-90");
+          showToast("已忽略，本条仍会保留在风险记录。");
+        });
+      }
+      if (/加入待办/.test(label)) {
+        button.dataset.youziBound = "risk-task";
+        button.addEventListener("click", (event) => {
+          event.preventDefault();
+          event.stopPropagation();
+          const tasks = JSON.parse(localStorage.getItem("youzi-risk-tasks") || "[]");
+          tasks.unshift({ title: "复核连号作废发票", createdAt: new Date().toISOString() });
+          localStorage.setItem("youzi-risk-tasks", JSON.stringify(tasks.slice(0, 30)));
+          button.textContent = "已加入待办";
+          showToast("已加入任务中心。");
+        });
+      }
+    });
   }
 
   function bindLoginPage() {
@@ -1116,6 +1479,9 @@
     ensureApiClient().catch(() => {});
     normalizeMaterialIcons();
     bindDeviceInputs();
+    bindTaskWorkflowActions();
+    bindEntryWorkflowActions();
+    bindRiskWorkflowActions();
     bindNavigation();
     bindAssistantChat();
     bindModeSwitch();

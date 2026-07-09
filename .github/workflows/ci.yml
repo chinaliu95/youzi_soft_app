@@ -39,3 +39,4 @@ jobs:
           node --check public/assets/yuzu-pet.js
           python scripts/check_inline_scripts.py
           python scripts/check_product_copy.py
+          python scripts/check_h5_interaction_contract.py

@@ -201,6 +201,14 @@
       box-shadow: 0 0 18px rgba(255, 171, 164, .28);
       animation: scanline 2.5s cubic-bezier(.4, 0, .2, 1) infinite;
     }
+    .capture-idle .scan-line {
+      opacity: 0;
+      animation: none;
+    }
+    .capture-active .scan-line {
+      opacity: 1;
+      animation: scanline 2.5s cubic-bezier(.4, 0, .2, 1) infinite;
+    }
     .corner-dot {
       position: absolute;
       width: 14px;
@@ -270,6 +278,18 @@
       width: 22px;
       height: 22px;
       animation: scanIconPulse 1.8s ease-in-out infinite;
+    }
+    .capture-idle .status-pill {
+      color: var(--youzi-ink-soft);
+      background: rgba(255, 250, 245, .88);
+    }
+    .capture-idle .status-pill .icon {
+      animation: none;
+      opacity: .72;
+    }
+    .capture-active .status-pill {
+      color: #4d7658;
+      background: rgba(244, 255, 237, .86);
     }
 
     .control-bar {
@@ -426,7 +446,7 @@
   <link href="../../assets/youzi-layout-polish.css?v=20260707" rel="stylesheet" />
   <link href="../../assets/youzi-qsoft-depth.css?v=20260708" rel="stylesheet" />
 </head>
-<body>
+<body class="capture-idle">
   <svg class="icon-sprite" aria-hidden="true">
     <symbol id="icon-close" viewBox="0 0 24 24">
       <path d="M18 6 6 18"></path>
@@ -497,7 +517,7 @@
 
     <div class="status-pill">
       <svg class="icon" aria-hidden="true"><use href="#icon-scan"></use></svg>
-      智能识别中...
+      请先拍照或选相册
     </div>
   </main>
 
@@ -517,11 +537,10 @@
     </button>
   </footer>
   <script src="../../assets/youzi-motion.js?v=20260707"></script>
-  <script src="../../assets/youzi-api-client.js?v=20260709e"></script>
-  <script src="../../assets/youzi-h5-interactions.js?v=20260709e"></script>
+  <script src="../../assets/youzi-api-client.js?v=20260709f"></script>
+  <script src="../../assets/youzi-h5-interactions.js?v=20260709f"></script>
 </body>
 </html>
-
 
 
 

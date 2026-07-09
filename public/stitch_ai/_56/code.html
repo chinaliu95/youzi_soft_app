@@ -311,32 +311,105 @@
         const resultDisplay = document.getElementById('result');
         const expressionDisplay = document.getElementById('expression');
         const modeTabs = Array.from(document.querySelectorAll('.flex.gap-2.p-1.bg-surface-container button'));
+        const keypad = document.querySelector('.grid.grid-cols-4.gap-4.w-full');
         const formulaCards = Array.from(document.querySelectorAll('.cloud-card.group'));
-        let expression = '1280+4500';
+        let expression = '';
         let mode = '标准';
+        let taxRate = 0.13;
+        const history = [];
+
+        const calculatorModes = {
+            标准: {
+                helper: [['退格', '删除最后一位'], ['百分比', '把当前数转成百分数']],
+                keys: ['C', '⌫', '%', '÷', '7', '8', '9', '×', '4', '5', '6', '−', '1', '2', '3', '+', '0', '.', '00', '=']
+            },
+            科学: {
+                helper: [['角度函数', 'sin / cos / tan 按角度计算'], ['幂与开方', '平方、开方、括号组合']],
+                keys: ['C', '⌫', '(', ')', 'sin', 'cos', 'tan', '÷', '√', 'x²', 'π', '×', '7', '8', '9', '−', '4', '5', '6', '+', '1', '2', '3', '=', '0', '.', '±', '%']
+            },
+            财税: {
+                helper: [['增值税', '含税价、不含税价、税额'], ['薪酬', '个税、社保、公积金快算']],
+                keys: ['C', '⌫', '税率13%', '税率6%', '含税→未税', '未税→含税', '税额', '个税', '社保', '公积金', '7', '8', '9', '÷', '4', '5', '6', '×', '1', '2', '3', '−', '0', '.', '=', '+']
+            }
+        };
 
         function format(value) {
-            if (!Number.isFinite(value)) return '0';
+            if (!Number.isFinite(value)) return '0.00';
             return value.toLocaleString('zh-CN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
         }
 
+        function pretty(raw) {
+            return (raw || '0').replace(/\*/g, '×').replace(/\//g, '÷').replace(/-/g, '−');
+        }
+
+        function normalize(raw) {
+            return raw.replace(/×/g, '*').replace(/÷/g, '/').replace(/−/g, '-');
+        }
+
+        function isExpressionComplete(raw) {
+            const text = normalize(raw).trim();
+            return !!text && !/[+\-*/.(]$/.test(text) && /^[0-9+\-*/().\s%]+$/.test(text);
+        }
+
         function safeEval(raw) {
-            const normalized = raw.replace(/×/g, '*').replace(/÷/g, '/').replace(/−/g, '-');
-            if (!/^[0-9+\-*/().\s%]+$/.test(normalized)) throw new Error('invalid');
+            const normalized = normalize(raw);
+            if (!isExpressionComplete(normalized)) throw new Error('incomplete');
             return Function(`"use strict"; return (${normalized.replace(/%/g, '/100')})`)();
         }
 
-        function renderExpression() {
-            expressionDisplay.textContent = expression || '0';
+        function currentValue() {
             try {
-                resultDisplay.textContent = format(safeEval(expression || '0'));
+                return Number(safeEval(expression || '0'));
             } catch {
-                resultDisplay.textContent = '无法计算';
+                const last = String(expression).match(/(\d+(?:\.\d+)?)$/);
+                return last ? Number(last[1]) : 0;
             }
         }
 
+        function flashResult() {
+            resultDisplay.style.transform = 'scale(1.08)';
+            window.setTimeout(() => { resultDisplay.style.transform = 'scale(1)'; }, 180);
+        }
+
+        function renderExpression(message = '') {
+            expressionDisplay.textContent = message || pretty(expression);
+            if (!expression) {
+                resultDisplay.textContent = '0.00';
+                return;
+            }
+            if (!isExpressionComplete(expression)) {
+                resultDisplay.textContent = '继续输入';
+                return;
+            }
+            try {
+                resultDisplay.textContent = format(safeEval(expression));
+            } catch {
+                resultDisplay.textContent = '请检查表达式';
+            }
+        }
+
+        function buildButton(key) {
+            const isWide = ['含税→未税', '未税→含税', '税率13%', '税率6%'].includes(key);
+            const isPrimary = key === '=' || ['+', '−', '×', '÷'].includes(key);
+            const isSoft = ['C', '⌫', '%', '(', ')', 'sin', 'cos', 'tan', '√', 'x²', 'π', '±', '税率13%', '税率6%', '含税→未税', '未税→含税', '税额', '个税', '社保', '公积金'].includes(key);
+            return `
+                <button class="jelly-button h-16 rounded-3xl ${isPrimary ? 'bg-primary text-on-primary shadow-[0_10px_20px_rgba(135,79,76,0.20)]' : isSoft ? 'bg-secondary-container/70 text-on-secondary-container' : 'bg-surface-container-lowest text-on-surface'} flex items-center justify-center font-headline-md" data-key="${key}" style="${isWide ? 'grid-column: span 2 / span 2;' : ''}" type="button">${key}</button>
+            `;
+        }
+
+        function renderKeypad() {
+            keypad.innerHTML = calculatorModes[mode].keys.map(buildButton).join('');
+            keypad.querySelectorAll('.jelly-button').forEach((button) => {
+                button.dataset.youziBound = 'calculator';
+                button.addEventListener('touchstart', () => {
+                    window.navigator.vibrate && window.navigator.vibrate(10);
+                });
+                button.addEventListener('click', handleKey);
+            });
+        }
+
         function setMode(nextMode) {
-            mode = nextMode;
+            mode = calculatorModes[nextMode] ? nextMode : '标准';
             modeTabs.forEach((tab) => {
                 const active = tab.textContent.trim() === mode;
                 tab.classList.toggle('bg-surface-container-lowest', active);
@@ -346,86 +419,122 @@
                 tab.classList.toggle('text-on-surface-variant', !active);
                 tab.classList.toggle('font-medium', !active);
             });
-            const presets = {
-                标准: [['百分比', '当前表达式加 % 可直接算比例'], ['退格', '删除最后一位输入']],
-                科学: [['平方', '把当前结果做 x²'], ['开方', '把当前结果做 √x']],
-                财税: [['含税拆分', '按 13% 拆出不含税额'], ['个税预估', '按月薪快速估算']]
-            };
             formulaCards.forEach((card, index) => {
                 const title = card.querySelector('span.font-bold');
                 const desc = card.querySelector('span.text-xs');
-                if (title) title.textContent = presets[mode][index][0];
-                if (desc) desc.textContent = presets[mode][index][1];
+                const preset = calculatorModes[mode].helper[index];
+                if (title) title.textContent = preset[0];
+                if (desc) desc.textContent = preset[1];
+                card.dataset.youziBound = 'calculator-formula';
             });
+            renderKeypad();
+            renderExpression(mode === '财税' ? `当前税率 ${(taxRate * 100).toFixed(0)}%，请输入金额` : '');
         }
 
-        function currentValue() {
-            try {
-                return Number(safeEval(expression || '0'));
-            } catch {
-                return 0;
+        function appendOperator(key) {
+            if (!expression) {
+                expression = '0' + key;
+                return;
             }
+            if (/[+−×÷]$/.test(expression)) {
+                expression = expression.slice(0, -1) + key;
+                return;
+            }
+            expression += key;
         }
 
-        function applyFormula(index) {
+        function applyScientific(key) {
             const value = currentValue();
-            if (mode === '标准') {
-                if (index === 0) expression = `${value}/100`;
-                if (index === 1) expression = expression.slice(0, -1) || '0';
+            if (key === 'π') expression += String(Math.PI);
+            if (key === '√') expression = String(Math.sqrt(Math.max(0, value)));
+            if (key === 'x²') expression = String(value * value);
+            if (key === 'sin') expression = String(Math.sin(value * Math.PI / 180));
+            if (key === 'cos') expression = String(Math.cos(value * Math.PI / 180));
+            if (key === 'tan') expression = String(Math.tan(value * Math.PI / 180));
+            if (key === '±') expression = expression ? (String(expression).startsWith('-') ? expression.slice(1) : '-' + expression) : '-';
+        }
+
+        function applyTax(key) {
+            const value = currentValue();
+            if (key === '税率13%') {
+                taxRate = 0.13;
+                renderExpression('当前税率 13%，适合多数销售/服务票据');
+                return;
             }
-            if (mode === '科学') {
-                if (index === 0) expression = `${value}*${value}`;
-                if (index === 1) expression = `${Math.sqrt(Math.max(0, value))}`;
+            if (key === '税率6%') {
+                taxRate = 0.06;
+                renderExpression('当前税率 6%，适合部分现代服务');
+                return;
             }
-            if (mode === '财税') {
-                if (index === 0) {
-                    const tax = value / 1.13 * 0.13;
-                    expressionDisplay.textContent = `含税 ${format(value)}，税额 ${format(tax)}`;
-                    resultDisplay.textContent = format(value - tax);
+            if (key === '含税→未税') {
+                const exclusive = value / (1 + taxRate);
+                expression = String(exclusive);
+                renderExpression(`含税 ${format(value)}，税额 ${format(value - exclusive)}`);
+                flashResult();
+                return;
+            }
+            if (key === '未税→含税') {
+                const inclusive = value * (1 + taxRate);
+                expression = String(inclusive);
+                renderExpression(`未税 ${format(value)}，税额 ${format(inclusive - value)}`);
+                flashResult();
+                return;
+            }
+            if (key === '税额') {
+                expression = String(value * taxRate);
+                renderExpression(`按 ${(taxRate * 100).toFixed(0)}% 估算税额`);
+                flashResult();
+                return;
+            }
+            if (key === '个税') {
+                const taxable = Math.max(0, value - 5000);
+                const tax = taxable <= 3000 ? taxable * 0.03 : taxable <= 12000 ? taxable * 0.1 - 210 : taxable <= 25000 ? taxable * 0.2 - 1410 : taxable * 0.25 - 2660;
+                expression = String(Math.max(0, tax));
+                renderExpression(`月薪 ${format(value)}，个税快算`);
+                flashResult();
+                return;
+            }
+            if (key === '社保') {
+                expression = String(value * 0.08);
+                renderExpression(`按个人养老 8% 快算`);
+                flashResult();
+                return;
+            }
+            if (key === '公积金') {
+                expression = String(value * 0.12);
+                renderExpression(`按个人公积金 12% 快算`);
+                flashResult();
+            }
+        }
+
+        function handleKey(event) {
+            event.preventDefault();
+            event.stopPropagation();
+            const button = event.currentTarget;
+            const key = button.dataset.key;
+            if (!key) return;
+
+            if (key === 'C') expression = '';
+            else if (key === '⌫') expression = expression.slice(0, -1);
+            else if (key === '=') {
+                if (!isExpressionComplete(expression)) {
+                    renderExpression();
                     return;
                 }
-                if (index === 1) {
-                    const taxable = Math.max(0, value - 5000);
-                    const tax = taxable <= 3000 ? taxable * 0.03 : taxable <= 12000 ? taxable * 0.1 - 210 : taxable * 0.2 - 1410;
-                    expressionDisplay.textContent = `月薪 ${format(value)}，个税预估`;
-                    resultDisplay.textContent = format(Math.max(0, tax));
-                    return;
-                }
+                const value = safeEval(expression);
+                history.unshift(`${pretty(expression)} = ${format(value)}`);
+                expression = String(value);
+                flashResult();
+            } else if (['+', '−', '×', '÷'].includes(key)) appendOperator(key);
+            else if (['sin', 'cos', 'tan', '√', 'x²', 'π', '±'].includes(key)) applyScientific(key);
+            else if (['税率13%', '税率6%', '含税→未税', '未税→含税', '税额', '个税', '社保', '公积金'].includes(key)) {
+                applyTax(key);
+                return;
+            } else {
+                expression += key;
             }
             renderExpression();
         }
-
-        document.querySelectorAll('.jelly-button').forEach((button) => {
-            button.dataset.youziBound = 'calculator';
-            button.addEventListener('touchstart', () => {
-                window.navigator.vibrate && window.navigator.vibrate(10);
-            });
-            button.addEventListener('click', (event) => {
-                event.preventDefault();
-                event.stopPropagation();
-                const text = button.innerText.trim();
-                const icon = button.querySelector('.material-symbols-outlined')?.textContent.trim();
-                if (icon === 'calculate') return setMode('科学');
-                if (icon === 'receipt_long') return setMode('财税');
-                if (icon === 'history') {
-                    expressionDisplay.textContent = '上次：1,280.00 + 4,500.00';
-                    resultDisplay.textContent = '5,780.00';
-                    return;
-                }
-                if (icon === 'backspace') {
-                    expression = expression.slice(0, -1);
-                    return renderExpression();
-                }
-                if (text === '清空') expression = '';
-                else if (text === '=') {
-                    resultDisplay.style.transform = 'scale(1.08)';
-                    window.setTimeout(() => { resultDisplay.style.transform = 'scale(1)'; }, 180);
-                } else {
-                    expression += text;
-                }
-                renderExpression();
-            });
-        });
 
         modeTabs.forEach((tab) => {
             tab.dataset.youziBound = 'calculator-mode';
@@ -433,15 +542,22 @@
         });
 
         formulaCards.forEach((card, index) => {
-            card.addEventListener('click', () => applyFormula(index));
+            card.addEventListener('click', () => {
+                const helperKey = mode === '标准' ? (index === 0 ? '⌫' : '%') : mode === '科学' ? (index === 0 ? 'sin' : '√') : (index === 0 ? '含税→未税' : '个税');
+                if (helperKey === '⌫') expression = expression.slice(0, -1);
+                else if (helperKey === '%') expression += '%';
+                else if (mode === '科学') applyScientific(helperKey);
+                else {
+                    applyTax(helperKey);
+                    return;
+                }
+                renderExpression();
+            });
         });
 
         setMode(mode);
-        renderExpression();
     </script>
   <script src="../../assets/youzi-motion.js?v=20260707"></script>
-  <script src="../../assets/youzi-h5-interactions.js?v=20260709e"></script>
+  <script src="../../assets/youzi-h5-interactions.js?v=20260709f"></script>
 </body></html>
-
-
 

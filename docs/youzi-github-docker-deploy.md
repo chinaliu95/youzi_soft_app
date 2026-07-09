@@ -62,13 +62,22 @@ base64 -w0 ~/.ssh/youzi_github_actions
    - `server/.env`
    - `server/storage/uploads/`
    - Docker 数据库卷 `youzi_mysql_data`
-5. 执行：
+5. 调用远端脚本：
 
 ```bash
-docker compose up -d --build
+bash scripts/deploy_remote.sh
 ```
 
-如果服务器没有 Docker，部署脚本会先用 Docker 官方安装脚本安装 Docker Engine，并启动 Docker 服务。
+远端脚本会完成：
+
+- 检查 `server/.env` 是否存在。
+- 创建 `server/storage/uploads/`。
+- 如果服务器没有 Docker，先用 Docker 官方安装脚本安装 Docker Engine，并启动 Docker 服务。
+- 停止旧的 `youzi-api` 容器。
+- 如 `8008` 端口被旧的非 Docker 进程占用，自动释放端口。
+- 执行 `docker compose up -d --build --remove-orphans`。
+- 最多重试约 80 秒健康检查，避免容器刚启动时误判失败。
+- 如果健康检查失败，自动输出 `youzi-api` 末尾日志。
 
 6. 验证：
 

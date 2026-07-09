@@ -83,45 +83,4 @@ jobs:
           BT_PORT: ${{ secrets.BT_PORT || '22' }}
           BT_APP_DIR: ${{ secrets.BT_APP_DIR || '/www/wwwroot/youzi_soft_app' }}
         run: |
-          ssh -i ~/.ssh/id_ed25519 -p "$BT_PORT" "$BT_USER@$BT_HOST" "
-            set -e
-            cd '$BT_APP_DIR'
-            test -f server/.env
-            if ! command -v docker >/dev/null 2>&1; then
-              echo 'Docker not found. Installing Docker Engine...'
-              if ! command -v curl >/dev/null 2>&1; then
-                if command -v dnf >/dev/null 2>&1; then
-                  dnf install -y curl
-                elif command -v yum >/dev/null 2>&1; then
-                  yum install -y curl
-                elif command -v apt-get >/dev/null 2>&1; then
-                  apt-get update && apt-get install -y curl ca-certificates
-                else
-                  echo 'No supported package manager found to install curl.'
-                  exit 1
-                fi
-              fi
-              curl -fsSL https://get.docker.com -o /tmp/get-docker.sh
-              sh /tmp/get-docker.sh
-            fi
-            if command -v systemctl >/dev/null 2>&1; then
-              systemctl enable --now docker
-            else
-              service docker start || true
-            fi
-            docker --version
-            docker compose version
-            docker rm -f youzi-api >/dev/null 2>&1 || true
-            if command -v ss >/dev/null 2>&1; then
-              PIDS=\$(ss -ltnp 'sport = :8008' 2>/dev/null | awk -F'pid=' 'NR > 1 { split(\$2, a, \",\"); print a[1] }' | sort -u)
-              if [ -n \"\$PIDS\" ]; then
-                echo \"Port 8008 is busy. Stopping old process(es): \$PIDS\"
-                kill -TERM \$PIDS || true
-                sleep 2
-                kill -KILL \$PIDS >/dev/null 2>&1 || true
-              fi
-            fi
-            docker compose up -d --build
-            docker compose ps
-            python3 -c \"import json, urllib.request; data=urllib.request.urlopen('http://127.0.0.1:8008/api/health', timeout=15).read().decode(); print(data); assert json.loads(data)['status'] == 'ok'\"
-          "
+          ssh -i ~/.ssh/id_ed25519 -p "$BT_PORT" "$BT_USER@$BT_HOST" "cd '$BT_APP_DIR' && bash scripts/deploy_remote.sh"

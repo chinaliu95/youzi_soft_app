@@ -40,18 +40,19 @@ YOUZI_ADMIN_PASSWORD=你的后台强密码
 每次 push 到 `main`：
 
 1. GitHub Actions 检查 Python 与前端 JS 语法。
-2. Deploy 工作流通过 SSH 连接服务器。
-3. 使用 `rsync` 同步代码，但保留服务器上的：
+2. Deploy 工作流先检查 GitHub Secrets；未配置时会跳过部署，不会把 CI 标红。
+3. Secrets 配好后，Deploy 工作流通过 SSH 连接服务器。
+4. 使用 `rsync` 同步代码，但保留服务器上的：
    - `server/.env`
    - `server/storage/uploads/`
    - `server/youzi.db`
-4. 执行：
+5. 执行：
 
 ```bash
 docker compose up -d --build
 ```
 
-5. 验证：
+6. 验证：
 
 ```bash
 curl http://127.0.0.1:8008/api/health

@@ -15,10 +15,26 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Check deploy secrets
+        id: preflight
+        env:
+          BT_SSH_KEY: ${{ secrets.BT_SSH_KEY }}
+          BT_HOST: ${{ secrets.BT_HOST }}
+          BT_USER: ${{ secrets.BT_USER }}
+        run: |
+          if [ -n "$BT_SSH_KEY" ] && [ -n "$BT_HOST" ] && [ -n "$BT_USER" ]; then
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+            echo "Deploy skipped: set BT_HOST, BT_USER and BT_SSH_KEY repository secrets first."
+          fi
+
       - name: Install rsync
+        if: steps.preflight.outputs.ready == 'true'
         run: sudo apt-get update && sudo apt-get install -y rsync
 
       - name: Prepare SSH
+        if: steps.preflight.outputs.ready == 'true'
         env:
           BT_SSH_KEY: ${{ secrets.BT_SSH_KEY }}
           BT_HOST: ${{ secrets.BT_HOST }}
@@ -32,6 +48,7 @@ jobs:
           ssh-keyscan -p "$BT_PORT" "$BT_HOST" >> ~/.ssh/known_hosts
 
       - name: Sync code to server
+        if: steps.preflight.outputs.ready == 'true'
         env:
           BT_HOST: ${{ secrets.BT_HOST }}
           BT_USER: ${{ secrets.BT_USER }}
@@ -53,6 +70,7 @@ jobs:
             ./ "$BT_USER@$BT_HOST:$BT_APP_DIR/"
 
       - name: Rebuild Docker service
+        if: steps.preflight.outputs.ready == 'true'
         env:
           BT_HOST: ${{ secrets.BT_HOST }}
           BT_USER: ${{ secrets.BT_USER }}

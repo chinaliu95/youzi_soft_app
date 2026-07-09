@@ -1,5 +1,5 @@
 (function () {
-  const appVersion = "20260709f";
+  const appVersion = "20260709g";
   const routeMap = {
     workbench: "_36",
     assistant: "ai_4",
@@ -368,17 +368,108 @@
     return label ? chineseLabel(label) || "other" : "other";
   }
 
+  let cameraStream = null;
+  let cameraStarted = false;
+  let cameraCleanupBound = false;
+
+  function cameraVideo() {
+    return document.querySelector(".camera-preview");
+  }
+
+  function setCameraMode(mode) {
+    document.body.classList.toggle("camera-live", mode === "live");
+    document.body.classList.toggle("camera-fallback", mode === "fallback");
+    document.body.classList.toggle("camera-captured", mode === "captured");
+  }
+
   function setCaptureState(state, message) {
     if (currentFolder() !== routeMap.invoiceCamera) return;
-    document.body.classList.toggle("capture-active", state === "active");
-    document.body.classList.toggle("capture-idle", state !== "active");
+    document.body.classList.remove("capture-active", "capture-idle", "capture-ready");
+    document.body.classList.add(state === "active" ? "capture-active" : state === "ready" ? "capture-ready" : "capture-idle");
     const status = document.querySelector(".status-pill");
     if (!status || !message) return;
     const icon = status.querySelector(".icon");
     const iconClone = icon ? icon.cloneNode(true) : null;
+    const use = iconClone && iconClone.querySelector("use");
+    if (use) use.setAttribute("href", state === "active" ? "#icon-scan" : "#icon-camera");
     status.textContent = "";
     if (iconClone) status.appendChild(iconClone);
     status.append(document.createTextNode(` ${message}`));
+  }
+
+  function stopCameraPreview() {
+    if (!cameraStream) return;
+    cameraStream.getTracks().forEach((track) => track.stop());
+    cameraStream = null;
+  }
+
+  async function startCameraPreview() {
+    if (currentFolder() !== routeMap.invoiceCamera || cameraStarted) return;
+    cameraStarted = true;
+    const video = cameraVideo();
+    if (!video || !navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+      setCameraMode("fallback");
+      setCaptureState("ready", "可点拍照调用系统相机");
+      return;
+    }
+
+    setCaptureState("ready", "正在打开相机");
+    try {
+      cameraStream = await navigator.mediaDevices.getUserMedia({
+        video: {
+          facingMode: { ideal: "environment" },
+          width: { ideal: 1280 },
+          height: { ideal: 1706 }
+        },
+        audio: false
+      });
+      video.srcObject = cameraStream;
+      await video.play().catch(() => {});
+      setCameraMode("live");
+      setCaptureState("ready", "对准票据，点下方按钮拍照");
+      if (!cameraCleanupBound) {
+        cameraCleanupBound = true;
+        window.addEventListener("pagehide", stopCameraPreview);
+      }
+    } catch {
+      cameraStream = null;
+      setCameraMode("fallback");
+      setCaptureState("ready", "未拿到相机权限，可点拍照或相册选择");
+    }
+  }
+
+  function makeImageFile(blob) {
+    try {
+      return new File([blob], `invoice-${Date.now()}.jpg`, { type: "image/jpeg" });
+    } catch {
+      blob.name = `invoice-${Date.now()}.jpg`;
+      return blob;
+    }
+  }
+
+  function captureFrameFromVideo() {
+    const video = cameraVideo();
+    if (!cameraStream || !video || !video.videoWidth || !video.videoHeight) {
+      return Promise.resolve(null);
+    }
+    const canvas = document.createElement("canvas");
+    canvas.width = video.videoWidth;
+    canvas.height = video.videoHeight;
+    const context = canvas.getContext("2d");
+    if (!context) return Promise.resolve(null);
+    context.drawImage(video, 0, 0, canvas.width, canvas.height);
+    return new Promise((resolve) => {
+      canvas.toBlob((blob) => resolve(blob ? makeImageFile(blob) : null), "image/jpeg", 0.92);
+    });
+  }
+
+  async function captureFromLiveCamera() {
+    const file = await captureFrameFromVideo();
+    if (!file) return false;
+    setCameraMode("captured");
+    updateCapturePreview(file);
+    uploadIfPossible(file, appendUploadQueueItem(file));
+    return true;
   }
 
   function updateCapturePreview(file) {
@@ -392,7 +483,8 @@
     image.src = URL.createObjectURL(file);
     image.onload = () => window.setTimeout(() => URL.revokeObjectURL(image.src), 1200);
     frame.appendChild(image);
-    setCaptureState("active", `已选择 ${file.name}，正在识别`);
+    setCameraMode("captured");
+    setCaptureState("active", "图片已选好，正在识别");
   }
 
   function appendUploadQueueItem(file) {
@@ -452,7 +544,7 @@
       if (/authenticated|登录|401/i.test(message)) {
         showToast("请先登录后再上传，文件还没有发送。");
       } else if (/模型服务|API 客户端|Failed to fetch|NetworkError/i.test(message)) {
-        showToast("图片已选好，稍后可继续识别。");
+        showToast("图片已选好，检查网络后可重试上传。");
       } else {
         showToast("上传没有完成，请稍后重试。");
       }
@@ -482,7 +574,10 @@
   function bindDeviceInputs() {
     const folder = currentFolder();
     if (!["_26", "_38"].includes(folder)) return;
-    if (folder === routeMap.invoiceCamera) setCaptureState("idle", "请先拍照或选相册");
+    if (folder === routeMap.invoiceCamera) {
+      setCaptureState("ready", "相机准备中");
+      startCameraPreview();
+    }
 
     document.querySelectorAll("button").forEach((button) => {
       if (button.dataset.youziBound) return;
@@ -519,10 +614,14 @@
       }
       if (!mode) return;
       button.dataset.youziBound = "file";
-      button.addEventListener("click", (event) => {
+      button.addEventListener("click", async (event) => {
         event.preventDefault();
         event.stopPropagation();
-        if (folder === routeMap.invoiceCamera && mode === "camera") setCaptureState("idle", "相机打开后拍一张票据");
+        if (folder === routeMap.invoiceCamera && mode === "camera") {
+          setCaptureState("ready", cameraStream ? "正在拍摄当前画面" : "正在打开系统相机");
+          const captured = await captureFromLiveCamera();
+          if (captured) return;
+        }
         openFilePicker(mode);
       });
     });

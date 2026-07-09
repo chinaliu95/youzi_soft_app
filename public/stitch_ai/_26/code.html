@@ -165,7 +165,7 @@
       min-width: 260px;
       aspect-ratio: 3 / 4;
       border-radius: 34px;
-      border: 2px dashed rgba(255, 177, 159, .42);
+      border: 1px solid rgba(255, 218, 207, .86);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -191,17 +191,66 @@
       opacity: .55;
       transform: rotate(-1deg);
     }
+    .camera-preview {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0;
+      background: rgba(255, 250, 245, .72);
+      transition: opacity .32s ease;
+    }
+    .camera-live .camera-preview {
+      opacity: 1;
+    }
+    .camera-placeholder {
+      position: relative;
+      z-index: 2;
+      width: 72%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+      color: rgba(111, 74, 67, .72);
+      text-align: center;
+      transition: opacity .24s ease, transform .24s ease;
+    }
+    .camera-live .camera-placeholder,
+    .capture-active .camera-placeholder {
+      opacity: 0;
+      transform: scale(.96);
+      pointer-events: none;
+    }
+    .camera-placeholder p {
+      margin: 0;
+      font-size: 15px;
+      line-height: 1.45;
+      font-weight: 750;
+    }
+    .camera-guide {
+      position: absolute;
+      z-index: 2;
+      left: 18px;
+      right: 18px;
+      top: 18px;
+      bottom: 18px;
+      border-radius: 26px;
+      border: 1px solid rgba(255, 255, 255, .52);
+      box-shadow: inset 0 0 0 1px rgba(135, 79, 76, .05);
+      pointer-events: none;
+      opacity: .72;
+    }
     .scan-line {
       position: absolute;
+      z-index: 5;
       top: 0;
       left: 0;
       width: 100%;
       height: 3px;
       background: linear-gradient(90deg, transparent, rgba(255, 171, 164, .38), rgba(191, 232, 164, .58), transparent);
       box-shadow: 0 0 18px rgba(255, 171, 164, .28);
-      animation: scanline 2.5s cubic-bezier(.4, 0, .2, 1) infinite;
-    }
-    .capture-idle .scan-line {
       opacity: 0;
       animation: none;
     }
@@ -279,11 +328,13 @@
       height: 22px;
       animation: scanIconPulse 1.8s ease-in-out infinite;
     }
-    .capture-idle .status-pill {
+    .capture-idle .status-pill,
+    .capture-ready .status-pill {
       color: var(--youzi-ink-soft);
       background: rgba(255, 250, 245, .88);
     }
-    .capture-idle .status-pill .icon {
+    .capture-idle .status-pill .icon,
+    .capture-ready .status-pill .icon {
       animation: none;
       opacity: .72;
     }
@@ -446,7 +497,7 @@
   <link href="../../assets/youzi-layout-polish.css?v=20260707" rel="stylesheet" />
   <link href="../../assets/youzi-qsoft-depth.css?v=20260708" rel="stylesheet" />
 </head>
-<body class="capture-idle">
+<body class="capture-ready">
   <svg class="icon-sprite" aria-hidden="true">
     <symbol id="icon-close" viewBox="0 0 24 24">
       <path d="M18 6 6 18"></path>
@@ -505,19 +556,24 @@
 
   <main class="viewfinder-main">
     <section class="focus-frame" aria-label="发票取景框">
+      <video class="camera-preview" autoplay muted playsinline aria-label="相机取景画面"></video>
+      <div class="camera-guide" aria-hidden="true"></div>
       <div class="scan-line"></div>
       <div class="corner-dot lt"></div>
       <div class="corner-dot rt"></div>
       <div class="corner-dot lb"></div>
       <div class="corner-dot rb"></div>
-      <div class="target-hint">
-        <svg class="icon" aria-hidden="true"><use href="#icon-receipt"></use></svg>
+      <div class="camera-placeholder">
+        <div class="target-hint">
+          <svg class="icon" aria-hidden="true"><use href="#icon-camera"></use></svg>
+        </div>
+        <p>正在打开相机，把票据放进取景框</p>
       </div>
     </section>
 
     <div class="status-pill">
-      <svg class="icon" aria-hidden="true"><use href="#icon-scan"></use></svg>
-      请先拍照或选相册
+      <svg class="icon" aria-hidden="true"><use href="#icon-camera"></use></svg>
+      相机准备中
     </div>
   </main>
 
@@ -537,11 +593,10 @@
     </button>
   </footer>
   <script src="../../assets/youzi-motion.js?v=20260707"></script>
-  <script src="../../assets/youzi-api-client.js?v=20260709f"></script>
-  <script src="../../assets/youzi-h5-interactions.js?v=20260709f"></script>
+  <script src="../../assets/youzi-api-client.js?v=20260709g"></script>
+  <script src="../../assets/youzi-h5-interactions.js?v=20260709g"></script>
 </body>
 </html>
-
 
 
 

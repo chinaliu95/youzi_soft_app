@@ -1,0 +1,1265 @@
+﻿<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>叠叠消挑战</title>
+    <link href="data:," rel="icon" />
+    <link href="../../assets/tailwind-all.generated.css?v=20260707-local" rel="stylesheet" />
+    <link href="../../assets/material-symbols-local.css?v=20260707-local" rel="stylesheet" />
+    <style>
+      :root {
+        --surface: #fcf8f7;
+        --text: #2f2522;
+        --muted: #806965;
+        --primary: #874f4c;
+        --primary-dark: #6f403d;
+        --primary-soft: #ffdad7;
+        --peach: #ffb7b2;
+        --sky: #b7e7f7;
+        --tea: #dcebc8;
+        --cream: rgba(255, 255, 255, 0.78);
+        --line: rgba(135, 79, 76, 0.12);
+        --shadow-soft: 0 18px 42px rgba(135, 79, 76, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.86);
+        --shadow-lift: 0 14px 28px rgba(102, 67, 60, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+        --tile-w: 52px;
+        --tile-h: 60px;
+      }
+
+      * {
+        box-sizing: border-box;
+        min-width: 0;
+      }
+
+      html {
+        background: var(--surface);
+      }
+
+      body {
+        margin: 0;
+        min-height: 100dvh;
+        color: var(--text);
+        font-family: "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+        background:
+          radial-gradient(circle at 12% 4%, rgba(255, 183, 178, 0.36), transparent 220px),
+          radial-gradient(circle at 88% 8%, rgba(183, 231, 247, 0.44), transparent 220px),
+          linear-gradient(180deg, #fffafb 0%, #fff6f3 46%, #fbfdf8 100%);
+        -webkit-tap-highlight-color: transparent;
+        overflow-x: hidden;
+      }
+
+      button {
+        font: inherit;
+      }
+
+      .app {
+        width: min(100vw, 430px);
+        min-height: 100dvh;
+        margin: 0 auto;
+        padding: 10px 16px 18px;
+      }
+
+      .topbar {
+        position: sticky;
+        top: 0;
+        z-index: 40;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        padding: 8px 0 10px;
+        background: linear-gradient(180deg, rgba(252, 248, 247, 0.98), rgba(252, 248, 247, 0.7));
+        backdrop-filter: blur(18px);
+        -webkit-backdrop-filter: blur(18px);
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .brand-avatar {
+        width: 40px;
+        height: 40px;
+        padding: 3px;
+        flex: 0 0 auto;
+        border-radius: 999px;
+        background: linear-gradient(145deg, rgba(255, 183, 178, 0.78), rgba(183, 231, 247, 0.62));
+        box-shadow: 0 10px 22px rgba(135, 79, 76, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      }
+
+      .brand-avatar img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        border-radius: inherit;
+        border: 2px solid rgba(255, 255, 255, 0.86);
+      }
+
+      h1 {
+        margin: 0;
+        color: var(--primary);
+        font-size: 22px;
+        line-height: 1.12;
+        letter-spacing: 0;
+      }
+
+      .subtitle {
+        margin: 3px 0 0;
+        color: var(--muted);
+        font-size: 11px;
+        font-weight: 800;
+        line-height: 1.25;
+      }
+
+      .top-actions {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+      }
+
+      .level-pill,
+      .icon-button,
+      .soft-button {
+        border: 0;
+        cursor: pointer;
+        transition: transform 0.18s ease, box-shadow 0.18s ease, opacity 0.18s ease, filter 0.18s ease;
+      }
+
+      .level-pill {
+        height: 38px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0 12px;
+        border-radius: 999px;
+        color: var(--primary);
+        background: rgba(255, 255, 255, 0.74);
+        border: 1px solid rgba(255, 255, 255, 0.82);
+        box-shadow: var(--shadow-soft);
+        font-size: 12px;
+        font-weight: 900;
+        white-space: nowrap;
+      }
+
+      .icon-button {
+        width: 38px;
+        height: 38px;
+        display: grid;
+        place-items: center;
+        flex-shrink: 0;
+        border-radius: 14px;
+        color: var(--primary);
+        background: rgba(255, 255, 255, 0.76);
+        box-shadow: var(--shadow-soft);
+      }
+
+      .icon-button:active,
+      .soft-button:active,
+      .tile:not(:disabled):active {
+        transform: scale(0.95);
+      }
+
+      .mission-card,
+      .board-card,
+      .tray-card,
+      .hud-item {
+        border: 1px solid rgba(255, 255, 255, 0.82);
+        background: var(--cream);
+        box-shadow: var(--shadow-soft);
+        backdrop-filter: blur(18px);
+        -webkit-backdrop-filter: blur(18px);
+      }
+
+      .mission-card {
+        position: relative;
+        display: grid;
+        grid-template-columns: 1fr 58px;
+        gap: 10px;
+        align-items: center;
+        margin-top: 2px;
+        padding: 10px 12px;
+        border-radius: 24px;
+        overflow: hidden;
+      }
+
+      .mission-card::before {
+        content: "";
+        position: absolute;
+        inset: auto -20px -42px auto;
+        width: 132px;
+        height: 132px;
+        border-radius: 999px;
+        background: radial-gradient(circle, rgba(183, 231, 247, 0.58), transparent 68%);
+        pointer-events: none;
+      }
+
+      .mission-kicker {
+        display: inline-flex;
+        width: fit-content;
+        align-items: center;
+        gap: 5px;
+        color: #356572;
+        font-size: 11px;
+        font-weight: 900;
+      }
+
+      .mission-title {
+        margin: 4px 0 0;
+        color: var(--primary);
+        font-size: 14px;
+        font-weight: 900;
+        line-height: 1.25;
+      }
+
+      .mission-note {
+        margin: 3px 0 0;
+        color: var(--muted);
+        font-size: 10px;
+        font-weight: 700;
+        line-height: 1.35;
+      }
+
+      .mission-badge {
+        position: relative;
+        width: 58px;
+        height: 58px;
+        flex: 0 0 auto;
+        display: grid;
+        place-items: center;
+        border-radius: 21px;
+        background: linear-gradient(145deg, rgba(255, 218, 215, 0.72), rgba(223, 244, 251, 0.7));
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.88), 0 12px 24px rgba(135, 79, 76, 0.12);
+      }
+
+      .mission-badge img {
+        width: 76%;
+        height: 76%;
+        object-fit: contain;
+        filter: drop-shadow(0 8px 10px rgba(135, 79, 76, 0.12));
+        animation: mascotFloat 4s ease-in-out infinite;
+      }
+
+      @keyframes mascotFloat {
+        0%, 100% { transform: translateY(0) rotate(-1deg); }
+        50% { transform: translateY(-4px) rotate(2deg); }
+      }
+
+      .hud {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+        gap: 8px;
+        margin: 8px 0;
+      }
+
+      .hud-item {
+        min-height: 48px;
+        padding: 8px 10px;
+        border-radius: 18px;
+      }
+
+      .hud-label {
+        display: block;
+        color: var(--muted);
+        font-size: 10px;
+        font-weight: 900;
+        line-height: 1;
+      }
+
+      .hud-value {
+        display: flex;
+        align-items: baseline;
+        gap: 4px;
+        margin-top: 6px;
+        color: var(--primary);
+        font-size: 19px;
+        font-weight: 950;
+        line-height: 1;
+      }
+
+      .hud-value small {
+        color: var(--muted);
+        font-size: 10px;
+        font-weight: 900;
+      }
+
+      .board-card {
+        position: relative;
+        border-radius: 30px;
+        padding: 11px;
+        overflow: hidden;
+      }
+
+      .board-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 9px;
+      }
+
+      .board-title {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        min-width: 0;
+      }
+
+      .board-title h2 {
+        margin: 0;
+        color: var(--primary);
+        font-size: 15px;
+        line-height: 1.2;
+      }
+
+      .board-title span {
+        color: var(--muted);
+        font-size: 11px;
+        font-weight: 800;
+      }
+
+      .status-chip {
+        min-height: 28px;
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        padding: 0 10px;
+        border-radius: 999px;
+        color: #356572;
+        background: rgba(183, 231, 247, 0.62);
+        border: 1px solid rgba(255, 255, 255, 0.78);
+        font-size: 11px;
+        font-weight: 900;
+        white-space: nowrap;
+      }
+
+      .board-viewport {
+        position: relative;
+        min-height: 372px;
+        border-radius: 24px;
+        background:
+          radial-gradient(circle at 50% 18%, rgba(255, 218, 215, 0.56), transparent 176px),
+          radial-gradient(circle at 24% 74%, rgba(183, 231, 247, 0.34), transparent 130px),
+          linear-gradient(180deg, rgba(255, 255, 255, 0.66), rgba(255, 247, 245, 0.62));
+        border: 1px solid rgba(255, 255, 255, 0.84);
+        overflow: hidden;
+      }
+
+      .board-viewport::before,
+      .board-viewport::after {
+        content: "";
+        position: absolute;
+        inset: 18px;
+        border-radius: 28px;
+        border: 1px dashed rgba(135, 79, 76, 0.08);
+        pointer-events: none;
+      }
+
+      .board-viewport::after {
+        inset: 48px 34px;
+        border-color: rgba(53, 101, 114, 0.08);
+      }
+
+      .board-inner {
+        position: absolute;
+        left: 50%;
+        top: 16px;
+        width: 344px;
+        height: 352px;
+        transform-origin: top center;
+      }
+
+      .tile {
+        position: absolute;
+        width: var(--tile-w);
+        height: var(--tile-h);
+        border: 1px solid rgba(255, 255, 255, 0.9);
+        border-radius: 18px;
+        padding: 4px;
+        color: var(--tile-ink, var(--primary));
+        background:
+          linear-gradient(145deg, rgba(255, 255, 255, 0.94), rgba(255, 255, 255, 0.58)),
+          var(--tile-bg, var(--primary-soft));
+        box-shadow: var(--shadow-lift);
+        cursor: pointer;
+        transform-origin: 50% 80%;
+      }
+
+      .tile:disabled {
+        cursor: not-allowed;
+      }
+
+      .tile.is-locked {
+        opacity: 0.5;
+        filter: saturate(0.72);
+        box-shadow: 0 8px 16px rgba(102, 67, 60, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.76);
+      }
+
+      .tile.is-locked::after {
+        content: "";
+        position: absolute;
+        inset: 5px;
+        border-radius: 14px;
+        background: linear-gradient(145deg, rgba(255, 255, 255, 0.26), rgba(82, 67, 66, 0.05));
+      }
+
+      .tile:not(.is-locked) {
+        outline: 1px solid rgba(255, 255, 255, 0.76);
+        outline-offset: -3px;
+      }
+
+      .tile:not(.is-locked):hover {
+        filter: brightness(1.02);
+      }
+
+      .tile.is-hint {
+        outline: 3px solid rgba(53, 101, 114, 0.42);
+        outline-offset: 3px;
+        animation: hintPulse 0.9s ease-in-out infinite;
+      }
+
+      .tile.is-pop {
+        animation: tilePop 0.26s cubic-bezier(0.25, 1.25, 0.35, 1) both;
+      }
+
+      @keyframes hintPulse {
+        0%, 100% { transform: translateY(0) scale(1); }
+        50% { transform: translateY(-3px) scale(1.035); }
+      }
+
+      @keyframes tilePop {
+        0% { transform: translateY(0) scale(0.98); }
+        70% { transform: translateY(-5px) scale(1.05); }
+        100% { transform: translateY(0) scale(1); }
+      }
+
+      .tile-icon {
+        display: grid;
+        place-items: center;
+        width: 100%;
+        height: 34px;
+        border-radius: 12px;
+        background: rgba(255, 255, 255, 0.58);
+      }
+
+      .tile-icon .material-symbols-outlined {
+        font-size: 22px;
+        line-height: 1;
+      }
+
+      .tile-label {
+        display: block;
+        margin-top: 3px;
+        color: rgba(47, 37, 34, 0.82);
+        font-size: 10px;
+        font-weight: 950;
+        line-height: 1;
+        text-align: center;
+        white-space: nowrap;
+      }
+
+      .tile.is-locked .tile-label {
+        opacity: 0.62;
+      }
+
+      .tray-card {
+        position: sticky;
+        bottom: 8px;
+        z-index: 28;
+        margin-top: 10px;
+        padding: 10px;
+        border-radius: 26px;
+      }
+
+      .tray-title {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 7px;
+      }
+
+      .tray-title strong {
+        color: var(--primary);
+        font-size: 13px;
+      }
+
+      .tray-title span {
+        color: var(--muted);
+        font-size: 11px;
+        font-weight: 900;
+        text-align: right;
+      }
+
+      .tray-meter {
+        height: 6px;
+        margin-bottom: 8px;
+        border-radius: 999px;
+        overflow: hidden;
+        background: rgba(247, 243, 242, 0.86);
+        box-shadow: inset 3px 3px 7px rgba(135, 79, 76, 0.05), inset -3px -3px 7px rgba(255, 255, 255, 0.82);
+      }
+
+      .tray-meter-fill {
+        width: 0;
+        height: 100%;
+        border-radius: inherit;
+        background: linear-gradient(90deg, var(--sky), var(--primary-soft), var(--primary));
+        transition: width 0.22s ease;
+      }
+
+      .tray {
+        display: grid;
+        grid-template-columns: repeat(7, minmax(0, 1fr));
+        gap: 5px;
+      }
+
+      .slot {
+        min-width: 0;
+        height: 45px;
+        display: grid;
+        place-items: center;
+        border-radius: 15px;
+        background: rgba(247, 243, 242, 0.78);
+        box-shadow: inset 4px 4px 9px rgba(135, 79, 76, 0.06), inset -4px -4px 9px rgba(255, 255, 255, 0.9);
+        border: 1px solid rgba(255, 255, 255, 0.78);
+      }
+
+      .slot.is-filled {
+        background: rgba(255, 255, 255, 0.84);
+      }
+
+      .tray-tile {
+        width: 35px;
+        height: 38px;
+        display: grid;
+        place-items: center;
+        border-radius: 13px;
+        color: var(--tile-ink, var(--primary));
+        background:
+          linear-gradient(145deg, rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0.2)),
+          var(--tile-bg, var(--primary-soft));
+        border: 1px solid rgba(255, 255, 255, 0.88);
+        box-shadow: 0 7px 12px rgba(102, 67, 60, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.82);
+      }
+
+      .tray-tile .material-symbols-outlined {
+        font-size: 22px;
+      }
+
+      .tools {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 8px;
+        margin-top: 9px;
+      }
+
+      .soft-button {
+        min-height: 40px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 4px;
+        border-radius: 18px;
+        color: var(--primary);
+        background: rgba(255, 255, 255, 0.74);
+        border: 1px solid rgba(255, 255, 255, 0.82);
+        box-shadow: var(--shadow-soft);
+        font-size: 11px;
+        font-weight: 950;
+        white-space: nowrap;
+      }
+
+      .soft-button .material-symbols-outlined {
+        font-size: 17px;
+      }
+
+      .soft-button.primary {
+        color: #fff;
+        background: linear-gradient(145deg, #a36a66, #874f4c);
+      }
+
+      .soft-button:disabled {
+        opacity: 0.42;
+        cursor: not-allowed;
+        box-shadow: none;
+      }
+
+      .toast {
+        min-height: 22px;
+        margin-top: 7px;
+        color: var(--muted);
+        font-size: 11px;
+        font-weight: 900;
+        text-align: center;
+        line-height: 1.35;
+      }
+
+      .modal {
+        position: fixed;
+        inset: 0;
+        z-index: 60;
+        display: none;
+        place-items: center;
+        padding: 24px;
+        background: rgba(47, 37, 34, 0.18);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+      }
+
+      .modal.show {
+        display: grid;
+      }
+
+      .modal-card {
+        width: min(100%, 340px);
+        padding: 24px;
+        border-radius: 30px;
+        background: rgba(255, 255, 255, 0.92);
+        border: 1px solid rgba(255, 255, 255, 0.88);
+        box-shadow: 0 28px 90px rgba(47, 37, 34, 0.22);
+        text-align: center;
+      }
+
+      .modal-mascot {
+        width: 76px;
+        height: 76px;
+        margin: 0 auto 12px;
+        border-radius: 26px;
+        display: grid;
+        place-items: center;
+        background: linear-gradient(145deg, rgba(255, 218, 215, 0.72), rgba(183, 231, 247, 0.62));
+      }
+
+      .modal-mascot img {
+        width: 78%;
+        height: 78%;
+        object-fit: contain;
+      }
+
+      .modal-card h2 {
+        margin: 0;
+        color: var(--primary);
+        font-size: 24px;
+      }
+
+      .modal-card p {
+        margin: 10px 0 18px;
+        color: var(--muted);
+        font-size: 14px;
+        line-height: 1.6;
+      }
+
+      @media (max-width: 360px) {
+        :root {
+          --tile-w: 50px;
+          --tile-h: 58px;
+        }
+
+        .app {
+          padding-left: 12px;
+          padding-right: 12px;
+        }
+
+        .mission-title {
+          font-size: 13px;
+        }
+
+        .mission-note {
+          display: none;
+        }
+
+        .hud {
+          gap: 6px;
+        }
+
+        .hud-item {
+          border-radius: 17px;
+          padding-inline: 8px;
+        }
+
+        .board-card,
+        .tray-card {
+          padding: 10px;
+        }
+
+        .tray {
+          gap: 4px;
+        }
+
+        .soft-button {
+          min-height: 39px;
+          border-radius: 16px;
+          font-size: 10px;
+        }
+      }
+
+      @media (max-width: 370px) and (max-height: 800px) {
+        .tray-card {
+          position: relative;
+          bottom: auto;
+        }
+      }
+
+      @media (max-width: 330px) {
+        h1 {
+          font-size: 20px;
+        }
+
+        .subtitle,
+        .mission-note {
+          font-size: 10px;
+        }
+
+        .brand-avatar {
+          width: 36px;
+          height: 36px;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .tile,
+        .soft-button,
+        .icon-button,
+        .mission-badge img {
+          transition: none;
+          animation: none !important;
+        }
+      }
+    </style>
+    <link href="../../assets/youzi-layout-polish.css?v=20260707" rel="stylesheet" />
+  <link href="../../assets/youzi-qsoft-depth.css?v=20260708" rel="stylesheet" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-avatar">
+            <img src="../../assets/yuzu-qbot-cutout.png" alt="小柚游戏助手" data-youzi-logo />
+          </span>
+          <div>
+            <h1>叠叠消挑战</h1>
+            <p class="subtitle">看上层 · 凑三张 · 别满槽</p>
+          </div>
+        </div>
+        <div class="top-actions">
+          <span class="level-pill" id="levelPill">第 1 关</span>
+          <button class="icon-button" id="restartTop" type="button" aria-label="重新开局">
+            <span class="material-symbols-outlined">refresh</span>
+          </button>
+        </div>
+      </header>
+
+      <section class="mission-card" aria-label="本关目标">
+        <div>
+          <span class="mission-kicker"><span class="material-symbols-outlined text-[14px]">flag</span>本关目标</span>
+          <p class="mission-title">清空 66 张牌。</p>
+          <p class="mission-note" id="missionNote">亮牌可点，别让槽满。</p>
+        </div>
+        <div class="mission-badge" aria-hidden="true">
+          <img src="../../assets/yuzu-qbot-cutout.png" alt="" />
+        </div>
+      </section>
+
+      <section class="hud" aria-label="游戏状态">
+        <div class="hud-item">
+          <span class="hud-label">剩余牌</span>
+          <strong class="hud-value"><span id="remainText">0</span><small>张</small></strong>
+        </div>
+        <div class="hud-item">
+          <span class="hud-label">步数</span>
+          <strong class="hud-value"><span id="movesText">0</span><small>步</small></strong>
+        </div>
+        <div class="hud-item">
+          <span class="hud-label">得分</span>
+          <strong class="hud-value"><span id="scoreText">0</span></strong>
+        </div>
+      </section>
+
+      <section class="board-card" aria-label="叠叠消牌堆">
+        <div class="board-head">
+          <div class="board-title">
+            <h2>牌堆</h2>
+            <span id="boardHintText">优先清上层亮牌</span>
+          </div>
+          <span class="status-chip" id="statusChip">
+            <span class="material-symbols-outlined text-[14px]">touch_app</span>
+            可点亮牌
+          </span>
+        </div>
+        <div class="board-viewport" id="boardViewport">
+          <div class="board-inner" id="boardInner"></div>
+        </div>
+      </section>
+
+      <section class="tray-card" aria-label="底部槽位">
+        <div class="tray-title">
+          <strong>临时槽 <span id="trayText">0/7</span></strong>
+          <span id="comboText">三张同图会自动消除</span>
+        </div>
+        <div class="tray-meter" aria-hidden="true">
+          <div class="tray-meter-fill" id="trayMeter"></div>
+        </div>
+        <div class="tray" id="tray"></div>
+        <div class="tools">
+          <button class="soft-button" id="undoButton" type="button">
+            <span class="material-symbols-outlined">undo</span><span>撤回</span>
+          </button>
+          <button class="soft-button" id="shuffleButton" type="button">
+            <span class="material-symbols-outlined">shuffle</span><span>洗牌</span>
+          </button>
+          <button class="soft-button" id="hintButton" type="button">
+            <span class="material-symbols-outlined">tips_and_updates</span><span>提示</span>
+          </button>
+          <button class="soft-button primary" id="restartButton" type="button">
+            <span class="material-symbols-outlined">replay</span><span>重开</span>
+          </button>
+        </div>
+        <div class="toast" id="toast" role="status" aria-live="polite"></div>
+      </section>
+    </main>
+
+    <div class="modal" id="resultModal" aria-live="polite">
+      <div class="modal-card">
+        <div class="modal-mascot" aria-hidden="true">
+          <img src="../../assets/yuzu-qbot-cutout.png" alt="" />
+        </div>
+        <h2 id="resultTitle">过关啦</h2>
+        <p id="resultText">这一局顺序很好，休息一下也很会安排。</p>
+        <button class="soft-button primary" id="resultAction" type="button">下一关</button>
+      </div>
+    </div>
+
+    <script>
+      (() => {
+        const TILE_W = 52;
+        const TILE_H = 60;
+        const BOARD_W = 344;
+        const BOARD_H = 352;
+        const SLOT_COUNT = 7;
+        const MAX_UNDO = 3;
+        const MAX_SHUFFLE = 2;
+        const MAX_HINT = 3;
+
+        const tileTypes = [
+          { id: "invoice", label: "发票", icon: "receipt_long", bg: "#ffdad7", ink: "#874f4c" },
+          { id: "stamp", label: "印章", icon: "approval", bg: "#ffd7d2", ink: "#9b4f4b" },
+          { id: "leaf", label: "叶子", icon: "eco", bg: "#dcebc8", ink: "#4c583c" },
+          { id: "cloud", label: "软云", icon: "cloud", bg: "#dff4fb", ink: "#356572" },
+          { id: "folder", label: "资料", icon: "folder", bg: "#ffe2c8", ink: "#745945" },
+          { id: "coin", label: "金币", icon: "paid", bg: "#ffe7a8", ink: "#755c11" },
+          { id: "cup", label: "茶杯", icon: "local_cafe", bg: "#f0d9c5", ink: "#745945" },
+          { id: "bubble", label: "泡泡", icon: "bubble_chart", bg: "#cdeff7", ink: "#356572" },
+          { id: "star", label: "星星", icon: "kid_star", bg: "#f7e5ff", ink: "#6b5072" }
+        ];
+
+        const state = {
+          level: 1,
+          tiles: [],
+          tray: [],
+          history: [],
+          undoLeft: MAX_UNDO,
+          shuffleLeft: MAX_SHUFFLE,
+          hintLeft: MAX_HINT,
+          hintIds: new Set(),
+          gameOver: false,
+          won: false,
+          toast: "先点没有被压住的亮牌。",
+          moves: 0,
+          score: 0,
+          lastPickedId: null
+        };
+
+        const boardViewport = document.getElementById("boardViewport");
+        const boardInner = document.getElementById("boardInner");
+        const trayEl = document.getElementById("tray");
+        const levelPill = document.getElementById("levelPill");
+        const remainText = document.getElementById("remainText");
+        const movesText = document.getElementById("movesText");
+        const scoreText = document.getElementById("scoreText");
+        const trayText = document.getElementById("trayText");
+        const comboText = document.getElementById("comboText");
+        const trayMeter = document.getElementById("trayMeter");
+        const statusChip = document.getElementById("statusChip");
+        const boardHintText = document.getElementById("boardHintText");
+        const missionNote = document.getElementById("missionNote");
+        const toast = document.getElementById("toast");
+        const modal = document.getElementById("resultModal");
+        const resultTitle = document.getElementById("resultTitle");
+        const resultText = document.getElementById("resultText");
+        const resultAction = document.getElementById("resultAction");
+        const undoButton = document.getElementById("undoButton");
+        const shuffleButton = document.getElementById("shuffleButton");
+        const hintButton = document.getElementById("hintButton");
+        const restartButton = document.getElementById("restartButton");
+        const restartTop = document.getElementById("restartTop");
+
+        function shuffle(list) {
+          const items = list.slice();
+          for (let index = items.length - 1; index > 0; index -= 1) {
+            const target = Math.floor(Math.random() * (index + 1));
+            [items[index], items[target]] = [items[target], items[index]];
+          }
+          return items;
+        }
+
+        function createPositions() {
+          const positions = [];
+          const pushGrid = (layer, cols, rows, startX, startY, gapX, gapY) => {
+            for (let row = 0; row < rows; row += 1) {
+              for (let col = 0; col < cols; col += 1) {
+                positions.push({
+                  layer,
+                  x: startX + col * gapX,
+                  y: startY + row * gapY
+                });
+              }
+            }
+          };
+
+          pushGrid(0, 6, 5, 10, 22, 52, 50);
+          pushGrid(1, 5, 4, 36, 48, 52, 50);
+          pushGrid(2, 4, 3, 62, 82, 52, 50);
+          pushGrid(3, 2, 2, 117, 124, 58, 54);
+          return positions;
+        }
+
+        function createTileTypes(count) {
+          const triples = [];
+          for (let index = 0; index < count / 3; index += 1) {
+            const type = tileTypes[(index + state.level) % tileTypes.length].id;
+            triples.push(type, type, type);
+          }
+          return shuffle(triples);
+        }
+
+        function newGame(level = state.level) {
+          const positions = createPositions();
+          const typeIds = createTileTypes(positions.length);
+          state.level = level;
+          state.tiles = positions.map((position, index) => ({
+            id: `tile_${Date.now()}_${index}`,
+            type: typeIds[index],
+            x: position.x,
+            y: position.y,
+            layer: position.layer,
+            onBoard: true
+          }));
+          state.tray = [];
+          state.history = [];
+          state.undoLeft = MAX_UNDO;
+          state.shuffleLeft = MAX_SHUFFLE;
+          state.hintLeft = MAX_HINT;
+          state.hintIds = new Set();
+          state.gameOver = false;
+          state.won = false;
+          state.toast = "先点没有被压住的亮牌。";
+          state.moves = 0;
+          state.score = 0;
+          state.lastPickedId = null;
+          hideModal();
+          render();
+        }
+
+        function typeFor(id) {
+          return tileTypes.find((item) => item.id === id) || tileTypes[0];
+        }
+
+        function rect(tile) {
+          return {
+            left: tile.x,
+            top: tile.y,
+            right: tile.x + TILE_W,
+            bottom: tile.y + TILE_H
+          };
+        }
+
+        function overlaps(a, b) {
+          const ax = rect(a);
+          const bx = rect(b);
+          const width = Math.min(ax.right, bx.right) - Math.max(ax.left, bx.left);
+          const height = Math.min(ax.bottom, bx.bottom) - Math.max(ax.top, bx.top);
+          return width > 12 && height > 12;
+        }
+
+        function isCovered(tile) {
+          if (!tile.onBoard) return false;
+          return state.tiles.some((other) => (
+            other.onBoard &&
+            other.id !== tile.id &&
+            other.layer > tile.layer &&
+            overlaps(tile, other)
+          ));
+        }
+
+        function availableTiles() {
+          return state.tiles.filter((tile) => tile.onBoard && !isCovered(tile));
+        }
+
+        function snapshot() {
+          return {
+            tiles: state.tiles.map((tile) => ({ ...tile })),
+            tray: state.tray.map((tile) => ({ ...tile })),
+            undoLeft: state.undoLeft,
+            shuffleLeft: state.shuffleLeft,
+            hintLeft: state.hintLeft,
+            toast: state.toast,
+            moves: state.moves,
+            score: state.score,
+            lastPickedId: state.lastPickedId
+          };
+        }
+
+        function restore(saved) {
+          state.tiles = saved.tiles.map((tile) => ({ ...tile }));
+          state.tray = saved.tray.map((tile) => ({ ...tile }));
+          state.undoLeft = saved.undoLeft;
+          state.shuffleLeft = saved.shuffleLeft;
+          state.hintLeft = saved.hintLeft;
+          state.hintIds = new Set();
+          state.toast = saved.toast || "已撤回上一步。";
+          state.moves = saved.moves || 0;
+          state.score = saved.score || 0;
+          state.lastPickedId = saved.lastPickedId || null;
+          state.gameOver = false;
+          state.won = false;
+          hideModal();
+          render();
+        }
+
+        function pushHistory() {
+          state.history.push(snapshot());
+          if (state.history.length > 20) {
+            state.history.shift();
+          }
+        }
+
+        function clickTile(tileId) {
+          if (state.gameOver || state.won) return;
+          const tile = state.tiles.find((item) => item.id === tileId);
+          if (!tile || !tile.onBoard || isCovered(tile)) {
+            state.toast = "这张还被压着，先清上层亮牌。";
+            render();
+            return;
+          }
+
+          pushHistory();
+          tile.onBoard = false;
+          state.tray.push({ id: tile.id, type: tile.type });
+          state.moves += 1;
+          state.score += 5;
+          state.lastPickedId = tile.id;
+          state.hintIds = new Set();
+          resolveMatches(tile.type);
+          checkResult();
+          render();
+        }
+
+        function resolveMatches(typeId) {
+          const matches = state.tray
+            .map((tile, index) => ({ tile, index }))
+            .filter((item) => item.tile.type === typeId);
+
+          if (matches.length >= 3) {
+            const removeIndexes = new Set(matches.slice(0, 3).map((item) => item.index));
+            state.tray = state.tray.filter((_, index) => !removeIndexes.has(index));
+            state.score += 40 + Math.max(0, 7 - state.tray.length) * 2;
+            state.toast = `消掉 3 张${typeFor(typeId).label}，槽位舒服了。`;
+          } else {
+            state.toast = "已进槽，继续凑三张同图。";
+          }
+        }
+
+        function checkResult() {
+          const remaining = state.tiles.filter((tile) => tile.onBoard).length;
+          if (state.tray.length >= SLOT_COUNT) {
+            state.gameOver = true;
+            showModal("槽位满啦", "这局顺序有点挤，先清更上层、先凑已有同图会稳很多。", "重新开局", () => newGame(state.level));
+            return;
+          }
+
+          if (remaining === 0 && state.tray.length === 0) {
+            state.won = true;
+            state.score += Math.max(0, 260 - state.moves * 2);
+            showModal("过关啦", `第 ${state.level} 关清得很漂亮，用了 ${state.moves} 步。下一关会更绕一点。`, "下一关", () => newGame(state.level + 1));
+          }
+        }
+
+        function undo() {
+          if (state.undoLeft <= 0 || state.history.length === 0) return;
+          const saved = state.history.pop();
+          saved.undoLeft = state.undoLeft - 1;
+          restore(saved);
+          state.toast = `已撤回一步，还能撤回 ${state.undoLeft} 次。`;
+          render();
+        }
+
+        function shuffleBoard() {
+          if (state.shuffleLeft <= 0 || state.gameOver || state.won) return;
+          pushHistory();
+          const boardTiles = state.tiles.filter((tile) => tile.onBoard);
+          const typeIds = shuffle(boardTiles.map((tile) => tile.type));
+          boardTiles.forEach((tile, index) => {
+            tile.type = typeIds[index];
+          });
+          state.shuffleLeft -= 1;
+          state.score = Math.max(0, state.score - 15);
+          state.hintIds = new Set();
+          state.toast = `牌面已经洗软了，还能洗牌 ${state.shuffleLeft} 次。`;
+          render();
+        }
+
+        function hint() {
+          if (state.hintLeft <= 0 || state.gameOver || state.won) return;
+          const available = availableTiles();
+          if (available.length === 0) return;
+
+          const trayCounts = state.tray.reduce((map, tile) => {
+            map[tile.type] = (map[tile.type] || 0) + 1;
+            return map;
+          }, {});
+
+          let targetType = Object.keys(trayCounts)
+            .sort((a, b) => trayCounts[b] - trayCounts[a])
+            .find((type) => available.some((tile) => tile.type === type));
+
+          if (!targetType) {
+            const availableCounts = available.reduce((map, tile) => {
+              map[tile.type] = (map[tile.type] || 0) + 1;
+              return map;
+            }, {});
+            targetType = Object.keys(availableCounts).sort((a, b) => availableCounts[b] - availableCounts[a])[0];
+          }
+
+          state.hintIds = new Set(available.filter((tile) => tile.type === targetType).slice(0, 3).map((tile) => tile.id));
+          state.hintLeft -= 1;
+          state.score = Math.max(0, state.score - 8);
+          state.toast = `可以先看看${typeFor(targetType).label}。还剩 ${state.hintLeft} 次提示。`;
+          render();
+          window.setTimeout(() => {
+            state.hintIds = new Set();
+            render();
+          }, 2200);
+        }
+
+        function showModal(title, text, actionLabel, action) {
+          resultTitle.textContent = title;
+          resultText.textContent = text;
+          resultAction.textContent = actionLabel;
+          resultAction.onclick = action;
+          modal.classList.add("show");
+        }
+
+        function hideModal() {
+          modal.classList.remove("show");
+        }
+
+        function renderBoard() {
+          boardInner.innerHTML = "";
+          const tiles = state.tiles
+            .filter((tile) => tile.onBoard)
+            .slice()
+            .sort((a, b) => a.layer - b.layer || a.y - b.y);
+
+          tiles.forEach((tile) => {
+            const type = typeFor(tile.type);
+            const covered = isCovered(tile);
+            const button = document.createElement("button");
+            button.type = "button";
+            button.className = `tile${covered ? " is-locked" : ""}${state.hintIds.has(tile.id) ? " is-hint" : ""}${state.lastPickedId === tile.id ? " is-pop" : ""}`;
+            button.style.left = `${tile.x}px`;
+            button.style.top = `${tile.y}px`;
+            button.style.zIndex = String(tile.layer * 100 + tile.y);
+            button.style.setProperty("--tile-bg", type.bg);
+            button.style.setProperty("--tile-ink", type.ink);
+            button.disabled = covered || state.gameOver || state.won;
+            button.setAttribute("aria-label", `${covered ? "被遮挡的" : "可点击的"}${type.label}`);
+            button.innerHTML = `
+              <span class="tile-icon"><span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1;">${type.icon}</span></span>
+              <span class="tile-label">${type.label}</span>
+            `;
+            button.addEventListener("click", () => clickTile(tile.id));
+            boardInner.appendChild(button);
+          });
+        }
+
+        function renderTray() {
+          trayEl.innerHTML = "";
+          for (let index = 0; index < SLOT_COUNT; index += 1) {
+            const slot = document.createElement("div");
+            slot.className = `slot${state.tray[index] ? " is-filled" : ""}`;
+            const trayTile = state.tray[index];
+            if (trayTile) {
+              const type = typeFor(trayTile.type);
+              const item = document.createElement("div");
+              item.className = "tray-tile";
+              item.style.setProperty("--tile-bg", type.bg);
+              item.style.setProperty("--tile-ink", type.ink);
+              item.innerHTML = `<span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1;">${type.icon}</span>`;
+              slot.appendChild(item);
+            }
+            trayEl.appendChild(slot);
+          }
+        }
+
+        function setButton(button, icon, label, count) {
+          button.innerHTML = `<span class="material-symbols-outlined">${icon}</span><span>${label} ${count}</span>`;
+        }
+
+        function renderStats() {
+          const remaining = state.tiles.filter((tile) => tile.onBoard).length;
+          const available = availableTiles().length;
+          const pressure = Math.round((state.tray.length / SLOT_COUNT) * 100);
+          levelPill.textContent = `第 ${state.level} 关`;
+          remainText.textContent = String(remaining);
+          movesText.textContent = String(state.moves);
+          scoreText.textContent = String(state.score);
+          trayText.textContent = `${state.tray.length}/7`;
+          trayMeter.style.width = `${pressure}%`;
+          comboText.textContent = state.tray.length >= 5 ? "槽位紧张，先凑三张" : "三张同图会自动消除";
+          missionNote.textContent = state.tray.length >= 5 ? "现在别贪多，先找槽里已有的同图。" : "亮牌可点，灰牌还被压着。槽位紧张时先凑已有同图。";
+          boardHintText.textContent = remaining <= 24 ? "快收尾了，别让槽位爆掉" : "优先清上层亮牌";
+          statusChip.innerHTML = `<span class="material-symbols-outlined text-[14px]">touch_app</span>${available} 张可点`;
+          toast.textContent = state.toast;
+          setButton(undoButton, "undo", "撤回", state.undoLeft);
+          setButton(shuffleButton, "shuffle", "洗牌", state.shuffleLeft);
+          setButton(hintButton, "tips_and_updates", "提示", state.hintLeft);
+          restartButton.innerHTML = `<span class="material-symbols-outlined">replay</span><span>重开</span>`;
+          undoButton.disabled = state.undoLeft <= 0 || state.history.length === 0;
+          shuffleButton.disabled = state.shuffleLeft <= 0 || state.gameOver || state.won;
+          hintButton.disabled = state.hintLeft <= 0 || state.gameOver || state.won;
+        }
+
+        function fitBoard() {
+          const availableWidth = Math.max(280, boardViewport.clientWidth - 14);
+          const scale = Math.min(1, availableWidth / BOARD_W);
+          boardInner.style.transform = `translateX(-50%) scale(${scale})`;
+          boardViewport.style.minHeight = `${Math.ceil(BOARD_H * scale + 30)}px`;
+        }
+
+        function render() {
+          fitBoard();
+          renderBoard();
+          renderTray();
+          renderStats();
+        }
+
+        undoButton.addEventListener("click", undo);
+        shuffleButton.addEventListener("click", shuffleBoard);
+        hintButton.addEventListener("click", hint);
+        restartButton.addEventListener("click", () => newGame(state.level));
+        restartTop.addEventListener("click", () => newGame(state.level));
+        window.addEventListener("resize", render);
+
+        newGame(1);
+      })();
+    </script>
+    <script src="../../assets/youzi-motion.js?v=20260707"></script>
+    <script src="../../assets/youzi-h5-interactions.js?v=20260709a"></script>
+</body>
+</html>
+
+
+
+

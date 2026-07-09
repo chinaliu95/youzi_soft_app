@@ -1,0 +1,850 @@
+﻿<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>平台后台总览</title>
+    <link href="data:," rel="icon" />
+    <link rel="stylesheet" href="../../assets/material-symbols-local.css" />
+    <style>
+      :root {
+        --bg: #fff8f6;
+        --surface: rgba(255, 255, 255, 0.82);
+        --surface-strong: #ffffff;
+        --text: #322522;
+        --muted: #826c64;
+        --line: rgba(132, 91, 75, 0.14);
+        --primary: #a96f67;
+        --primary-strong: #824d48;
+        --green: #6ea76d;
+        --mint: #cfeede;
+        --peach: #ffd6c2;
+        --blue: #c8edf6;
+        --yellow: #ffe6a6;
+        --red: #c76c68;
+        --shadow: 0 18px 52px rgba(130, 77, 72, 0.13);
+        --soft-shadow: 10px 10px 28px rgba(143, 104, 88, 0.12), -10px -10px 28px rgba(255, 255, 255, 0.92);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-width: 320px;
+        min-height: 100vh;
+        color: var(--text);
+        font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+        background:
+          radial-gradient(circle at 8% 8%, rgba(255, 214, 194, 0.74), transparent 24rem),
+          radial-gradient(circle at 80% 4%, rgba(200, 237, 246, 0.72), transparent 24rem),
+          radial-gradient(circle at 72% 92%, rgba(207, 238, 222, 0.66), transparent 26rem),
+          var(--bg);
+        overflow-x: hidden;
+      }
+
+      button,
+      input {
+        font: inherit;
+      }
+
+      .admin-shell {
+        display: grid;
+        grid-template-columns: 248px minmax(0, 1fr);
+        gap: 18px;
+        width: min(1440px, 100%);
+        min-height: 100vh;
+        margin: 0 auto;
+        padding: 18px;
+      }
+
+      .sidebar,
+      .panel,
+      .stat,
+      .queue-row,
+      .company-row,
+      .module-tile,
+      .timeline-item {
+        border: 1px solid var(--line);
+        background:
+          radial-gradient(ellipse at 24% 14%, rgba(255, 255, 255, 0.74), rgba(255, 255, 255, 0) 38%),
+          linear-gradient(145deg, rgba(255, 255, 255, 0.9), rgba(255, 248, 246, 0.76) 58%, rgba(247, 239, 235, 0.78));
+        box-shadow: var(--soft-shadow), inset 4px 5px 10px rgba(255, 255, 255, 0.52), inset -5px -7px 12px rgba(132, 91, 75, 0.035);
+        backdrop-filter: blur(18px);
+      }
+
+      .sidebar {
+        position: sticky;
+        top: 18px;
+        height: calc(100vh - 36px);
+        display: flex;
+        flex-direction: column;
+        border-radius: 30px;
+        overflow: hidden;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 20px;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .brand img {
+        width: 48px;
+        height: 48px;
+        border-radius: 18px;
+        object-fit: cover;
+        background: linear-gradient(145deg, var(--peach), var(--blue));
+        box-shadow: 0 12px 24px rgba(169, 111, 103, 0.2);
+        animation: logoBreath 3.2s ease-in-out infinite;
+      }
+
+      @keyframes logoBreath {
+        0%,
+        100% {
+          transform: translateY(0) scale(1);
+        }
+        50% {
+          transform: translateY(-2px) scale(1.035);
+        }
+      }
+
+      .brand-title {
+        margin: 0;
+        font-size: 18px;
+        line-height: 1.2;
+      }
+
+      .brand-subtitle {
+        margin-top: 4px;
+        color: var(--muted);
+        font-size: 12px;
+      }
+
+      .nav {
+        display: grid;
+        gap: 6px;
+        padding: 14px;
+        overflow: auto;
+      }
+
+      .nav a {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        min-height: 42px;
+        padding: 0 12px;
+        border-radius: 16px;
+        color: var(--muted);
+        text-decoration: none;
+        font-size: 14px;
+        font-weight: 700;
+        transition: transform 0.18s ease, background 0.18s ease, color 0.18s ease;
+      }
+
+      .nav a:hover,
+      .nav a.active {
+        color: var(--primary-strong);
+        background: rgba(255, 255, 255, 0.78);
+        transform: translateX(2px);
+      }
+
+      .nav .material-symbols-outlined {
+        font-size: 21px;
+      }
+
+      .main {
+        display: grid;
+        gap: 16px;
+        min-width: 0;
+      }
+
+      .topbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        min-width: 0;
+      }
+
+      .eyebrow {
+        margin: 0 0 6px;
+        color: var(--muted);
+        font-size: 13px;
+        font-weight: 800;
+      }
+
+      h1 {
+        margin: 0;
+        font-size: clamp(25px, 3vw, 36px);
+        line-height: 1.18;
+        letter-spacing: 0;
+      }
+
+      .top-actions {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+      }
+
+      .soft-button {
+        min-height: 40px;
+        border: 0;
+        border-radius: 999px;
+        padding: 0 14px;
+        color: var(--text);
+        background: rgba(255, 255, 255, 0.78);
+        box-shadow: 0 10px 22px rgba(132, 91, 75, 0.09);
+        cursor: pointer;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        font-weight: 800;
+      }
+
+      .soft-button.primary {
+        color: #fff;
+        background: linear-gradient(145deg, var(--primary), var(--primary-strong));
+      }
+
+      .hero {
+        display: grid;
+        grid-template-columns: minmax(0, 1.2fr) minmax(290px, 0.8fr);
+        gap: 16px;
+      }
+
+      .panel {
+        border-radius: 28px;
+        padding: 18px;
+      }
+
+      .hero-card {
+        position: relative;
+        overflow: hidden;
+        min-height: 210px;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 160px;
+        gap: 16px;
+        align-items: center;
+      }
+
+      .hero-card::before {
+        content: "";
+        position: absolute;
+        inset: auto -12% -35% 45%;
+        height: 210px;
+        border-radius: 999px;
+        background: radial-gradient(circle, rgba(255, 214, 194, 0.55), rgba(200, 237, 246, 0));
+        pointer-events: none;
+      }
+
+      .hero-copy {
+        position: relative;
+        z-index: 1;
+      }
+
+      .hero-copy p {
+        max-width: 660px;
+        margin: 12px 0 0;
+        color: var(--muted);
+        font-size: 14px;
+        line-height: 1.8;
+      }
+
+      .hero-mascot {
+        position: relative;
+        z-index: 1;
+        display: grid;
+        place-items: center;
+      }
+
+      .hero-mascot img {
+        width: 134px;
+        height: 134px;
+        object-fit: contain;
+        filter: drop-shadow(0 22px 28px rgba(135, 84, 74, 0.18));
+        animation: mascotFloat 3.8s ease-in-out infinite;
+      }
+
+      @keyframes mascotFloat {
+        0%,
+        100% {
+          transform: translateY(0) rotate(-1deg);
+        }
+        50% {
+          transform: translateY(-7px) rotate(1.5deg);
+        }
+      }
+
+      .bubble {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        margin-top: 16px;
+        padding: 9px 12px;
+        border-radius: 999px;
+        color: var(--primary-strong);
+        background: rgba(255, 255, 255, 0.72);
+        box-shadow: inset 4px 4px 10px rgba(132, 91, 75, 0.06), inset -4px -4px 10px rgba(255, 255, 255, 0.9);
+        font-size: 13px;
+        font-weight: 800;
+      }
+
+      .health-card {
+        display: grid;
+        gap: 12px;
+      }
+
+      .health-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .panel-title {
+        margin: 0;
+        font-size: 18px;
+        line-height: 1.25;
+      }
+
+      .status-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        min-height: 28px;
+        padding: 0 10px;
+        border-radius: 999px;
+        color: #4d7e54;
+        background: rgba(207, 238, 222, 0.72);
+        font-size: 12px;
+        font-weight: 900;
+      }
+
+      .pulse-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 999px;
+        background: var(--green);
+        box-shadow: 0 0 0 0 rgba(110, 167, 109, 0.36);
+        animation: pulse 1.8s ease-out infinite;
+      }
+
+      @keyframes pulse {
+        70% {
+          box-shadow: 0 0 0 10px rgba(110, 167, 109, 0);
+        }
+        100% {
+          box-shadow: 0 0 0 0 rgba(110, 167, 109, 0);
+        }
+      }
+
+      .health-metrics {
+        display: grid;
+        gap: 10px;
+      }
+
+      .metric-line {
+        display: grid;
+        grid-template-columns: 88px minmax(0, 1fr) 52px;
+        gap: 10px;
+        align-items: center;
+        color: var(--muted);
+        font-size: 13px;
+        font-weight: 700;
+      }
+
+      .bar {
+        height: 10px;
+        border-radius: 999px;
+        background:
+          linear-gradient(90deg, rgba(255, 214, 194, 0.42), rgba(200, 237, 246, 0.48), rgba(207, 238, 222, 0.44));
+        box-shadow: inset 3px 4px 8px rgba(132, 91, 75, 0.065), inset -3px -4px 8px rgba(255, 255, 255, 0.72);
+        overflow: hidden;
+      }
+
+      .bar span {
+        display: block;
+        height: 100%;
+        border-radius: inherit;
+        background:
+          radial-gradient(ellipse at 28% 18%, rgba(255, 255, 255, 0.74), rgba(255, 255, 255, 0) 42%),
+          linear-gradient(90deg, var(--green), #a7cf81);
+        box-shadow: 0 4px 10px rgba(132, 91, 75, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.74);
+      }
+
+      .stats {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 12px;
+      }
+
+      .stat {
+        min-height: 124px;
+        border-radius: 24px;
+        padding: 16px;
+        display: grid;
+        align-content: space-between;
+      }
+
+      .stat-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+      }
+
+      .stat-label {
+        color: var(--muted);
+        font-size: 13px;
+        font-weight: 800;
+      }
+
+      .stat-icon {
+        display: grid;
+        place-items: center;
+        width: 36px;
+        height: 36px;
+        border-radius: 14px;
+        color: var(--primary-strong);
+        background: linear-gradient(145deg, rgba(255, 214, 194, 0.74), rgba(200, 237, 246, 0.6));
+      }
+
+      .stat-value {
+        margin: 18px 0 4px;
+        font-size: 30px;
+        line-height: 1;
+        font-weight: 900;
+      }
+
+      .stat-note {
+        color: var(--muted);
+        font-size: 12px;
+        font-weight: 700;
+      }
+
+      .grid-2 {
+        display: grid;
+        grid-template-columns: minmax(0, 1.35fr) minmax(320px, 0.65fr);
+        gap: 16px;
+      }
+
+      .section-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 12px;
+      }
+
+      .tiny-link {
+        color: var(--primary-strong);
+        font-size: 13px;
+        font-weight: 900;
+        text-decoration: none;
+      }
+
+      .queue-list,
+      .company-list,
+      .timeline {
+        display: grid;
+        gap: 10px;
+      }
+
+      .queue-row {
+        display: grid;
+        grid-template-columns: 42px minmax(0, 1.1fr) 120px 92px 88px;
+        align-items: center;
+        gap: 12px;
+        padding: 12px;
+        border-radius: 20px;
+      }
+
+      .queue-icon {
+        display: grid;
+        place-items: center;
+        width: 42px;
+        height: 42px;
+        border-radius: 16px;
+        color: var(--primary-strong);
+        background: rgba(255, 214, 194, 0.72);
+      }
+
+      .row-title {
+        margin: 0;
+        font-size: 14px;
+        font-weight: 900;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .row-sub {
+        margin-top: 4px;
+        color: var(--muted);
+        font-size: 12px;
+        font-weight: 700;
+      }
+
+      .tag {
+        justify-self: start;
+        display: inline-flex;
+        align-items: center;
+        min-height: 28px;
+        padding: 0 10px;
+        border-radius: 999px;
+        color: var(--primary-strong);
+        background: rgba(255, 255, 255, 0.68);
+        font-size: 12px;
+        font-weight: 900;
+      }
+
+      .tag.warn {
+        color: #9a6840;
+        background: rgba(255, 230, 166, 0.72);
+      }
+
+      .tag.danger {
+        color: #a74743;
+        background: rgba(255, 214, 214, 0.78);
+      }
+
+      .progress {
+        width: 100%;
+        height: 10px;
+        border-radius: 999px;
+        background:
+          linear-gradient(90deg, rgba(255, 214, 194, 0.42), rgba(200, 237, 246, 0.48), rgba(207, 238, 222, 0.44));
+        box-shadow: inset 3px 4px 8px rgba(132, 91, 75, 0.065), inset -3px -4px 8px rgba(255, 255, 255, 0.72);
+        overflow: hidden;
+      }
+
+      .progress span {
+        display: block;
+        height: 100%;
+        border-radius: inherit;
+        background:
+          radial-gradient(ellipse at 28% 18%, rgba(255, 255, 255, 0.74), rgba(255, 255, 255, 0) 42%),
+          linear-gradient(90deg, var(--blue), var(--peach), var(--green));
+        box-shadow: 0 4px 10px rgba(132, 91, 75, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.74);
+      }
+
+      .company-row {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 12px;
+        align-items: center;
+        padding: 13px;
+        border-radius: 20px;
+      }
+
+      .company-score {
+        display: grid;
+        place-items: center;
+        width: 46px;
+        height: 46px;
+        border-radius: 17px;
+        color: var(--primary-strong);
+        background: linear-gradient(145deg, rgba(207, 238, 222, 0.9), rgba(255, 214, 194, 0.65));
+        font-weight: 900;
+      }
+
+      .modules {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 12px;
+      }
+
+      .module-tile {
+        min-height: 112px;
+        border-radius: 22px;
+        padding: 14px;
+        display: grid;
+        align-content: space-between;
+        text-decoration: none;
+        color: inherit;
+        transition: transform 0.18s ease;
+      }
+
+      .module-tile:hover {
+        transform: translateY(-3px);
+      }
+
+      .module-tile .material-symbols-outlined {
+        width: 34px;
+        height: 34px;
+        display: grid;
+        place-items: center;
+        border-radius: 13px;
+        color: var(--primary-strong);
+        background: rgba(255, 255, 255, 0.72);
+      }
+
+      .module-tile strong {
+        display: block;
+        margin-top: 12px;
+        font-size: 14px;
+      }
+
+      .module-tile span:last-child {
+        color: var(--muted);
+        font-size: 12px;
+        font-weight: 700;
+      }
+
+      .timeline-item {
+        padding: 13px;
+        border-radius: 20px;
+      }
+
+      .timeline-item strong {
+        display: block;
+        font-size: 13px;
+      }
+
+      .timeline-item p {
+        margin: 5px 0 0;
+        color: var(--muted);
+        font-size: 12px;
+        line-height: 1.55;
+      }
+
+      @media (max-width: 1080px) {
+        .admin-shell {
+          grid-template-columns: 1fr;
+        }
+
+        .sidebar {
+          position: relative;
+          top: 0;
+          height: auto;
+        }
+
+        .nav {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .hero,
+        .grid-2 {
+          grid-template-columns: 1fr;
+        }
+
+        .stats,
+        .modules {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+
+      @media (max-width: 720px) {
+        .admin-shell {
+          padding: 10px;
+        }
+
+        .topbar {
+          align-items: flex-start;
+          flex-direction: column;
+        }
+
+        .top-actions {
+          justify-content: flex-start;
+        }
+
+        .hero-card {
+          grid-template-columns: 1fr;
+        }
+
+        .hero-mascot {
+          justify-content: start;
+        }
+
+        .stats,
+        .modules,
+        .nav {
+          grid-template-columns: 1fr;
+        }
+
+        .queue-row {
+          grid-template-columns: 42px minmax(0, 1fr);
+        }
+
+        .queue-row > .tag,
+        .queue-row > .progress,
+        .queue-row > .row-sub:last-child {
+          grid-column: 2;
+        }
+      }
+    </style>
+      <script src="../../assets/youzi-admin-auth.js?v=20260708"></script>
+  </head>
+  <body>
+    <main class="admin-shell">
+      <aside class="sidebar" aria-label="后台导航">
+        <div class="brand">
+          <img src="../../assets/yuzu-qbot-crop.png" alt="柚子后台标识" />
+          <div>
+            <h1 class="brand-title">平台后台</h1>
+            <div class="brand-subtitle">运营、接口、模型与安全</div>
+          </div>
+        </div>
+        <nav class="nav">
+          <a class="active" href="../admin_overview/code.html"><span class="material-symbols-outlined">dashboard</span>总览</a>
+          <a href="../admin_companies/code.html"><span class="material-symbols-outlined">domain</span>用户与公司</a>
+          <a href="../admin_materials/code.html"><span class="material-symbols-outlined">inventory_2</span>材料中心</a>
+          <a href="../admin_ai_queue/code.html"><span class="material-symbols-outlined">task_alt</span>AI 队列</a>
+          <a href="../admin_model_keys/code.html"><span class="material-symbols-outlined">key</span>接口配置</a>
+          <a href="../admin_knowledge/code.html"><span class="material-symbols-outlined">library_books</span>知识库</a>
+          <a href="../admin_audit/code.html"><span class="material-symbols-outlined">verified_user</span>审计日志</a>
+          <a href="../admin_flags/code.html"><span class="material-symbols-outlined">toggle_on</span>功能开关</a>
+        </nav>
+      </aside>
+
+      <section class="main" aria-label="平台后台总览">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">后台工作台 / 2026-07-08 09:42</p>
+            <h1>把材料、AI 队列和企业账套状态看清楚</h1>
+          </div>
+          <div class="top-actions">
+            <button class="soft-button" type="button"><span class="material-symbols-outlined">sync</span>刷新</button>
+            <a class="soft-button primary" href="../admin_model_keys/code.html"><span class="material-symbols-outlined">key</span>接口配置</a>
+          </div>
+        </header>
+
+        <section class="hero">
+          <div class="panel hero-card">
+            <div class="hero-copy">
+              <p class="eyebrow">今日运营重点</p>
+              <h1>12 个异常需要处理，AI 队列整体健康</h1>
+              <p>系统优先盯住上传材料、OCR 结果、发票流水匹配、凭证草稿和税期提醒。需要人看一眼的地方会被明确标出，避免后台像一团雾。</p>
+              <div class="bubble"><span class="material-symbols-outlined">auto_awesome</span>小柚状态：队列顺滑，异常不多，但 C 公司流水缺口要补</div>
+            </div>
+            <div class="hero-mascot">
+              <img src="../../assets/yuzu-qbot-cutout.png" alt="小柚后台助手" />
+            </div>
+          </div>
+
+          <div class="panel health-card">
+            <div class="health-head">
+              <h2 class="panel-title">系统健康</h2>
+              <span class="status-pill"><i class="pulse-dot"></i>运行中</span>
+            </div>
+            <div class="health-metrics">
+              <div class="metric-line"><span>AI 成功率</span><div class="bar"><span style="width: 98%"></span></div><strong>98%</strong></div>
+              <div class="metric-line"><span>OCR 置信</span><div class="bar"><span style="width: 93%"></span></div><strong>93%</strong></div>
+              <div class="metric-line"><span>队列压力</span><div class="bar"><span style="width: 42%"></span></div><strong>42%</strong></div>
+              <div class="metric-line"><span>审计覆盖</span><div class="bar"><span style="width: 100%"></span></div><strong>100%</strong></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="stats" aria-label="关键指标">
+          <div class="stat">
+            <div class="stat-top"><span class="stat-label">今日材料</span><span class="stat-icon material-symbols-outlined">upload_file</span></div>
+            <div><div class="stat-value">186</div><div class="stat-note">较昨日 +18，发票占 61%</div></div>
+          </div>
+          <div class="stat">
+            <div class="stat-top"><span class="stat-label">待确认</span><span class="stat-icon material-symbols-outlined">fact_check</span></div>
+            <div><div class="stat-value">47</div><div class="stat-note">字段确认、凭证草稿、缺材料</div></div>
+          </div>
+          <div class="stat">
+            <div class="stat-top"><span class="stat-label">异常</span><span class="stat-icon material-symbols-outlined">warning</span></div>
+            <div><div class="stat-value">12</div><div class="stat-note">2 个税期逾期，3 个流水缺口</div></div>
+          </div>
+          <div class="stat">
+            <div class="stat-top"><span class="stat-label">活跃账套</span><span class="stat-icon material-symbols-outlined">account_balance_wallet</span></div>
+            <div><div class="stat-value">39</div><div class="stat-note">5 个账套本期待锁定</div></div>
+          </div>
+        </section>
+
+        <section class="grid-2">
+          <div class="panel">
+            <div class="section-head">
+              <h2 class="panel-title">AI 处理队列</h2>
+              <a class="tiny-link" href="#">查看全部</a>
+            </div>
+            <div class="queue-list">
+              <div class="queue-row">
+                <span class="queue-icon material-symbols-outlined">receipt_long</span>
+                <div><p class="row-title">增值税发票识别与验真</p><div class="row-sub">A 公司 / 10 月账套 / 28 份</div></div>
+                <span class="tag">处理中</span>
+                <div class="progress"><span style="width: 72%"></span></div>
+                <div class="row-sub">预计 2 分钟</div>
+              </div>
+              <div class="queue-row">
+                <span class="queue-icon material-symbols-outlined">account_balance</span>
+                <div><p class="row-title">银行流水导入与票据匹配</p><div class="row-sub">C 公司 / 对公账户 / 1,204 行</div></div>
+                <span class="tag warn">需复核</span>
+                <div class="progress"><span style="width: 54%"></span></div>
+                <div class="row-sub">缺 10 月</div>
+              </div>
+              <div class="queue-row">
+                <span class="queue-icon material-symbols-outlined">description</span>
+                <div><p class="row-title">老板汇报草稿生成</p><div class="row-sub">B 公司 / 月度经营摘要</div></div>
+                <span class="tag">排队中</span>
+                <div class="progress"><span style="width: 21%"></span></div>
+                <div class="row-sub">前方 4 个</div>
+              </div>
+              <div class="queue-row">
+                <span class="queue-icon material-symbols-outlined">gavel</span>
+                <div><p class="row-title">税务风险规则匹配</p><div class="row-sub">D 公司 / 成本异常波动</div></div>
+                <span class="tag danger">高风险</span>
+                <div class="progress"><span style="width: 86%"></span></div>
+                <div class="row-sub">待处理</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="section-head">
+              <h2 class="panel-title">公司健康</h2>
+              <a class="tiny-link" href="#">筛选</a>
+            </div>
+            <div class="company-list">
+              <div class="company-row"><div><p class="row-title">A 公司</p><div class="row-sub">申报材料完整，本期可推进凭证确认</div></div><span class="company-score">96</span></div>
+              <div class="company-row"><div><p class="row-title">B 公司</p><div class="row-sub">报销附件缺 3 项，需用户补传</div></div><span class="company-score">82</span></div>
+              <div class="company-row"><div><p class="row-title">C 公司</p><div class="row-sub">银行流水缺 10 月，影响现金流报告</div></div><span class="company-score">67</span></div>
+              <div class="company-row"><div><p class="row-title">D 公司</p><div class="row-sub">利润率异常波动，已进入风险队列</div></div><span class="company-score">58</span></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="grid-2">
+          <div class="panel">
+            <div class="section-head">
+              <h2 class="panel-title">后台模块</h2>
+              <span class="status-pill">MVP 覆盖</span>
+            </div>
+            <div class="modules">
+              <a class="module-tile" href="../admin_materials/code.html"><span class="material-symbols-outlined">inventory_2</span><strong>材料治理</strong><span>上传、OCR、字段修正</span></a>
+              <a class="module-tile" href="../admin_materials/code.html"><span class="material-symbols-outlined">receipt_long</span><strong>票据流水</strong><span>识别、匹配、异常</span></a>
+              <a class="module-tile" href="../admin_ai_queue/code.html"><span class="material-symbols-outlined">smart_toy</span><strong>AI 队列</strong><span>状态、失败、重试</span></a>
+              <a class="module-tile" href="../admin_model_keys/code.html"><span class="material-symbols-outlined">key</span><strong>接口配置</strong><span>密钥、API、预算</span></a>
+              <a class="module-tile" href="../admin_knowledge/code.html"><span class="material-symbols-outlined">library_books</span><strong>知识库</strong><span>法规来源、生效期</span></a>
+              <a class="module-tile" href="../admin_knowledge/code.html"><span class="material-symbols-outlined">summarize</span><strong>模板运营</strong><span>月报、凭证、消息</span></a>
+              <a class="module-tile" href="../admin_audit/code.html"><span class="material-symbols-outlined">shield_person</span><strong>审计安全</strong><span>访问、导出、删除</span></a>
+              <a class="module-tile" href="../admin_flags/code.html"><span class="material-symbols-outlined">toggle_on</span><strong>功能开关</strong><span>灰度、地区、账套</span></a>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="section-head">
+              <h2 class="panel-title">异常时间线</h2>
+              <a class="tiny-link" href="#">导出</a>
+            </div>
+            <div class="timeline">
+              <div class="timeline-item"><strong>09:31 C 公司流水缺口扩大</strong><p>10 月对公流水未上传，系统已向移动端生成补传任务。</p></div>
+              <div class="timeline-item"><strong>09:08 D 公司风险规则命中</strong><p>成本率连续两月偏离历史区间，需查看凭证草稿与原始材料。</p></div>
+              <div class="timeline-item"><strong>08:47 OCR 模板自动升级</strong><p>新版数电票字段识别模板已启用，保留旧模板回滚入口。</p></div>
+            </div>
+          </div>
+        </section>
+      </section>
+    </main>
+  </body>
+</html>

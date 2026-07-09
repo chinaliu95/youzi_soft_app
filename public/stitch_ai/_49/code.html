@@ -1,0 +1,537 @@
+﻿<!DOCTYPE html>
+
+<html class="light" lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>个税测算</title>
+<link href="data:," rel="icon" />
+<link href="../../assets/tailwind-all.generated.css?v=20260707-local" rel="stylesheet" />
+<link href="../../assets/material-symbols-local.css?v=20260707-local" rel="stylesheet" />
+<script>window.tailwind = window.tailwind || { config: {} };</script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-secondary-fixed": "#001f27",
+                    "on-secondary-container": "#3a6977",
+                    "surface-tint": "#874f4c",
+                    "error": "#ba1a1a",
+                    "secondary-fixed-dim": "#9ecede",
+                    "tertiary-fixed": "#dae8c3",
+                    "on-primary-container": "#7b4542",
+                    "surface-variant": "#e5e2e1",
+                    "surface": "#fcf8f7",
+                    "primary-fixed": "#ffdad7",
+                    "surface-container-low": "#f7f3f2",
+                    "inverse-on-surface": "#f4f0ef",
+                    "on-error-container": "#93000a",
+                    "surface-container-highest": "#e5e2e1",
+                    "surface-container-high": "#ebe7e6",
+                    "secondary": "#356572",
+                    "on-primary-fixed": "#360e0d",
+                    "on-surface": "#1c1b1b",
+                    "secondary-fixed": "#baeafa",
+                    "on-secondary-fixed-variant": "#1a4d5a",
+                    "on-background": "#1c1b1b",
+                    "secondary-container": "#b7e7f7",
+                    "on-primary-fixed-variant": "#6b3836",
+                    "surface-container": "#f1edec",
+                    "surface-container-lowest": "#ffffff",
+                    "on-tertiary": "#ffffff",
+                    "surface-dim": "#ddd9d8",
+                    "on-tertiary-fixed-variant": "#3f4b30",
+                    "on-tertiary-fixed": "#141f08",
+                    "outline-variant": "#d7c2c0",
+                    "outline": "#847372",
+                    "on-surface-variant": "#524342",
+                    "tertiary-container": "#c0ceab",
+                    "primary-fixed-dim": "#fcb4b0",
+                    "error-container": "#ffdad6",
+                    "on-secondary": "#ffffff",
+                    "primary": "#874f4c",
+                    "on-error": "#ffffff",
+                    "background": "#fcf8f7",
+                    "primary-container": "#ffb7b2",
+                    "surface-bright": "#fcf8f7",
+                    "inverse-surface": "#313030",
+                    "inverse-primary": "#fcb4b0",
+                    "tertiary": "#566246",
+                    "on-primary": "#ffffff",
+                    "tertiary-fixed-dim": "#becba8",
+                    "on-tertiary-container": "#4c583c"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px",
+                    "squircle": "32px"
+            },
+            "spacing": {
+                    "gutter": "12px",
+                    "section-gap": "24px",
+                    "unit": "4px",
+                    "container-margin": "20px",
+                    "card-padding": "16px"
+            },
+            "fontFamily": {
+                    "headline-md": ["Plus Jakarta Sans"],
+                    "body-main": ["Plus Jakarta Sans"],
+                    "display-lg": ["Plus Jakarta Sans"],
+                    "label-caps": ["Plus Jakarta Sans"],
+                    "display-lg-mobile": ["Plus Jakarta Sans"],
+                    "body-sm": ["Plus Jakarta Sans"]
+            },
+            "fontSize": {
+                    "headline-md": ["24px", {"lineHeight": "1.4", "fontWeight": "600"}],
+                    "body-main": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "display-lg": ["40px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "label-caps": ["12px", {"lineHeight": "1.0", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "display-lg-mobile": ["32px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                    "body-sm": ["14px", {"lineHeight": "1.5", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .jelly-card {
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            box-shadow: 
+                inset 2px 2px 4px rgba(255, 255, 255, 0.4),
+                inset -2px -2px 4px rgba(135, 79, 76, 0.05),
+                0 10px 30px -10px rgba(135, 79, 76, 0.15);
+            border-radius: 32px;
+        }
+
+        .jelly-input {
+            background: #f1edec;
+            box-shadow: 
+                inset 3px 3px 6px rgba(0, 0, 0, 0.05),
+                inset -3px -3px 6px rgba(255, 255, 255, 0.8);
+            border: none;
+            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .jelly-input:focus {
+            box-shadow: 
+                inset 1px 1px 2px rgba(0, 0, 0, 0.05),
+                inset -1px -1px 2px rgba(255, 255, 255, 0.8),
+                0 0 0 3px rgba(255, 183, 178, 0.4);
+            transform: scale(1.02);
+        }
+
+        .jelly-button {
+            background: linear-gradient(135deg, #ffb7b2 0%, #874f4c 100%);
+            box-shadow: 
+                0 8px 20px -6px rgba(135, 79, 76, 0.4),
+                inset 0 2px 4px rgba(255, 255, 255, 0.3);
+            transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .jelly-button:active {
+            transform: scale(0.94);
+            box-shadow: 0 4px 10px -4px rgba(135, 79, 76, 0.3);
+        }
+
+        .mochi-pill {
+            background: rgba(255, 255, 255, 0.9);
+            box-shadow: 0 4px 12px rgba(135, 79, 76, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+        .rate-row {
+            display: grid;
+            gap: 8px;
+        }
+        .rate-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 14px;
+        }
+        .rate-value {
+            min-width: 42px;
+            text-align: right;
+            color: #356572;
+            font-weight: 800;
+        }
+        .rate-slider {
+            width: 100%;
+            height: 16px;
+            appearance: none;
+            -webkit-appearance: none;
+            border: 0;
+            border-radius: 999px;
+            background:
+                linear-gradient(90deg, rgba(183,231,247,.9) var(--fill, 40%), rgba(241,237,236,.95) var(--fill, 40%));
+            box-shadow: inset 3px 4px 8px rgba(135,79,76,.06), inset -3px -4px 8px rgba(255,255,255,.76);
+            outline: none;
+        }
+        .rate-slider::-webkit-slider-thumb {
+            appearance: none;
+            -webkit-appearance: none;
+            width: 26px;
+            height: 26px;
+            border-radius: 999px;
+            border: 1px solid rgba(255,255,255,.8);
+            background:
+                radial-gradient(circle at 34% 24%, rgba(255,255,255,.92), transparent 42%),
+                linear-gradient(145deg, #fff, #ffd9d4);
+            box-shadow: 0 10px 18px rgba(135,79,76,.12), inset 3px 4px 8px rgba(255,255,255,.62), inset -3px -4px 8px rgba(135,79,76,.05);
+        }
+        .rate-slider::-moz-range-thumb {
+            width: 26px;
+            height: 26px;
+            border-radius: 999px;
+            border: 1px solid rgba(255,255,255,.8);
+            background: #ffd9d4;
+        }
+        .auto-chip {
+            animation: autoChipBreath 3s ease-in-out infinite;
+        }
+        @keyframes autoChipBreath {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.04); }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        .animate-float { animation: float 4s ease-in-out infinite; }
+
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  <link href="../../assets/youzi-motion.css?v=20260707" rel="stylesheet" />
+  <link href="../../assets/youzi-layout-polish.css?v=20260707" rel="stylesheet" />
+  <link href="../../assets/youzi-qsoft-depth.css?v=20260708" rel="stylesheet" />
+</head>
+<body class="bg-surface font-body-main text-on-surface min-h-screen pb-24 overflow-x-hidden">
+<!-- Animated Background Shader -->
+
+<!-- Top App Bar (Shared Component Style) -->
+<header class="fixed top-0 w-full z-50 bg-surface/40 backdrop-blur-xl border-b border-outline-variant h-14 flex items-center justify-between px-container-margin">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">menu</span>
+<h1 class="font-headline-md text-headline-md font-bold text-primary">个税测算</h1>
+</div>
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-on-surface-variant">search</span>
+<div class="w-8 h-8 rounded-full bg-primary-container flex items-center justify-center overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A soft, high-fidelity 3D character illustration of a stylish young professional with a pastel aesthetic, warm studio lighting, and smooth clay-like textures, pink and cream tones." src="../../assets/yuzu-qbot-cutout.png"/>
+</div>
+</div>
+</header>
+<main class="pt-20 px-container-margin max-w-2xl mx-auto">
+<!-- Hero Section -->
+<section class="mb-section-gap">
+<div class="flex flex-col items-center text-center py-6">
+<div class="w-20 h-20 bg-primary-fixed rounded-squircle flex items-center justify-center mb-4 animate-float shadow-lg shadow-primary/10">
+<span class="material-symbols-outlined text-primary text-4xl" style="font-variation-settings: 'FILL' 1;">calculate</span>
+</div>
+<h2 class="font-display-lg-mobile text-display-lg-mobile text-primary-fixed-variant">个税精准测算</h2>
+<p class="text-on-surface-variant font-body-sm px-8">收入、扣除、实收一眼看清</p>
+</div>
+</section>
+<!-- Main Form Grid (Bento Style) -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-gutter">
+<!-- Income Card -->
+<div class="jelly-card p-card-padding md:col-span-2">
+<div class="flex items-center gap-2 mb-4">
+<span class="material-symbols-outlined text-primary">payments</span>
+<h3 class="font-headline-md text-primary">基本收入</h3>
+</div>
+<div class="space-y-4">
+<div>
+<label class="block text-label-caps text-on-surface-variant mb-2">税前月薪 (元)</label>
+<input id="salaryInput" class="jelly-input w-full p-4 rounded-xl text-headline-md text-primary font-bold focus:outline-none" placeholder="15000" value="15000" type="number"/>
+</div>
+</div>
+</div>
+<!-- Social Insurance & Housing Fund -->
+<div class="jelly-card p-card-padding">
+<div class="flex items-center justify-between mb-4">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary">security</span>
+<h3 class="font-body-main font-bold text-secondary">五险一金</h3>
+</div>
+<span id="autoRateChip" class="auto-chip text-body-sm text-secondary-fixed-variant bg-secondary-container px-2 py-1 rounded-full">自动演示</span>
+</div>
+<div class="space-y-4">
+<div class="rate-row">
+<div class="rate-head"><span>公积金比例</span><span class="rate-value" id="fundValue">12%</span></div>
+<input class="rate-slider" id="fundSlider" min="5" max="12" step="1" value="12" type="range" aria-label="公积金比例"/>
+</div>
+<div class="rate-row">
+<div class="rate-head"><span>养老保险</span><span class="rate-value" id="pensionValue">8%</span></div>
+<input class="rate-slider" id="pensionSlider" min="6" max="8" step="1" value="8" type="range" aria-label="养老保险比例"/>
+</div>
+<div class="rate-row">
+<div class="rate-head"><span>医疗保险</span><span class="rate-value" id="medicalValue">2%</span></div>
+<input class="rate-slider" id="medicalSlider" min="1" max="3" step="0.5" value="2" type="range" aria-label="医疗保险比例"/>
+</div>
+</div>
+</div>
+<!-- Special Deductions -->
+<div class="jelly-card p-card-padding">
+<div class="flex items-center gap-2 mb-4">
+<span class="material-symbols-outlined text-tertiary">favorite</span>
+<h3 class="font-body-main font-bold text-tertiary">专项附加扣除</h3>
+</div>
+<div class="space-y-2">
+<div class="mochi-pill p-3 rounded-2xl flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-tertiary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-tertiary text-lg">school</span>
+</div>
+<div class="flex-1">
+<p class="text-label-caps text-on-surface-variant">子女教育</p>
+<p class="font-bold text-tertiary">￥2,000</p>
+</div>
+</div>
+<div class="mochi-pill p-3 rounded-2xl flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-tertiary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-tertiary text-lg">home</span>
+</div>
+<div class="flex-1">
+<p class="text-label-caps text-on-surface-variant">住房贷款利息</p>
+<p class="font-bold text-tertiary">￥1,000</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Action Button -->
+<div class="md:col-span-2 py-4">
+<button class="jelly-button w-full py-5 rounded-squircle text-white font-headline-md flex items-center justify-center gap-2">
+<span class="material-symbols-outlined">auto_fix_high</span>
+                    开始测算
+                </button>
+</div>
+<!-- Results Preview -->
+<div class="jelly-card p-card-padding md:col-span-2 overflow-hidden relative">
+<div class="absolute top-0 right-0 -mr-4 -mt-4 w-32 h-32 bg-primary-container/20 rounded-full blur-2xl"></div>
+<div class="flex items-center gap-2 mb-6">
+<span class="material-symbols-outlined text-primary">analytics</span>
+<h3 class="font-headline-md text-primary">预估测算结果</h3>
+</div>
+<div class="flex flex-col gap-6">
+<div class="flex items-baseline justify-between border-b border-outline-variant pb-4">
+<span class="text-on-surface-variant">预计实收月薪</span>
+<div class="text-right">
+<span id="netSalary" class="text-headline-md font-bold text-primary">￥11,452.50</span>
+<p class="text-label-caps text-on-surface-variant">含年终摊销预估</p>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div class="bg-surface-container-low p-4 rounded-3xl text-center">
+<p class="text-label-caps text-on-surface-variant mb-1">个税缴纳</p>
+<p id="taxAmount" class="font-headline-md text-on-error-container">￥450.00</p>
+</div>
+<div class="bg-surface-container-low p-4 rounded-3xl text-center">
+<p class="text-label-caps text-on-surface-variant mb-1">社保合计</p>
+<p id="socialAmount" class="font-headline-md text-on-secondary-container">￥3,097.50</p>
+</div>
+</div>
+<!-- Visualization -->
+<div class="pt-2">
+<p class="text-label-caps text-on-surface-variant mb-3">收入结构分析</p>
+<div class="flex w-full h-8 rounded-full overflow-hidden shadow-inner">
+<div id="netBar" class="h-full bg-primary flex items-center justify-center text-[10px] text-white font-bold" style="width: 76%;">76% 实收</div>
+<div id="socialBar" class="h-full bg-secondary flex items-center justify-center text-[10px] text-white font-bold" style="width: 20%;">20% 社保</div>
+<div id="taxBar" class="h-full bg-error flex items-center justify-center text-[10px] text-white font-bold" style="width: 4%;">4% 税</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Decorative Info Section -->
+<div class="mt-section-gap pb-12">
+<div class="w-full h-40 rounded-squircle bg-cover bg-center flex items-center p-8 relative overflow-hidden group" data-alt="A soft and dreamy 3D rendering of a pink citrus fruit character surrounded by fluffy clouds and shimmering gold coins, a feeling of abundance and financial health, pastel color palette, soft focus background." style="background-image: url('../../assets/yuzu-qbot-cutout.png')">
+<div class="absolute inset-0 bg-primary/20 backdrop-blur-[2px] group-hover:bg-primary/10 transition-colors"></div>
+<div class="relative z-10 text-white">
+<h4 class="font-headline-md mb-1">省钱小妙招</h4>
+<p class="text-body-sm opacity-90">合理申报专项扣除，最高可省 ￥3,000/年</p>
+</div>
+</div>
+</div>
+</main>
+<!-- Bottom Navigation Bar (Shared Component Style) -->
+<nav class="fixed bottom-0 w-full z-50 bg-surface/80 backdrop-blur-2xl border-t border-outline-variant h-20 rounded-t-xl flex justify-around items-center px-container-margin shadow-[0_-10px_30px_rgba(0,0,0,0.03)]">
+<div class="flex flex-col items-center justify-center text-on-surface-variant gap-1 hover:scale-105 transition-transform">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="text-label-caps">工作台</span>
+</div>
+<div class="flex flex-col items-center justify-center text-primary font-bold gap-1 scale-105">
+<div class="relative">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">smart_toy</span>
+<div class="absolute -top-1 -right-1 w-2 h-2 bg-error rounded-full border-2 border-surface"></div>
+</div>
+<span class="text-label-caps">助手</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant gap-1 hover:scale-105 transition-transform">
+<span class="material-symbols-outlined">receipt_long</span>
+<span class="text-label-caps">发票</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant gap-1 hover:scale-105 transition-transform">
+<span class="material-symbols-outlined">folder_open</span>
+<span class="text-label-caps">资料</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant gap-1 hover:scale-105 transition-transform">
+<span class="material-symbols-outlined">person</span>
+<span class="text-label-caps">我的</span>
+</div>
+</nav>
+<!-- Floating Action Button Contextual -->
+<button class="fixed bottom-24 right-6 w-14 h-14 jelly-button rounded-full text-white shadow-xl flex items-center justify-center z-40">
+<span class="material-symbols-outlined text-2xl">question_answer</span>
+</button>
+<script>
+        const salaryInput = document.getElementById('salaryInput');
+        const rateControls = {
+            fund: {
+                slider: document.getElementById('fundSlider'),
+                value: document.getElementById('fundValue')
+            },
+            pension: {
+                slider: document.getElementById('pensionSlider'),
+                value: document.getElementById('pensionValue')
+            },
+            medical: {
+                slider: document.getElementById('medicalSlider'),
+                value: document.getElementById('medicalValue')
+            }
+        };
+        const autoRateChip = document.getElementById('autoRateChip');
+        const netSalary = document.getElementById('netSalary');
+        const taxAmount = document.getElementById('taxAmount');
+        const socialAmount = document.getElementById('socialAmount');
+        const netBar = document.getElementById('netBar');
+        const socialBar = document.getElementById('socialBar');
+        const taxBar = document.getElementById('taxBar');
+        let autoRates = true;
+        let autoIndex = 0;
+        const presets = [
+            { fund: 12, pension: 8, medical: 2 },
+            { fund: 10, pension: 8, medical: 2 },
+            { fund: 7, pension: 7, medical: 1.5 },
+            { fund: 5, pension: 6, medical: 1 }
+        ];
+
+        function money(value) {
+            return `￥${Number(value).toLocaleString('zh-CN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+        }
+
+        function paintSlider(slider) {
+            const min = Number(slider.min);
+            const max = Number(slider.max);
+            const value = Number(slider.value);
+            const fill = ((value - min) / (max - min)) * 100;
+            slider.style.setProperty('--fill', `${fill}%`);
+        }
+
+        function calculateTax(taxable) {
+            if (taxable <= 0) return 0;
+            if (taxable <= 3000) return taxable * 0.03;
+            if (taxable <= 12000) return taxable * 0.1 - 210;
+            if (taxable <= 25000) return taxable * 0.2 - 1410;
+            return taxable * 0.25 - 2660;
+        }
+
+        function updateIncome() {
+            const salary = Number(salaryInput.value || 0);
+            const fund = Number(rateControls.fund.slider.value);
+            const pension = Number(rateControls.pension.slider.value);
+            const medical = Number(rateControls.medical.slider.value);
+            const social = salary * (fund + pension + medical + 0.5) / 100;
+            const taxable = Math.max(0, salary - social - 5000 - 3000);
+            const tax = Math.max(0, calculateTax(taxable));
+            const net = Math.max(0, salary - social - tax);
+            const netPct = salary ? Math.max(8, Math.round((net / salary) * 100)) : 0;
+            const socialPct = salary ? Math.max(4, Math.round((social / salary) * 100)) : 0;
+            const taxPct = Math.max(2, 100 - netPct - socialPct);
+
+            rateControls.fund.value.textContent = `${fund}%`;
+            rateControls.pension.value.textContent = `${pension}%`;
+            rateControls.medical.value.textContent = `${medical}%`;
+            Object.values(rateControls).forEach(({ slider }) => paintSlider(slider));
+
+            netSalary.textContent = money(net);
+            socialAmount.textContent = money(social);
+            taxAmount.textContent = money(tax);
+            netBar.style.width = `${netPct}%`;
+            socialBar.style.width = `${socialPct}%`;
+            taxBar.style.width = `${taxPct}%`;
+            netBar.textContent = `${netPct}% 实收`;
+            socialBar.textContent = `${socialPct}% 社保`;
+            taxBar.textContent = taxPct >= 6 ? `${taxPct}% 税` : "";
+            taxBar.setAttribute("aria-label", `${taxPct}% 个税`);
+        }
+
+        function stopAutoRates() {
+            autoRates = false;
+            autoRateChip.textContent = "手动调整";
+            autoRateChip.classList.remove("auto-chip");
+        }
+
+        Object.values(rateControls).forEach(({ slider }) => {
+            slider.addEventListener('input', () => {
+                stopAutoRates();
+                updateIncome();
+            });
+        });
+
+        salaryInput.addEventListener('input', updateIncome);
+
+        window.setInterval(() => {
+            if (!autoRates) return;
+            autoIndex = (autoIndex + 1) % presets.length;
+            const preset = presets[autoIndex];
+            Object.entries(rateControls).forEach(([key, control]) => {
+                control.slider.value = preset[key];
+            });
+            updateIncome();
+        }, 2400);
+
+        updateIncome();
+
+        // Micro-interaction for inputs
+        const inputs = document.querySelectorAll('.jelly-input');
+        inputs.forEach(input => {
+            input.addEventListener('input', (e) => {
+                // Mock behavior: animate results on input change
+                const resultCard = document.querySelector('.jelly-card:last-of-type');
+                resultCard.style.transform = 'scale(1.01)';
+                setTimeout(() => resultCard.style.transform = 'scale(1)', 100);
+            });
+        });
+
+        // Toggle navigation states
+        const navItems = document.querySelectorAll('nav > div');
+        navItems.forEach(item => {
+            item.addEventListener('click', function() {
+                navItems.forEach(i => {
+                    i.classList.remove('text-primary', 'font-bold', 'scale-105');
+                    i.classList.add('text-on-surface-variant');
+                });
+                this.classList.add('text-primary', 'font-bold', 'scale-105');
+                this.classList.remove('text-on-surface-variant');
+            });
+        });
+    </script>
+  <script src="../../assets/youzi-motion.js?v=20260707"></script>
+  <script src="../../assets/youzi-h5-interactions.js?v=20260709a"></script>
+</body></html>
+
+
+
+

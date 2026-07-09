@@ -1,0 +1,14 @@
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+__pycache__/
+*.pyc
+*.log
+.playwright-cli/
+output/
+server/.venv/
+server/youzi.db
+server/storage/uploads/*
+!server/storage/uploads/.gitkeep

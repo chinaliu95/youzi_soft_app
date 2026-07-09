@@ -1,0 +1,847 @@
+﻿<!DOCTYPE html>
+
+<html lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+<title>助手</title>
+<link href="data:," rel="icon"/>
+<link href="../../assets/tailwind-all.generated.css?v=20260707-local" rel="stylesheet" />
+<link href="../../assets/tailwind-ai_4.generated.css?v=20260707-local" rel="stylesheet"/>
+<link href="../../assets/material-symbols-local.css?v=20260707-local" rel="stylesheet"/>
+<link href="../../assets/yuzu-pet.css?v=20260707-hover" rel="stylesheet"/>
+<script>window.tailwind = window.tailwind || { config: {} };</script>
+<script id="tailwind-config" type="application/json">
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        "colors": {
+                "tertiary-fixed": "#dae8c3",
+                "primary": "#874f4c",
+                "surface-container-low": "#f7f3f2",
+                "on-secondary-fixed-variant": "#1a4d5a",
+                "primary-container": "#ffb7b2",
+                "error-container": "#ffdad6",
+                "outline-variant": "#d7c2c0",
+                "on-secondary-container": "#3a6977",
+                "surface-container": "#f1edec",
+                "surface-dim": "#ddd9d8",
+                "on-error-container": "#93000a",
+                "primary-fixed-dim": "#fcb4b0",
+                "primary-fixed": "#ffdad7",
+                "inverse-primary": "#fcb4b0",
+                "surface-container-lowest": "#ffffff",
+                "on-primary": "#ffffff",
+                "on-tertiary-fixed": "#141f08",
+                "inverse-on-surface": "#f4f0ef",
+                "surface": "#fcf8f7",
+                "on-error": "#ffffff",
+                "secondary-fixed": "#baeafa",
+                "on-secondary": "#ffffff",
+                "on-primary-fixed-variant": "#6b3836",
+                "surface-variant": "#e5e2e1",
+                "tertiary-container": "#c0ceab",
+                "secondary-container": "#b7e7f7",
+                "on-background": "#1c1b1b",
+                "tertiary": "#566246",
+                "outline": "#847372",
+                "surface-container-high": "#ebe7e6",
+                "secondary-fixed-dim": "#9ecede",
+                "on-surface-variant": "#524342",
+                "error": "#ba1a1a",
+                "on-tertiary": "#ffffff",
+                "secondary": "#356572",
+                "on-primary-container": "#7b4542",
+                "on-tertiary-container": "#4c583c",
+                "surface-tint": "#874f4c",
+                "on-tertiary-fixed-variant": "#3f4b30",
+                "background": "#fcf8f7",
+                "surface-bright": "#fcf8f7",
+                "inverse-surface": "#313030",
+                "on-secondary-fixed": "#001f27",
+                "on-primary-fixed": "#360e0d",
+                "on-surface": "#1c1b1b",
+                "tertiary-fixed-dim": "#becba8",
+                "surface-container-highest": "#e5e2e1"
+        },
+        "borderRadius": {
+                "DEFAULT": "1rem",
+                "lg": "1.5rem",
+                "xl": "2rem",
+                "2xl": "2.5rem",
+                "full": "9999px"
+        },
+        "spacing": {
+                "container-margin": "20px",
+                "card-padding": "16px",
+                "section-gap": "24px",
+                "gutter": "12px",
+                "unit": "4px",
+                "container-padding": "20px"
+        },
+        "fontFamily": {
+                "headline-md": ["Plus Jakarta Sans"],
+                "display-lg": ["Plus Jakarta Sans"],
+                "display-lg-mobile": ["Plus Jakarta Sans"],
+                "body-main": ["Plus Jakarta Sans"],
+                "body-sm": ["Plus Jakarta Sans"],
+                "label-caps": ["Plus Jakarta Sans"],
+                "body-md": ["Quicksand"],
+                "title-md": ["Plus Jakarta Sans"],
+                "label-sm": ["Quicksand"]
+        },
+        "fontSize": {
+                "headline-md": ["24px", {"lineHeight": "1.4", "fontWeight": "600"}],
+                "display-lg": ["40px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                "display-lg-mobile": ["32px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                "body-main": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                "body-sm": ["14px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                "label-caps": ["12px", {"lineHeight": "1.0", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "500"}],
+                "title-md": ["20px", {"lineHeight": "1.4", "fontWeight": "600"}],
+                "label-sm": ["13px", {"lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "600"}]
+        }
+      },
+    },
+  }
+</script>
+<style>
+        body {
+            background-color: #fcf8f7;
+            overflow-x: hidden;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body,
+        button,
+        input,
+        .font-headline-md,
+        .font-display-lg,
+        .font-display-lg-mobile,
+        .font-body-main,
+        .font-body-sm,
+        .font-label-caps,
+        .font-body-md,
+        .font-title-md,
+        .font-label-sm {
+            font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans SC", system-ui, sans-serif !important;
+        }
+
+        .jelly-shadow {
+            box-shadow: 
+                0 10px 25px -5px rgba(135, 79, 76, 0.1),
+                0 8px 10px -6px rgba(135, 79, 76, 0.05),
+                inset 0 -4px 6px rgba(135, 79, 76, 0.05);
+        }
+
+        .jelly-glass {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            box-shadow: 
+                0 20px 40px rgba(135, 79, 76, 0.08),
+                inset 0 0 0 1px rgba(255, 255, 255, 0.5);
+        }
+
+        .jelly-container {
+            background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.9), rgba(255, 183, 178, 0.2));
+            backdrop-filter: blur(15px);
+            border: 2px solid rgba(255, 255, 255, 0.8);
+            box-shadow: 
+                0 15px 35px rgba(255, 183, 178, 0.3),
+                inset 0 -8px 12px rgba(255, 255, 255, 0.4),
+                inset 0 8px 12px rgba(135, 79, 76, 0.05);
+        }
+
+        .squishy-active:active {
+            transform: scale(0.94);
+            box-shadow: inset 2px 2px 8px rgba(135, 79, 76, 0.1);
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-12px) rotate(1.5deg); }
+        }
+
+        .floating-bot {
+            animation: float 5s ease-in-out infinite;
+        }
+
+        .mochi-enter {
+            animation: mochiBounce 0.7s cubic-bezier(0.175, 0.885, 0.32, 1.275) both;
+        }
+
+        @keyframes mochiBounce {
+            0% { transform: scale(0.5); opacity: 0; }
+            70% { transform: scale(1.05); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        @keyframes robotJump {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-6px); }
+        }
+        .robot-talking {
+            animation: robotJump 0.5s ease-in-out infinite;
+        }
+
+        .yuzu-qbot {
+            width: 188px;
+            height: 188px;
+            object-fit: cover;
+            border-radius: 9999px;
+            filter: drop-shadow(0 18px 22px rgba(135, 79, 76, 0.18));
+            transform-origin: 50% 85%;
+        }
+
+        .yuzu-qbot-mini {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 9999px;
+        }
+
+        .yuzu-logo {
+            animation: logoBreath 3.4s ease-in-out infinite;
+            box-shadow: inset 0 1px 0 rgba(255,255,255,0.82), 0 10px 18px rgba(135,79,76,0.14);
+            transform-origin: 50% 70%;
+        }
+
+        @keyframes logoBreath {
+            0%, 100% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-1px) scale(1.055); }
+        }
+
+        @keyframes bubbleBreath {
+            0%, 100% {
+                transform: translateY(0) scale(1);
+                filter: drop-shadow(0 10px 16px rgba(135,79,76,0.10));
+            }
+            50% {
+                transform: translateY(-3px) scale(1.018);
+                filter: drop-shadow(0 16px 22px rgba(135,79,76,0.15));
+            }
+        }
+
+        @keyframes textBreath {
+            0%, 100% { transform: translateY(0); opacity: 0.94; }
+            50% { transform: translateY(-1px); opacity: 1; }
+        }
+
+        @keyframes sendPop {
+            0% { transform: translateY(10px) scale(0.92); opacity: 0; }
+            60% { transform: translateY(-3px) scale(1.035); opacity: 1; }
+            100% { transform: translateY(0) scale(1); opacity: 1; }
+        }
+
+        .bubble-user-q {
+            animation: sendPop 0.72s cubic-bezier(0.22, 1.16, 0.36, 1) both, bubbleBreath 3.4s ease-in-out 0.75s infinite;
+            transform-origin: 88% 100%;
+            will-change: transform, filter;
+        }
+
+        .bubble-ai-q {
+            animation: sendPop 0.84s cubic-bezier(0.22, 1.16, 0.36, 1) both, bubbleBreath 3.9s ease-in-out 0.95s infinite;
+            transform-origin: 12% 100%;
+            will-change: transform, filter;
+        }
+
+        .bubble-text-q,
+        .chip-breath {
+            display: block;
+            animation: textBreath 2.8s ease-in-out infinite;
+        }
+
+        .chip-breath {
+            display: inline-flex;
+        }
+
+        .enterprise-action-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 0.75rem;
+            margin-top: 1.25rem;
+        }
+
+        .enterprise-action {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            min-height: 48px;
+            padding: 0.75rem;
+            border-radius: 1.25rem;
+            border: 1px solid rgba(255, 255, 255, 0.72);
+            font-size: 0.75rem;
+            font-weight: 800;
+            line-height: 1.2;
+            text-align: left;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6);
+        }
+
+        .enterprise-action span:last-child {
+            min-width: 0;
+            word-break: keep-all;
+        }
+
+        .enterprise-action--invoice {
+            color: #874f4c;
+            background: rgba(255, 218, 215, 0.52);
+        }
+
+        .enterprise-action--flow {
+            color: #356572;
+            background: rgba(183, 231, 247, 0.52);
+        }
+
+        .enterprise-action--voucher {
+            color: #566246;
+            background: rgba(218, 232, 195, 0.5);
+        }
+
+        .enterprise-action--tax {
+            color: #ba1a1a;
+            background: rgba(255, 218, 214, 0.5);
+        }
+
+        .enterprise-action--expense {
+            color: #7b4542;
+            background: rgba(255, 232, 220, 0.62);
+        }
+
+        .enterprise-action--report {
+            color: #4c583c;
+            background: rgba(218, 232, 195, 0.62);
+        }
+
+        .header-title-wrap {
+            display: flex;
+            min-width: 0;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .header-title-main {
+            display: block;
+            color: #874f4c;
+            font-size: 1.5rem;
+            font-weight: 800;
+            line-height: 1.08;
+        }
+
+        .header-context-subtitle {
+            display: block;
+            max-width: min(17rem, calc(100vw - 7.5rem));
+            overflow: hidden;
+            text-overflow: ellipsis;
+            color: rgba(82, 67, 66, 0.72);
+            font-size: 0.68rem;
+            font-weight: 800;
+            line-height: 1;
+            white-space: nowrap;
+        }
+
+        .assistant-context {
+            max-width: 42rem;
+            margin: 0 auto 1rem;
+            padding: 0.75rem;
+            border-radius: 1.75rem;
+            background: rgba(255, 255, 255, 0.62);
+            border: 1px solid rgba(255, 255, 255, 0.82);
+            box-shadow: 0 16px 34px rgba(135, 79, 76, 0.06);
+        }
+
+        .mode-switch {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.5rem;
+            padding: 0.25rem;
+            border-radius: 9999px;
+            background: rgba(255, 218, 215, 0.32);
+        }
+
+        .mode-switch button {
+            min-height: 36px;
+            border: 0;
+            border-radius: 9999px;
+            color: rgba(82, 67, 66, 0.72);
+            background: transparent;
+            font-size: 0.8rem;
+            font-weight: 900;
+        }
+
+        .mode-switch button.is-active {
+            color: #874f4c;
+            background: rgba(255, 255, 255, 0.9);
+            box-shadow: 0 10px 22px rgba(135, 79, 76, 0.1);
+        }
+
+        .context-row,
+        .enterprise-status-strip {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .context-row {
+            margin-top: 0.65rem;
+        }
+
+        .context-pill,
+        .enterprise-status-strip span {
+            display: inline-flex;
+            align-items: center;
+            min-height: 30px;
+            padding: 0 0.72rem;
+            border-radius: 9999px;
+            color: #524342;
+            background: rgba(255, 255, 255, 0.68);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            font-size: 0.72rem;
+            font-weight: 850;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.88);
+        }
+
+        .enterprise-status-strip {
+            margin-top: 0.9rem;
+        }
+
+        .workflow-card {
+            padding: 1.5rem;
+            border-radius: 2.25rem;
+            background: rgba(255, 255, 255, 0.88);
+            border: 1px solid rgba(255, 255, 255, 0.9);
+            box-shadow: 0 18px 36px rgba(135, 79, 76, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.88);
+        }
+
+        .workflow-header {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+        }
+
+        .workflow-header h4 {
+            color: #1c1b1b;
+            font-size: 1.08rem;
+            font-weight: 900;
+            line-height: 1.25;
+        }
+
+        .workflow-header p {
+            margin-top: 0.25rem;
+            color: rgba(82, 67, 66, 0.76);
+            font-size: 0.82rem;
+            line-height: 1.45;
+        }
+
+        .workflow-badge {
+            flex-shrink: 0;
+            padding: 0.38rem 0.68rem;
+            border-radius: 9999px;
+            color: #356572;
+            background: rgba(183, 231, 247, 0.52);
+            border: 1px solid rgba(255, 255, 255, 0.78);
+            font-size: 0.68rem;
+            font-weight: 900;
+        }
+
+        .workflow-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 0.62rem;
+        }
+
+        .workflow-step {
+            min-width: 0;
+            min-height: 78px;
+            padding: 0.75rem 0.62rem;
+            border-radius: 1.3rem;
+            background: rgba(252, 248, 247, 0.84);
+            border: 1px solid rgba(255, 255, 255, 0.86);
+        }
+
+        .workflow-step strong,
+        .workflow-step span,
+        .workflow-step em {
+            display: block;
+            min-width: 0;
+        }
+
+        .workflow-step strong {
+            color: #874f4c;
+            font-size: 1.18rem;
+            line-height: 1;
+            font-weight: 950;
+        }
+
+        .workflow-step span {
+            margin-top: 0.42rem;
+            color: #1c1b1b;
+            font-size: 0.72rem;
+            font-weight: 900;
+            line-height: 1.15;
+        }
+
+        .workflow-step em {
+            margin-top: 0.28rem;
+            color: rgba(82, 67, 66, 0.64);
+            font-size: 0.64rem;
+            font-style: normal;
+            font-weight: 800;
+            line-height: 1.18;
+        }
+
+        @media (max-width: 380px) {
+            .workflow-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .header-context-subtitle {
+                display: none;
+            }
+
+            .workflow-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .enterprise-action-grid {
+                gap: 0.85rem;
+            }
+
+            .enterprise-action {
+                min-height: 54px;
+                align-items: flex-start;
+            }
+        }
+
+        @media (max-width: 420px) {
+            .super-ellipse {
+                border-radius: 1.85rem;
+            }
+
+            .bubble-user-q,
+            .bubble-ai-q {
+                max-width: 92% !important;
+            }
+
+            .workflow-card,
+            .bg-white\/88,
+            .bg-white\/90 {
+                padding: 1.15rem !important;
+            }
+
+            main .space-y-8 > :not([hidden]) ~ :not([hidden]) {
+                margin-top: 1.75rem !important;
+            }
+        }
+
+        .super-ellipse {
+            border-radius: 2.25rem;
+        }
+
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        .assistant-portrait {
+            padding-top: 1.1rem !important;
+            padding-bottom: 1.15rem !important;
+            margin-bottom: 1rem !important;
+        }
+
+        .assistant-portrait > .relative {
+            width: 10.4rem !important;
+            height: 10.4rem !important;
+        }
+
+        .assistant-portrait .jelly-container {
+            width: 9.9rem !important;
+            height: 9.9rem !important;
+        }
+
+        .assistant-portrait .yuzu-qbot {
+            width: 158px;
+            height: 158px;
+        }
+
+        .bubble-user-q,
+        .bubble-ai-q {
+            padding: 1rem 1.25rem !important;
+        }
+
+        main .space-y-8 > :not([hidden]) ~ :not([hidden]) {
+            margin-top: 1.5rem !important;
+        }
+
+        @media (max-height: 760px) {
+            .yuzu-qbot {
+                width: 148px;
+                height: 148px;
+            }
+
+            .assistant-portrait {
+                padding-top: 1rem !important;
+                padding-bottom: 1.25rem !important;
+            }
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  <link href="../../assets/youzi-motion.css?v=20260707" rel="stylesheet" />
+  <link href="../../assets/youzi-layout-polish.css?v=20260707" rel="stylesheet" />
+  <link href="../../assets/youzi-qsoft-depth.css?v=20260708" rel="stylesheet" />
+</head>
+<body class="font-body-md text-on-surface">
+<!-- Top App Bar -->
+<header class="w-full sticky top-0 z-50 bg-white/60 backdrop-blur-2xl border-b border-white/40 flex justify-between items-center px-container-padding h-16">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-primary-container p-[2px] shadow-sm yuzu-logo">
+<div class="w-full h-full rounded-full overflow-hidden border-2 border-white">
+<img alt="小柚 3D 柚子机器人头像" class="w-full h-full object-cover" src="../../assets/yuzu-qbot-cutout.png"/>
+</div>
+</div>
+<div class="header-title-wrap">
+<span class="header-title-main">助手</span>
+<span class="header-context-subtitle">张会计 · 青禾科技 · 2026年7月账套</span>
+</div>
+</div>
+<button class="w-10 h-10 rounded-full flex items-center justify-center text-primary/70 hover:text-primary active:scale-90 transition-all">
+<span class="material-symbols-outlined">settings</span>
+</button>
+</header>
+<main class="relative z-10 min-h-screen pb-40 px-container-padding pt-4">
+<section class="assistant-context mochi-enter">
+<div class="mode-switch" role="group" aria-label="选择助手模式">
+<button class="is-active squishy-active" type="button">企业会计</button>
+<button class="squishy-active" type="button">个人助理</button>
+</div>
+<div class="context-row" aria-label="当前账套上下文">
+<span class="context-pill">青禾科技</span>
+<span class="context-pill">2026年7月账套</span>
+<span class="context-pill">上海 · 一般纳税人</span>
+</div>
+</section>
+<!-- Assistant Portrait Area -->
+<section class="assistant-portrait flex flex-col items-center justify-center py-8 mb-6">
+<div class="relative w-52 h-52 flex items-center justify-center">
+<div class="absolute inset-0 bg-primary-container/20 blur-3xl rounded-full animate-pulse"></div>
+<!-- Jelly Container for Robot -->
+<div class="w-48 h-48 jelly-container rounded-full flex items-center justify-center border-4 border-white/60 relative overflow-visible">
+<div class="absolute top-0 left-0 w-full h-full bg-gradient-to-tr from-transparent via-white/30 to-transparent pointer-events-none"></div>
+<!-- Static Fallback / Three.js Placeholder -->
+<button aria-label="摸摸小柚，会眨眼和冒出小情绪" class="yuzu-pet z-0" data-yuzu-pet type="button">
+<span aria-live="polite" class="yuzu-emotion-bubble" data-yuzu-bubble></span>
+<span class="yuzu-pet-inner floating-bot">
+<img alt="小柚 3D 柚子机器人" class="yuzu-qbot yuzu-pet-frame" data-yuzu-blink-src="../../assets/yuzu-qbot-blink-cutout.png" data-yuzu-frame-target data-yuzu-open-src="../../assets/yuzu-qbot-cutout.png" src="../../assets/yuzu-qbot-cutout.png"/>
+</span>
+</button>
+</div>
+</div>
+<div class="mt-4 px-6 py-2 bg-white/60 backdrop-blur-md text-primary font-label-sm text-sm rounded-full border border-white/80 shadow-sm">
+                小柚正在帮你盯材料、账套和税期...
+            </div>
+</section>
+<!-- Chat Conversation Stream -->
+<div class="space-y-8 max-w-2xl mx-auto">
+<!-- User Bubble -->
+<div class="flex justify-end mochi-enter">
+<div class="max-w-[85%] bg-primary-container text-on-primary-container px-7 py-5 super-ellipse jelly-shadow border-t border-white/40 bubble-user-q">
+<p class="font-body-md text-body-md leading-relaxed bubble-text-q">青禾科技 7 月账套还缺什么？</p>
+</div>
+</div>
+<!-- AI Bubble -->
+<div class="flex justify-start mochi-enter" style="animation-delay: 0.2s;">
+<div class="flex gap-3 items-end">
+<div class="w-9 h-9 rounded-full bg-white flex items-center justify-center shadow-md border border-primary/10 mb-2 robot-talking">
+<img alt="小柚头像" class="yuzu-qbot-mini" src="../../assets/yuzu-qbot-cutout.png"/>
+</div>
+<div class="max-w-[88%] jelly-glass px-7 py-5 super-ellipse border border-white/60 bubble-ai-q">
+<p class="font-body-md text-body-md leading-relaxed text-on-surface bubble-text-q">
+                            还缺 4 份材料，2 条流水待匹配。
+                        </p>
+<div class="mt-4 flex gap-2 overflow-x-auto pb-1 no-scrollbar">
+<div class="flex-shrink-0 bg-secondary-container/60 text-on-secondary-container px-4 py-1.5 rounded-full text-xs font-semibold border border-white/40 shadow-sm chip-breath">发票匹配中</div>
+<div class="flex-shrink-0 bg-tertiary-container/60 text-on-tertiary-container px-4 py-1.5 rounded-full text-xs font-semibold border border-white/40 shadow-sm chip-breath" style="animation-delay: 0.22s;">凭证草稿中</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Reminder Card -->
+<div class="mochi-enter" style="animation-delay: 0.4s;">
+<div class="bg-white/90 backdrop-blur-md p-6 super-ellipse jelly-shadow border border-white flex items-center gap-5">
+<div class="w-14 h-14 bg-error-container/50 rounded-2xl flex items-center justify-center text-error shadow-inner">
+<span class="material-symbols-outlined text-3xl" style="font-variation-settings: 'FILL' 1;">notifications_active</span>
+</div>
+<div class="flex-1">
+<h4 class="font-title-md text-lg text-on-surface">今日处理提醒</h4>
+<p class="text-on-surface-variant text-sm mt-0.5">C 公司缺流水，B 公司 5 条票据待确认。</p>
+</div>
+<button class="w-10 h-10 bg-primary/10 text-primary rounded-full flex items-center justify-center active:scale-90 transition-transform border border-primary/5">
+<span class="material-symbols-outlined text-xl">arrow_forward_ios</span>
+</button>
+</div>
+</div>
+<!-- Enterprise Accounting Assist Card -->
+<div class="mochi-enter" style="animation-delay: 0.55s;">
+<div class="bg-white/88 backdrop-blur-md p-6 super-ellipse jelly-shadow border border-white">
+<div class="flex items-start gap-4">
+<div class="w-14 h-14 bg-secondary-container/55 rounded-2xl flex items-center justify-center text-secondary shadow-inner">
+<span class="material-symbols-outlined text-3xl" style="font-variation-settings: 'FILL' 1;">domain</span>
+</div>
+<div class="flex-1">
+<div class="flex items-center justify-between gap-3">
+<h4 class="font-title-md text-lg text-on-surface">企业会计协助</h4>
+<span class="text-[10px] font-extrabold text-secondary bg-secondary-container/55 px-3 py-1 rounded-full border border-white/70">新板块</span>
+</div>
+<p class="text-on-surface-variant text-sm mt-1 leading-relaxed">多公司、多账套集中处理。</p>
+<div class="enterprise-status-strip">
+<span>3 家公司</span>
+<span>7 月账套</span>
+<span>12 项待办</span>
+</div>
+</div>
+</div>
+<div class="enterprise-action-grid">
+<button class="enterprise-action enterprise-action--invoice squishy-active">
+<span class="material-symbols-outlined text-xl">receipt_long</span>
+<span class="text-xs font-extrabold">发票归类</span>
+</button>
+<button class="enterprise-action enterprise-action--flow squishy-active">
+<span class="material-symbols-outlined text-xl">account_balance</span>
+<span class="text-xs font-extrabold">流水识别</span>
+</button>
+<button class="enterprise-action enterprise-action--expense squishy-active">
+<span class="material-symbols-outlined text-xl">payments</span>
+<span class="text-xs font-extrabold">报销草稿</span>
+</button>
+<button class="enterprise-action enterprise-action--voucher squishy-active">
+<span class="material-symbols-outlined text-xl">fact_check</span>
+<span class="text-xs font-extrabold">凭证建议</span>
+</button>
+<button class="enterprise-action enterprise-action--tax squishy-active">
+<span class="material-symbols-outlined text-xl">event_upcoming</span>
+<span class="text-xs font-extrabold">税期提醒</span>
+</button>
+<button class="enterprise-action enterprise-action--report squishy-active">
+<span class="material-symbols-outlined text-xl">summarize</span>
+<span class="text-xs font-extrabold">老板汇报</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Material Pipeline Card -->
+<div class="mochi-enter" style="animation-delay: 0.7s;">
+<div class="workflow-card">
+<div class="workflow-header">
+<div>
+<h4>材料处理流水线</h4>
+<p>上传、识别、确认一眼看清。</p>
+</div>
+<span class="workflow-badge">AI 草稿</span>
+</div>
+<div class="workflow-grid" aria-label="材料处理状态">
+<div class="workflow-step">
+<strong>18</strong>
+<span>已上传</span>
+<em>图片 / PDF / 表格</em>
+</div>
+<div class="workflow-step">
+<strong>6</strong>
+<span>识别中</span>
+<em>OCR 与表格抽取</em>
+</div>
+<div class="workflow-step">
+<strong>4</strong>
+<span>待确认</span>
+<em>低置信字段</em>
+</div>
+<div class="workflow-step">
+<strong>9</strong>
+<span>已入库</span>
+<em>可生成草稿</em>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Floating Input Bar -->
+<div class="fixed bottom-24 left-0 w-full px-container-padding z-50">
+<div class="max-w-2xl mx-auto relative flex items-center gap-3 bg-white/70 backdrop-blur-2xl p-2.5 rounded-full jelly-shadow border border-white/80">
+<button class="w-11 h-11 flex items-center justify-center text-primary/50 hover:text-primary transition-colors squishy-active">
+<span class="material-symbols-outlined text-2xl">add_circle</span>
+</button>
+<input class="flex-1 bg-transparent border-none focus:ring-0 text-on-surface placeholder:text-on-surface/40 font-body-md text-base py-2 px-1" placeholder="问问关于财税的一切..." type="text"/>
+<button class="w-11 h-11 rounded-full bg-secondary-container/40 text-on-secondary-container flex items-center justify-center hover:bg-secondary-container/60 squishy-active transition-all">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">mic</span>
+</button>
+<button class="w-11 h-11 rounded-full bg-primary text-white flex items-center justify-center shadow-lg squishy-active transition-transform">
+<span class="material-symbols-outlined text-xl">send</span>
+</button>
+</div>
+</div>
+<!-- Bottom Navigation Bar -->
+<nav class="fixed bottom-0 w-full z-50 bg-white/60 backdrop-blur-2xl rounded-t-3xl border-t border-white/50 shadow-[0_-8px_30px_rgba(135,79,76,0.04)] flex justify-around items-center pt-3 pb-8 px-4">
+<div class="flex flex-col items-center justify-center gap-1 text-on-surface-variant/70 hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[26px]">home</span>
+<span class="text-[11px] font-bold">工作台</span>
+</div>
+<!-- Active Item -->
+<div class="flex flex-col items-center justify-center gap-1 text-primary">
+<div class="relative">
+<span class="material-symbols-outlined text-[28px]" style="font-variation-settings: 'FILL' 1;">smart_toy</span>
+<div class="absolute -top-1 -right-1 w-2 h-2 bg-error rounded-full"></div>
+</div>
+<span class="text-[11px] font-extrabold">助手</span>
+</div>
+<div class="flex flex-col items-center justify-center gap-1 text-on-surface-variant/70 hover:text-primary transition-colors">
+<div class="w-12 h-12 bg-primary/5 rounded-2xl flex items-center justify-center -mt-6 shadow-sm border border-white">
+<span class="material-symbols-outlined text-primary text-3xl">upload_file</span>
+</div>
+<span class="text-[11px] font-bold mt-1">材料</span>
+</div>
+<div class="flex flex-col items-center justify-center gap-1 text-on-surface-variant/70 hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[26px]">apps</span>
+<span class="text-[11px] font-bold">工具</span>
+</div>
+<div class="flex flex-col items-center justify-center gap-1 text-on-surface-variant/70 hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[26px]">person</span>
+<span class="text-[11px] font-bold">我的</span>
+</div>
+</nav>
+<script>
+    // Micro-interaction for input focus
+    const inputField = document.querySelector('input');
+    const inputContainer = inputField.parentElement;
+
+    inputField.addEventListener('focus', () => {
+        inputContainer.style.transform = 'scale(1.02) translateY(-4px)';
+        inputContainer.style.boxShadow = '0 25px 50px rgba(135, 79, 76, 0.15)';
+        inputContainer.style.transition = 'all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275)';
+    });
+
+    inputField.addEventListener('blur', () => {
+        inputContainer.style.transform = '';
+        inputContainer.style.boxShadow = '';
+    });
+
+</script>
+<script src="../../assets/yuzu-pet.js?v=20260707-hover"></script>
+  <script src="../../assets/youzi-motion.js?v=20260707"></script>
+  <script src="../../assets/youzi-api-client.js?v=20260709a"></script>
+  <script src="../../assets/youzi-h5-interactions.js?v=20260709a"></script>
+</body></html>
+
+
+
+
+

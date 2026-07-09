@@ -1,0 +1,65 @@
+﻿<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>材料中心</title>
+    <link href="data:," rel="icon" />
+    <link rel="stylesheet" href="../../assets/material-symbols-local.css" />
+    <link rel="stylesheet" href="../../assets/youzi-admin.css" />
+      <script src="../../assets/youzi-admin-auth.js?v=20260708"></script>
+  </head>
+  <body>
+    <main class="admin-shell">
+      <aside class="sidebar" aria-label="后台导航">
+<div class="brand"><img src="../../assets/yuzu-qbot-crop.png" alt="后台标识" /><div><div class="brand-title">平台后台</div><div class="brand-subtitle">运营、接口、模型与安全</div></div></div>
+        <nav class="nav">
+          <a href="../admin_overview/code.html"><span class="material-symbols-outlined">dashboard</span>总览</a>
+          <a href="../admin_companies/code.html"><span class="material-symbols-outlined">domain</span>用户与公司</a>
+          <a class="active" href="../admin_materials/code.html"><span class="material-symbols-outlined">inventory_2</span>材料中心</a>
+          <a href="../admin_ai_queue/code.html"><span class="material-symbols-outlined">task_alt</span>AI 队列</a>
+<a href="../admin_model_keys/code.html"><span class="material-symbols-outlined">key</span>接口配置</a>
+          <a href="../admin_knowledge/code.html"><span class="material-symbols-outlined">library_books</span>知识库</a>
+          <a href="../admin_audit/code.html"><span class="material-symbols-outlined">verified_user</span>审计日志</a>
+          <a href="../admin_flags/code.html"><span class="material-symbols-outlined">toggle_on</span>功能开关</a>
+        </nav>
+      </aside>
+      <section class="main" aria-label="材料中心">
+        <header class="topbar">
+          <div><p class="eyebrow">文件、OCR 与字段治理</p><h1>材料从上传到入库，每一步都要可追踪</h1></div>
+          <div class="top-actions"><button class="soft-button" type="button"><span class="material-symbols-outlined">filter_alt</span>筛选</button><button class="soft-button primary" type="button"><span class="material-symbols-outlined">upload_file</span>模拟上传</button></div>
+        </header>
+        <section class="stats">
+          <div class="stat"><div class="stat-top"><span class="stat-label">今日上传</span><span class="stat-icon material-symbols-outlined">upload_file</span></div><div><div class="stat-value">186</div><div class="stat-note">发票 113，流水 9</div></div></div>
+          <div class="stat"><div class="stat-top"><span class="stat-label">识别中</span><span class="stat-icon material-symbols-outlined">document_scanner</span></div><div><div class="stat-value">24</div><div class="stat-note">平均等待 1.8 分钟</div></div></div>
+          <div class="stat"><div class="stat-top"><span class="stat-label">待确认</span><span class="stat-icon material-symbols-outlined">fact_check</span></div><div><div class="stat-value">47</div><div class="stat-note">低置信字段 31</div></div></div>
+          <div class="stat"><div class="stat-top"><span class="stat-label">异常文件</span><span class="stat-icon material-symbols-outlined">report</span></div><div><div class="stat-value">8</div><div class="stat-note">格式、重复、缺页</div></div></div>
+        </section>
+        <section class="grid-2">
+          <div class="panel">
+            <div class="section-head"><h2 class="panel-title">处理队列</h2><div class="filter-strip"><span class="tag good">OCR</span><span class="tag">PDF</span><span class="tag warn">待确认</span><span class="tag hot">异常</span></div></div>
+            <div class="soft-list">
+              <div class="soft-row"><span class="row-icon material-symbols-outlined">receipt_long</span><div><p class="row-title">数电票_青禾科技_1028.pdf</p><div class="row-sub">A 公司 / 发票 / 置信度 96%</div></div><span class="tag good">可入库</span></div>
+              <div class="soft-row"><span class="row-icon material-symbols-outlined">account_balance</span><div><p class="row-title">C 公司银行流水_10月.xlsx</p><div class="row-sub">流水表 / 1,204 行 / 发现 17 条无票支出</div></div><span class="tag warn">待复核</span></div>
+              <div class="soft-row"><span class="row-icon material-symbols-outlined">image</span><div><p class="row-title">报销附件_差旅_小票照片.jpg</p><div class="row-sub">图片转文字 / 金额字段置信度 72%</div></div><span class="tag warn">需确认</span></div>
+              <div class="soft-row"><span class="row-icon material-symbols-outlined">picture_as_pdf</span><div><p class="row-title">合同扫描件_缺第3页.pdf</p><div class="row-sub">PDF 解析失败 / 页码不连续</div></div><span class="tag hot">异常</span></div>
+            </div>
+          </div>
+          <div class="panel">
+            <div class="section-head"><h2 class="panel-title">字段提取预览</h2><span class="mini-pill">示例</span></div>
+            <div class="soft-card">
+              <span class="card-icon material-symbols-outlined">auto_awesome</span>
+              <strong>AI 提取结果</strong>
+              <p>购方：A 公司；销方：上海青禾服务有限公司；价税合计：¥18,420.00；税额：¥1,695.64。</p>
+              <div class="tag-strip" style="margin-top:12px"><span class="tag good">金额可信</span><span class="tag warn">税号需核对</span><span class="tag">已关联账套</span></div>
+            </div>
+            <div class="card-grid" style="margin-top:10px">
+              <div class="mini-card"><span class="card-icon material-symbols-outlined">history</span><strong>修正记录</strong><p>张会计修正税号末四位，已写审计。</p></div>
+              <div class="mini-card"><span class="card-icon material-symbols-outlined">link</span><strong>关联对象</strong><p>已关联 1 张发票、1 条流水、1 个凭证草稿。</p></div>
+            </div>
+          </div>
+        </section>
+      </section>
+    </main>
+  </body>
+</html>

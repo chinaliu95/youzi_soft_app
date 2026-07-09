@@ -1,0 +1,186 @@
+:root {
+  --youzi-page-max: 430px;
+  --youzi-edge: clamp(18px, 5vw, 24px);
+  --youzi-section-gap: clamp(18px, 4.6vw, 28px);
+  --youzi-card-gap: clamp(12px, 3.4vw, 18px);
+  --youzi-card-pad: clamp(14px, 3.8vw, 20px);
+  --youzi-bottom-safe: 118px;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  background: #fcf8f7;
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+body {
+  overflow-x: hidden;
+  max-width: 100%;
+  line-height: 1.5;
+  letter-spacing: 0 !important;
+  font-synthesis-weight: none;
+}
+
+img,
+svg,
+canvas,
+video {
+  max-width: 100%;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button,
+a,
+[role="button"] {
+  touch-action: manipulation;
+}
+
+main,
+section,
+article,
+header,
+nav,
+footer {
+  min-width: 0;
+}
+
+:where(h1, h2, h3, h4, p, li, label, small, strong, button, a) {
+  overflow-wrap: anywhere;
+}
+
+.material-symbols-outlined {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  line-height: 1;
+  overflow-wrap: normal !important;
+  word-break: normal !important;
+}
+
+:where(.phone-shell, .mobile-shell, .app-shell, .app-frame, .preview-phone) {
+  overflow-x: hidden;
+}
+
+:where(.phone-shell, .mobile-shell, .app-frame) main {
+  padding-bottom: max(var(--youzi-bottom-safe), env(safe-area-inset-bottom));
+}
+
+:where(.jelly-card, .glass, .glass-panel, .neumorphic-card, .soft-card, .squishy-card, .workflow-card, .message-row, .relax-card, .enterprise-action, .report-hero-card, .report-chart-card, .report-health-card) {
+  min-width: 0;
+}
+
+:where(.jelly-card, .glass-panel, .neumorphic-card, .soft-card, .squishy-card, .workflow-card, .message-row, .relax-card, .enterprise-action) > * {
+  min-width: 0;
+}
+
+:where(.jelly-card, .glass-panel, .neumorphic-card, .soft-card, .squishy-card, .workflow-card, .relax-card, .enterprise-action) {
+  background-clip: padding-box;
+}
+
+:where(.text-primary) {
+  color: #874f4c !important;
+}
+
+:where(.text-secondary) {
+  color: #356572 !important;
+}
+
+:where(.bg-primary) {
+  background-color: #874f4c !important;
+}
+
+:where(.bg-primary-container, .bg-primary-container\/20, .bg-primary-container\/30, .bg-primary-container\/40, .bg-primary-container\/50) {
+  background-color: rgba(255, 218, 215, 0.56) !important;
+}
+
+:where(.bg-secondary-container, .bg-secondary-container\/20, .bg-secondary-container\/30, .bg-secondary-container\/40, .bg-secondary-container\/50, .bg-secondary-container\/60) {
+  background-color: rgba(183, 231, 247, 0.58) !important;
+}
+
+:where(.border-primary) {
+  border-color: #874f4c !important;
+}
+
+:where(.border-outline, .border-outline-variant, .border-surface-variant) {
+  border-color: rgba(135, 79, 76, 0.12) !important;
+}
+
+:where(.bento-item) {
+  border-radius: 28px !important;
+  border-color: rgba(255, 255, 255, 0.82) !important;
+  background: rgba(255, 255, 255, 0.78) !important;
+  box-shadow: 0 18px 44px rgba(135, 79, 76, 0.09), inset 0 1px 0 rgba(255, 255, 255, 0.88) !important;
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+:where(.squishy-card, .neumorphic-card, .glass-panel) {
+  box-shadow: 0 18px 44px rgba(135, 79, 76, 0.09), inset 0 1px 0 rgba(255, 255, 255, 0.88) !important;
+}
+
+:where(button.bg-primary, a.bg-primary, .jelly-gradient) {
+  background: linear-gradient(145deg, #a66a66, #874f4c) !important;
+}
+
+:where(.fixed.bottom-0, nav[class*="bottom-0"]) {
+  padding-bottom: max(14px, env(safe-area-inset-bottom)) !important;
+}
+
+nav[class*="bottom-0"] {
+  left: 50%;
+  max-width: var(--youzi-page-max);
+  transform: translateX(-50%);
+  border-color: rgba(255, 255, 255, 0.82) !important;
+  background: rgba(255, 255, 255, 0.82) !important;
+  box-shadow: 0 -14px 34px rgba(135, 79, 76, 0.08) !important;
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+}
+
+:focus-visible {
+  outline: 3px solid rgba(183, 231, 247, 0.9);
+  outline-offset: 3px;
+}
+
+@media (max-width: 390px) {
+  :root {
+    --youzi-edge: 16px;
+    --youzi-card-pad: 14px;
+  }
+
+  :where(.phone-shell, .mobile-shell, .app-frame) main {
+    padding-left: min(var(--youzi-edge), 20px);
+    padding-right: min(var(--youzi-edge), 20px);
+  }
+
+  :where(.jelly-card, .glass-panel, .neumorphic-card, .soft-card, .squishy-card, .workflow-card, .relax-card, .enterprise-action) {
+    border-radius: min(28px, 7.2vw);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}

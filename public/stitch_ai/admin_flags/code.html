@@ -1,0 +1,67 @@
+﻿<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>功能开关</title>
+    <link href="data:," rel="icon" />
+    <link rel="stylesheet" href="../../assets/material-symbols-local.css" />
+    <link rel="stylesheet" href="../../assets/youzi-admin.css" />
+      <script src="../../assets/youzi-admin-auth.js?v=20260708"></script>
+  </head>
+  <body>
+    <main class="admin-shell">
+      <aside class="sidebar" aria-label="后台导航">
+<div class="brand"><img src="../../assets/yuzu-qbot-crop.png" alt="后台标识" /><div><div class="brand-title">平台后台</div><div class="brand-subtitle">运营、接口、模型与安全</div></div></div>
+        <nav class="nav">
+          <a href="../admin_overview/code.html"><span class="material-symbols-outlined">dashboard</span>总览</a>
+          <a href="../admin_companies/code.html"><span class="material-symbols-outlined">domain</span>用户与公司</a>
+          <a href="../admin_materials/code.html"><span class="material-symbols-outlined">inventory_2</span>材料中心</a>
+          <a href="../admin_ai_queue/code.html"><span class="material-symbols-outlined">task_alt</span>AI 队列</a>
+<a href="../admin_model_keys/code.html"><span class="material-symbols-outlined">key</span>接口配置</a>
+          <a href="../admin_knowledge/code.html"><span class="material-symbols-outlined">library_books</span>知识库</a>
+          <a href="../admin_audit/code.html"><span class="material-symbols-outlined">verified_user</span>审计日志</a>
+          <a class="active" href="../admin_flags/code.html"><span class="material-symbols-outlined">toggle_on</span>功能开关</a>
+        </nav>
+      </aside>
+      <section class="main" aria-label="功能开关">
+        <header class="topbar">
+          <div><p class="eyebrow">灰度、地区、账套与安全开关</p><h1>新能力先灰度，风险能力默认保守</h1></div>
+          <div class="top-actions"><button class="soft-button" type="button"><span class="material-symbols-outlined">history</span>变更记录</button><button class="soft-button primary" type="button"><span class="material-symbols-outlined">save</span>保存配置</button></div>
+        </header>
+        <section class="grid-2">
+          <div class="panel">
+            <div class="section-head"><h2 class="panel-title">核心开关</h2><span class="mini-pill">生产</span></div>
+            <div class="soft-list">
+              <div class="soft-row"><span class="row-icon material-symbols-outlined">receipt_long</span><div><p class="row-title">发票自动归类</p><div class="row-sub">按公司账套灰度，低置信仍需用户确认。</div></div><button class="switch on" type="button" aria-label="发票自动归类"></button></div>
+              <div class="soft-row"><span class="row-icon material-symbols-outlined">account_balance</span><div><p class="row-title">流水自动匹配</p><div class="row-sub">启用后生成匹配建议，不直接确认。</div></div><button class="switch on" type="button" aria-label="流水自动匹配"></button></div>
+              <div class="soft-row"><span class="row-icon material-symbols-outlined">fact_check</span><div><p class="row-title">凭证草稿生成</p><div class="row-sub">只生成草稿，用户确认后才可导出。</div></div><button class="switch on" type="button" aria-label="凭证草稿生成"></button></div>
+              <div class="soft-row"><span class="row-icon material-symbols-outlined">psychology</span><div><p class="row-title">超高推理自动触发</p><div class="row-sub">高成本能力，生产默认关闭，需要二次确认。</div></div><button class="switch" type="button" aria-label="超高推理自动触发"></button></div>
+            </div>
+          </div>
+          <div class="panel">
+            <div class="section-head"><h2 class="panel-title">灰度范围</h2><span class="tag good">可控</span></div>
+            <div class="field"><label>地区</label><select><option>全国默认</option><option>上海优先</option><option>广东优先</option></select></div>
+            <div class="field" style="margin-top:10px"><label>用户范围</label><select><option>内部测试 + 10% 企业账套</option><option>全部企业账套</option><option>仅测试账号</option></select></div>
+            <div class="field" style="margin-top:10px"><label>回滚策略</label><select><option>失败率超过 3% 自动关闭</option><option>仅人工关闭</option><option>预算超限自动关闭</option></select></div>
+          </div>
+        </section>
+        <section class="panel">
+          <div class="section-head"><h2 class="panel-title">开关矩阵</h2><a class="tiny-link" href="#">导出配置</a></div>
+          <div class="table-card">
+            <div class="table-head" style="grid-template-columns:1fr .7fr .7fr .7fr .9fr"><span>能力</span><span>状态</span><span>范围</span><span>风控</span><span>最近变更</span></div>
+            <div class="table-row" style="grid-template-columns:1fr .7fr .7fr .7fr .9fr"><strong>图片转文字</strong><span class="tag good">开启</span><span>100%</span><span>大小限制</span><span>08:22 调整阈值</span></div>
+            <div class="table-row" style="grid-template-columns:1fr .7fr .7fr .7fr .9fr"><strong>PDF 解析</strong><span class="tag good">开启</span><span>80%</span><span>页数限制</span><span>昨天 灰度扩大</span></div>
+            <div class="table-row" style="grid-template-columns:1fr .7fr .7fr .7fr .9fr"><strong>税务风险解释</strong><span class="tag warn">灰度</span><span>25%</span><span>人工确认</span><span>09:13 策略更新</span></div>
+            <div class="table-row" style="grid-template-columns:1fr .7fr .7fr .7fr .9fr"><strong>超高推理</strong><span class="tag">手动</span><span>内部</span><span>二次确认</span><span>09:41 写审计</span></div>
+          </div>
+        </section>
+      </section>
+    </main>
+    <script>
+      document.querySelectorAll(".switch").forEach((button) => {
+        button.addEventListener("click", () => button.classList.toggle("on"));
+      });
+    </script>
+  </body>
+</html>

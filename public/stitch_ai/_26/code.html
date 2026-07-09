@@ -1,0 +1,527 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>发票拍照</title>
+<link href="data:," rel="icon" />
+<link href="../../assets/tailwind-all.generated.css?v=20260707-local" rel="stylesheet" />
+  <style>
+    :root {
+      --youzi-ink: #6f4a43;
+      --youzi-ink-soft: #8a655d;
+      --youzi-cream: #fffaf5;
+      --youzi-milk: #fff4ec;
+      --youzi-peach: #ffc8bc;
+      --youzi-pink: #ffaba4;
+      --youzi-green: #bfe8a4;
+      --youzi-mint: #e9f8df;
+      --youzi-blue: #cceff4;
+    }
+
+    * { box-sizing: border-box; }
+    button {
+      font: inherit;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+    body {
+      width: 100%;
+      height: 100vh;
+      min-height: 100dvh;
+      margin: 0;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      color: var(--youzi-ink);
+      background: var(--youzi-cream);
+      font-family: "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    .icon-sprite {
+      position: absolute;
+      width: 0;
+      height: 0;
+      overflow: hidden;
+    }
+    .icon {
+      width: 24px;
+      height: 24px;
+      display: block;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .camera-bg {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 50% 18%, rgba(255, 249, 236, .92), transparent 34%),
+        linear-gradient(180deg, #fff8f3 0%, #f8f2ef 46%, #eef7ed 100%);
+    }
+    .orb {
+      position: absolute;
+      border-radius: 9999px;
+      mix-blend-mode: multiply;
+      filter: blur(88px);
+      animation: pulseSoft 8s ease-in-out infinite;
+    }
+    .orb-primary {
+      top: -10%;
+      left: -10%;
+      width: 60vw;
+      height: 60vw;
+      background: #ffd1be;
+      opacity: .32;
+    }
+    .orb-secondary {
+      right: -10%;
+      bottom: -10%;
+      width: 70vw;
+      height: 70vw;
+      background: #d7f3c1;
+      opacity: .4;
+      animation-duration: 10s;
+      animation-direction: reverse;
+    }
+    .noise {
+      position: absolute;
+      inset: 0;
+      opacity: .03;
+      pointer-events: none;
+      background-image: url('data:image/svg+xml,%3Csvg viewBox=%220 0 200 200%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cfilter id=%22noiseFilter%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.65%22 numOctaves=%223%22 stitchTiles=%22stitch%22/%3E%3C/filter%3E%3Crect width=%22100%25%22 height=%22100%25%22 filter=%22url(%23noiseFilter%22/%3E%3C/svg%3E');
+    }
+
+    .top-bar {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 20;
+      min-height: 104px;
+      padding: 48px 20px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(255, 250, 245, .76);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      box-shadow: 0 10px 30px -20px rgba(111, 74, 67, .18);
+    }
+    .top-title {
+      margin: 0;
+      color: var(--youzi-ink);
+      font-size: 24px;
+      line-height: 1.3;
+      font-weight: 800;
+      letter-spacing: 0;
+    }
+    .round-button {
+      width: 48px;
+      height: 48px;
+      border: 0;
+      border-radius: 9999px;
+      display: grid;
+      place-items: center;
+      color: var(--youzi-ink-soft);
+      background: rgba(255, 250, 245, .72);
+      box-shadow: -6px -6px 14px rgba(255, 255, 255, .82), 6px 6px 16px rgba(111, 74, 67, .12);
+      transition: transform .24s ease, box-shadow .24s ease, background .24s ease;
+    }
+    .round-button:active {
+      transform: scale(.94);
+      box-shadow: inset 4px 4px 12px rgba(111, 74, 67, .12), inset -4px -4px 12px rgba(255, 255, 255, .82);
+    }
+
+    .viewfinder-main {
+      position: absolute;
+      top: 110px;
+      bottom: 124px;
+      left: 0;
+      right: 0;
+      z-index: 10;
+      width: 100%;
+      max-width: 448px;
+      height: auto;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(18px, 3dvh, 28px);
+    }
+    .focus-frame {
+      position: relative;
+      width: min(84vw, 348px, calc((100dvh - 300px) * .75));
+      min-width: 260px;
+      aspect-ratio: 3 / 4;
+      border-radius: 34px;
+      border: 2px dashed rgba(255, 177, 159, .42);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, .28), rgba(255, 255, 255, .08)),
+        radial-gradient(circle at 80% 92%, rgba(191, 232, 164, .28), transparent 40%);
+      box-shadow:
+        inset 0 0 0 1px rgba(255, 255, 255, .38),
+        0 18px 45px -32px rgba(111, 74, 67, .28);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+    }
+    .focus-frame::before {
+      content: "";
+      position: absolute;
+      inset: 28px;
+      border-radius: 28px;
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, .32), rgba(255, 255, 255, .08)),
+        repeating-linear-gradient(180deg, transparent 0 18px, rgba(111, 74, 67, .045) 18px 20px);
+      border: 1px solid rgba(255, 255, 255, .34);
+      opacity: .55;
+      transform: rotate(-1deg);
+    }
+    .scan-line {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, rgba(255, 171, 164, .38), rgba(191, 232, 164, .58), transparent);
+      box-shadow: 0 0 18px rgba(255, 171, 164, .28);
+      animation: scanline 2.5s cubic-bezier(.4, 0, .2, 1) infinite;
+    }
+    .corner-dot {
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      border-radius: 9999px;
+      background: linear-gradient(135deg, var(--youzi-peach), var(--youzi-green));
+      box-shadow: 0 0 12px rgba(255, 171, 164, .28);
+      animation: cornerBounce 3s ease-in-out infinite;
+    }
+    .corner-dot.lt { top: -6px; left: -6px; }
+    .corner-dot.rt { top: -6px; right: -6px; animation-delay: .5s; }
+    .corner-dot.lb { bottom: -6px; left: -6px; animation-delay: 1.5s; }
+    .corner-dot.rb { bottom: -6px; right: -6px; animation-delay: 1s; }
+    .target-hint {
+      position: relative;
+      width: 58%;
+      height: 28%;
+      border: 1px solid rgba(255, 255, 255, .36);
+      border-radius: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255, 255, 255, .2);
+      box-shadow: inset 0 0 22px rgba(255, 255, 255, .18);
+      opacity: .75;
+    }
+    .target-hint::before {
+      content: "";
+      position: absolute;
+      left: 24%;
+      right: 24%;
+      top: 28%;
+      height: 7px;
+      border-radius: 9999px;
+      background: rgba(111, 74, 67, .08);
+      box-shadow:
+        0 20px 0 rgba(111, 74, 67, .06),
+        0 40px 0 rgba(111, 74, 67, .045);
+    }
+    .target-hint .icon {
+      position: relative;
+      width: 52px;
+      height: 52px;
+      color: rgba(255, 255, 255, .72);
+      stroke-width: 1.8;
+    }
+
+    .status-pill {
+      margin-top: 0;
+      padding: 10px 20px;
+      border-radius: 9999px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #4d7658;
+      background: rgba(244, 255, 237, .86);
+      border: 1px solid rgba(255, 255, 255, .66);
+      box-shadow: 0 10px 24px rgba(111, 74, 67, .08);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      font-size: 18px;
+      line-height: 1.4;
+      font-weight: 700;
+      animation: pulseSoft 2.4s ease-in-out infinite;
+    }
+    .status-pill .icon {
+      width: 22px;
+      height: 22px;
+      animation: scanIconPulse 1.8s ease-in-out infinite;
+    }
+
+    .control-bar {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 20;
+      padding: 18px 22px 22px;
+      border-radius: 42px 42px 0 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      background: rgba(255, 250, 245, .82);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      box-shadow: 0 -12px 32px -22px rgba(111, 74, 67, .2);
+    }
+    .utility-button {
+      width: 56px;
+      height: 56px;
+      border: 0;
+      border-radius: 9999px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      color: var(--youzi-ink-soft);
+      background: rgba(255, 250, 245, .62);
+      box-shadow: inset -6px -6px 14px rgba(255, 255, 255, .74), inset 5px 5px 14px rgba(111, 74, 67, .09);
+      transition: transform .24s ease, background .24s ease;
+      font-size: 13px;
+      line-height: 1.2;
+      font-weight: 700;
+    }
+    .utility-button:active {
+      transform: scale(.94);
+    }
+    .utility-button .icon {
+      width: 24px;
+      height: 24px;
+    }
+    .shutter-button {
+      position: relative;
+      z-index: 30;
+      width: 84px;
+      height: 84px;
+      border: 4px solid rgba(255, 250, 245, .92);
+      border-radius: 9999px;
+      display: grid;
+      place-items: center;
+      color: var(--youzi-ink);
+      background: linear-gradient(135deg, #ffd9ce 0%, #ffaaa4 52%, #f7d9a0 100%);
+      box-shadow: 0 15px 32px -14px rgba(255, 171, 164, .62), inset 2px 2px 12px rgba(255, 255, 255, .82);
+      transition: transform .28s cubic-bezier(.2, .8, .2, 1), box-shadow .28s ease;
+    }
+    .shutter-button:active {
+      transform: scale(.94);
+    }
+    .shutter-inner {
+      width: 54px;
+      height: 54px;
+      border-radius: 9999px;
+      border: 1px solid rgba(255, 255, 255, .5);
+      display: grid;
+      place-items: center;
+      background: rgba(255, 255, 255, .2);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+    .shutter-inner .icon {
+      width: 34px;
+      height: 34px;
+      stroke-width: 1.8;
+    }
+
+    @keyframes scanline {
+      0% { transform: translateY(0); opacity: 0; }
+      50% { opacity: 1; }
+      100% { transform: translateY(300px); opacity: 0; }
+    }
+    @keyframes pulseSoft {
+      0%, 100% { opacity: .8; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.05); }
+    }
+    @keyframes cornerBounce {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.2); }
+    }
+    @keyframes scanIconPulse {
+      0%, 100% { opacity: .8; transform: rotate(-4deg) scale(1); }
+      50% { opacity: 1; transform: rotate(4deg) scale(1.08); }
+    }
+    @media (max-height: 760px) {
+      .top-bar {
+        min-height: 96px;
+        padding: 40px 20px 12px;
+      }
+      .top-title {
+        font-size: 22px;
+      }
+      .round-button {
+        width: 44px;
+        height: 44px;
+      }
+      .viewfinder-main {
+        top: 96px;
+        bottom: 112px;
+        gap: 12px;
+      }
+      .focus-frame {
+        width: min(80vw, 330px, calc((100dvh - 286px) * .75));
+        border-radius: 30px;
+      }
+      .focus-frame::before {
+        inset: 24px;
+      }
+      .status-pill {
+        padding: 9px 18px;
+        font-size: 16px;
+      }
+      .control-bar {
+        padding: 14px 22px 18px;
+        border-radius: 38px 38px 0 0;
+      }
+      .utility-button {
+        width: 52px;
+        height: 52px;
+        font-size: 12px;
+      }
+      .shutter-button {
+        width: 76px;
+        height: 76px;
+      }
+      .shutter-inner {
+        width: 50px;
+        height: 50px;
+      }
+      .shutter-inner .icon {
+        width: 31px;
+        height: 31px;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
+  <link href="../../assets/youzi-motion.css?v=20260707" rel="stylesheet" />
+  <link href="../../assets/youzi-layout-polish.css?v=20260707" rel="stylesheet" />
+  <link href="../../assets/youzi-qsoft-depth.css?v=20260708" rel="stylesheet" />
+</head>
+<body>
+  <svg class="icon-sprite" aria-hidden="true">
+    <symbol id="icon-close" viewBox="0 0 24 24">
+      <path d="M18 6 6 18"></path>
+      <path d="M6 6l12 12"></path>
+    </symbol>
+    <symbol id="icon-bolt" viewBox="0 0 24 24">
+      <path d="M13 2 5 14h7l-1 8 8-13h-7l1-7z"></path>
+    </symbol>
+    <symbol id="icon-receipt" viewBox="0 0 24 24">
+      <path d="M7 3h10a2 2 0 0 1 2 2v16l-3-2-3 2-3-2-3 2-3-2V5a2 2 0 0 1 2-2z"></path>
+      <path d="M8 8h8"></path>
+      <path d="M8 12h8"></path>
+      <path d="M8 16h5"></path>
+    </symbol>
+    <symbol id="icon-scan" viewBox="0 0 24 24">
+      <path d="M5 7V5a2 2 0 0 1 2-2h2"></path>
+      <path d="M15 3h2a2 2 0 0 1 2 2v2"></path>
+      <path d="M19 17v2a2 2 0 0 1-2 2h-2"></path>
+      <path d="M9 21H7a2 2 0 0 1-2-2v-2"></path>
+      <path d="M8 9h8"></path>
+      <path d="M8 13h6"></path>
+    </symbol>
+    <symbol id="icon-photo" viewBox="0 0 24 24">
+      <rect x="4" y="5" width="16" height="14" rx="3"></rect>
+      <circle cx="9" cy="10" r="1.6"></circle>
+      <path d="m7 17 4-4 3 3 2-2 3 3"></path>
+    </symbol>
+    <symbol id="icon-camera" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="8"></circle>
+      <path d="M12 4v8l5.7 5.7"></path>
+      <path d="M20 12h-8l-5.7 5.7"></path>
+      <path d="M12 20v-8L6.3 6.3"></path>
+      <path d="M4 12h8l5.7-5.7"></path>
+    </symbol>
+    <symbol id="icon-edit" viewBox="0 0 24 24">
+      <path d="M14 4H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"></path>
+      <path d="M14 4v5h5"></path>
+      <path d="m13 17 5.2-5.2a1.8 1.8 0 0 1 2.5 2.5L15.5 19 13 19z"></path>
+    </symbol>
+  </svg>
+  <div class="camera-bg" aria-hidden="true">
+    <div class="orb orb-primary"></div>
+    <div class="orb orb-secondary"></div>
+    <div class="noise"></div>
+  </div>
+
+  <header class="top-bar">
+    <button class="round-button" aria-label="关闭">
+      <svg class="icon" aria-hidden="true"><use href="#icon-close"></use></svg>
+    </button>
+    <h1 class="top-title">发票识别</h1>
+    <button class="round-button" aria-label="闪光灯">
+      <svg class="icon" aria-hidden="true"><use href="#icon-bolt"></use></svg>
+    </button>
+  </header>
+
+  <main class="viewfinder-main">
+    <section class="focus-frame" aria-label="发票取景框">
+      <div class="scan-line"></div>
+      <div class="corner-dot lt"></div>
+      <div class="corner-dot rt"></div>
+      <div class="corner-dot lb"></div>
+      <div class="corner-dot rb"></div>
+      <div class="target-hint">
+        <svg class="icon" aria-hidden="true"><use href="#icon-receipt"></use></svg>
+      </div>
+    </section>
+
+    <div class="status-pill">
+      <svg class="icon" aria-hidden="true"><use href="#icon-scan"></use></svg>
+      智能识别中...
+    </div>
+  </main>
+
+  <footer class="control-bar">
+    <button class="utility-button">
+      <svg class="icon" aria-hidden="true"><use href="#icon-photo"></use></svg>
+      <span>相册</span>
+    </button>
+    <button class="shutter-button" aria-label="拍照识别">
+      <span class="shutter-inner">
+        <svg class="icon" aria-hidden="true"><use href="#icon-camera"></use></svg>
+      </span>
+    </button>
+    <button class="utility-button">
+      <svg class="icon" aria-hidden="true"><use href="#icon-edit"></use></svg>
+      <span>手录</span>
+    </button>
+  </footer>
+  <script src="../../assets/youzi-motion.js?v=20260707"></script>
+  <script src="../../assets/youzi-h5-interactions.js?v=20260709a"></script>
+</body>
+</html>
+
+
+
+
+

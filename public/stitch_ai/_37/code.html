@@ -1,0 +1,391 @@
+﻿<!DOCTYPE html>
+
+<html lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>角色与场景选择</title>
+<link href="data:," rel="icon" />
+<link href="../../assets/tailwind-all.generated.css?v=20260707-local" rel="stylesheet" />
+<link href="../../assets/material-symbols-local.css?v=20260707-local" rel="stylesheet" />
+<script>window.tailwind = window.tailwind || { config: {} };</script>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "primary-container": "#ffb7b2",
+                      "surface-container-low": "#f6f3f2",
+                      "on-secondary-fixed-variant": "#693c00",
+                      "error-container": "#ffdad6",
+                      "outline-variant": "#d7c2c0",
+                      "tertiary-fixed": "#d1e4ff",
+                      "primary": "#874f4c",
+                      "on-error-container": "#93000a",
+                      "primary-fixed-dim": "#fcb4b0",
+                      "surface-container": "#f0eded",
+                      "on-secondary-container": "#653900",
+                      "surface-dim": "#dcd9d9",
+                      "on-tertiary-fixed": "#001d36",
+                      "inverse-on-surface": "#f3f0ef",
+                      "surface": "#fcf9f8",
+                      "secondary-fixed": "#ffdcbe",
+                      "on-error": "#ffffff",
+                      "inverse-primary": "#fcb4b0",
+                      "primary-fixed": "#ffdad7",
+                      "on-primary": "#ffffff",
+                      "surface-container-lowest": "#ffffff",
+                      "surface-variant": "#e5e2e1",
+                      "on-primary-fixed-variant": "#6b3836",
+                      "secondary-container": "#ff9800",
+                      "tertiary-container": "#33a0fe",
+                      "on-secondary": "#ffffff",
+                      "secondary-fixed-dim": "#ffb870",
+                      "tertiary": "#0061a4",
+                      "on-background": "#1b1c1c",
+                      "outline": "#847372",
+                      "surface-container-high": "#eae7e7",
+                      "secondary": "#8b5000",
+                      "on-primary-container": "#7b4542",
+                      "on-tertiary-container": "#00355d",
+                      "on-surface-variant": "#524342",
+                      "error": "#ba1a1a",
+                      "on-tertiary": "#ffffff",
+                      "surface-bright": "#fcf9f8",
+                      "inverse-surface": "#303030",
+                      "on-secondary-fixed": "#2c1600",
+                      "surface-tint": "#874f4c",
+                      "background": "#fcf9f8",
+                      "on-tertiary-fixed-variant": "#00497d",
+                      "surface-container-highest": "#e5e2e1",
+                      "on-surface": "#1b1c1c",
+                      "tertiary-fixed-dim": "#9ecaff",
+                      "on-primary-fixed": "#360e0d"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "xl": "32px",
+                      "xs": "4px",
+                      "sm": "8px",
+                      "container-margin": "16px",
+                      "lg": "24px",
+                      "gutter": "12px",
+                      "unit": "4px",
+                      "md": "16px"
+              },
+              "fontFamily": {
+                      "body-sm": [
+                              "Noto Sans SC"
+                      ],
+                      "headline-lg": [
+                              "Noto Sans SC"
+                      ],
+                      "body-md": [
+                              "Noto Sans SC"
+                      ],
+                      "body-lg": [
+                              "Noto Sans SC"
+                      ],
+                      "label-lg": [
+                              "Noto Sans SC"
+                      ],
+                      "headline-sm": [
+                              "Noto Sans SC"
+                      ],
+                      "label-md": [
+                              "Noto Sans SC"
+                      ],
+                      "numeral-lg": [
+                              "Roboto"
+                      ],
+                      "headline-md": [
+                              "Noto Sans SC"
+                      ]
+              },
+              "fontSize": {
+                      "body-sm": [
+                              "12px",
+                              {
+                                      "lineHeight": "18px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "headline-lg": [
+                              "24px",
+                              {
+                                      "lineHeight": "32px",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "body-md": [
+                              "14px",
+                              {
+                                      "lineHeight": "20px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "body-lg": [
+                              "16px",
+                              {
+                                      "lineHeight": "24px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "label-lg": [
+                              "14px",
+                              {
+                                      "lineHeight": "20px",
+                                      "letterSpacing": "0.1px",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "headline-sm": [
+                              "16px",
+                              {
+                                      "lineHeight": "24px",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "label-md": [
+                              "12px",
+                              {
+                                      "lineHeight": "16px",
+                                      "letterSpacing": "0.5px",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "numeral-lg": [
+                              "22px",
+                              {
+                                      "lineHeight": "28px",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "headline-md": [
+                              "20px",
+                              {
+                                      "lineHeight": "28px",
+                                      "fontWeight": "700"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Noto Sans SC', sans-serif;
+            background-color: theme('colors.background');
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .icon-fill {
+            font-variation-settings: 'FILL' 1;
+        }
+        
+        /* Custom Checkbox Style */
+        .custom-checkbox input:checked + div {
+            border-color: theme('colors.primary');
+            background-color: theme('colors.primary-container');
+        }
+        .custom-checkbox input:checked + div .material-symbols-outlined {
+            opacity: 1;
+            color: theme('colors.primary');
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+    <link href="../../assets/youzi-motion.css?v=20260707" rel="stylesheet" />
+  <link href="../../assets/youzi-layout-polish.css?v=20260707" rel="stylesheet" />
+  <link href="../../assets/youzi-qsoft-depth.css?v=20260708" rel="stylesheet" />
+</head>
+<body class="bg-background text-on-background min-h-screen flex flex-col">
+<!-- Main Content Area - Linear/Transactional Flow, no NavShell -->
+<main class="flex-grow flex flex-col items-center justify-center p-md md:p-xl w-full max-w-4xl mx-auto mt-14 mb-20">
+<div class="text-center mb-xl">
+<h1 class="font-headline-lg text-headline-lg text-primary mb-sm">欢迎使用柚子</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant">选择角色和常用场景。</p>
+</div>
+<div class="w-full bg-surface rounded-xl border border-outline-variant shadow-sm p-lg md:p-xl mb-xl">
+<!-- Role Selection -->
+<section class="mb-xl">
+<h2 class="font-headline-md text-headline-md text-on-surface mb-lg flex items-center">
+<span class="material-symbols-outlined text-primary mr-sm">person</span>
+                    请选择您的角色
+                </h2>
+<div class="grid grid-cols-2 md:grid-cols-3 gap-md">
+<!-- Role Card 1 -->
+<label class="cursor-pointer relative group">
+<input class="peer sr-only" name="role" type="radio" value="企业会计"/>
+<div class="h-full bg-surface-container-lowest border border-outline-variant rounded-lg p-md flex flex-col items-center justify-center text-center transition-all duration-200 peer-checked:border-primary peer-checked:ring-1 peer-checked:ring-primary peer-checked:bg-surface-container-low hover:border-primary/50 hover:bg-surface-container-lowest">
+<span class="material-symbols-outlined text-[32px] text-primary mb-sm">account_balance</span>
+<span class="font-label-lg text-label-lg text-on-surface">企业会计</span>
+</div>
+<div class="absolute top-sm right-sm opacity-0 peer-checked:opacity-100 transition-opacity duration-200">
+<span class="material-symbols-outlined icon-fill text-primary text-[20px]">check_circle</span>
+</div>
+</label>
+<!-- Role Card 2 -->
+<label class="cursor-pointer relative group">
+<input class="peer sr-only" name="role" type="radio" value="出纳"/>
+<div class="h-full bg-surface-container-lowest border border-outline-variant rounded-lg p-md flex flex-col items-center justify-center text-center transition-all duration-200 peer-checked:border-primary peer-checked:ring-1 peer-checked:ring-primary peer-checked:bg-surface-container-low hover:border-primary/50 hover:bg-surface-container-lowest">
+<span class="material-symbols-outlined text-[32px] text-secondary mb-sm">payments</span>
+<span class="font-label-lg text-label-lg text-on-surface">出纳</span>
+</div>
+<div class="absolute top-sm right-sm opacity-0 peer-checked:opacity-100 transition-opacity duration-200">
+<span class="material-symbols-outlined icon-fill text-primary text-[20px]">check_circle</span>
+</div>
+</label>
+<!-- Role Card 3 -->
+<label class="cursor-pointer relative group">
+<input class="peer sr-only" name="role" type="radio" value="财务主管"/>
+<div class="h-full bg-surface-container-lowest border border-outline-variant rounded-lg p-md flex flex-col items-center justify-center text-center transition-all duration-200 peer-checked:border-primary peer-checked:ring-1 peer-checked:ring-primary peer-checked:bg-surface-container-low hover:border-primary/50 hover:bg-surface-container-lowest">
+<span class="material-symbols-outlined text-[32px] text-tertiary mb-sm">manage_accounts</span>
+<span class="font-label-lg text-label-lg text-on-surface">财务主管</span>
+</div>
+<div class="absolute top-sm right-sm opacity-0 peer-checked:opacity-100 transition-opacity duration-200">
+<span class="material-symbols-outlined icon-fill text-primary text-[20px]">check_circle</span>
+</div>
+</label>
+<!-- Role Card 4 -->
+<label class="cursor-pointer relative group">
+<input class="peer sr-only" name="role" type="radio" value="个体工商户财务"/>
+<div class="h-full bg-surface-container-lowest border border-outline-variant rounded-lg p-md flex flex-col items-center justify-center text-center transition-all duration-200 peer-checked:border-primary peer-checked:ring-1 peer-checked:ring-primary peer-checked:bg-surface-container-low hover:border-primary/50 hover:bg-surface-container-lowest">
+<span class="material-symbols-outlined text-[32px] text-primary-fixed-dim mb-sm">storefront</span>
+<span class="font-label-lg text-label-lg text-on-surface">个体工商户财务</span>
+</div>
+<div class="absolute top-sm right-sm opacity-0 peer-checked:opacity-100 transition-opacity duration-200">
+<span class="material-symbols-outlined icon-fill text-primary text-[20px]">check_circle</span>
+</div>
+</label>
+<!-- Role Card 5 -->
+<label class="cursor-pointer relative group">
+<input class="peer sr-only" name="role" type="radio" value="小微企业负责人"/>
+<div class="h-full bg-surface-container-lowest border border-outline-variant rounded-lg p-md flex flex-col items-center justify-center text-center transition-all duration-200 peer-checked:border-primary peer-checked:ring-1 peer-checked:ring-primary peer-checked:bg-surface-container-low hover:border-primary/50 hover:bg-surface-container-lowest">
+<span class="material-symbols-outlined text-[32px] text-secondary-container mb-sm">business_center</span>
+<span class="font-label-lg text-label-lg text-on-surface">小微企业负责人</span>
+</div>
+<div class="absolute top-sm right-sm opacity-0 peer-checked:opacity-100 transition-opacity duration-200">
+<span class="material-symbols-outlined icon-fill text-primary text-[20px]">check_circle</span>
+</div>
+</label>
+<!-- Role Card 6 -->
+<label class="cursor-pointer relative group">
+<input class="peer sr-only" name="role" type="radio" value="自由职业者"/>
+<div class="h-full bg-surface-container-lowest border border-outline-variant rounded-lg p-md flex flex-col items-center justify-center text-center transition-all duration-200 peer-checked:border-primary peer-checked:ring-1 peer-checked:ring-primary peer-checked:bg-surface-container-low hover:border-primary/50 hover:bg-surface-container-lowest">
+<span class="material-symbols-outlined text-[32px] text-tertiary-container mb-sm">laptop_mac</span>
+<span class="font-label-lg text-label-lg text-on-surface">自由职业者</span>
+</div>
+<div class="absolute top-sm right-sm opacity-0 peer-checked:opacity-100 transition-opacity duration-200">
+<span class="material-symbols-outlined icon-fill text-primary text-[20px]">check_circle</span>
+</div>
+</label>
+</div>
+</section>
+<!-- Divider -->
+<div class="w-full h-px bg-outline-variant my-lg"></div>
+<!-- Scenarios Selection -->
+<section>
+<h2 class="font-headline-md text-headline-md text-on-surface mb-xs flex items-center">
+<span class="material-symbols-outlined text-primary mr-sm">dashboard_customize</span>
+                    选择常用工作场景
+                </h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-lg pl-xl">可多选，帮助我们为您优先展示相关功能。</p>
+<div class="grid grid-cols-2 md:grid-cols-3 gap-md">
+<!-- Scenario Card 1 -->
+<label class="custom-checkbox cursor-pointer relative block">
+<input class="sr-only" name="scenario" type="checkbox" value="发票管理"/>
+<div class="flex items-center p-sm border border-outline-variant rounded-lg bg-surface-container-lowest transition-colors duration-200 hover:bg-surface-container-low">
+<div class="w-10 h-10 rounded bg-primary/10 flex items-center justify-center mr-sm flex-shrink-0">
+<span class="material-symbols-outlined text-primary">receipt_long</span>
+</div>
+<span class="font-body-md text-body-md text-on-surface flex-grow">发票管理</span>
+<span class="material-symbols-outlined text-transparent opacity-0 transition-opacity duration-200 icon-fill text-[20px]">check_circle</span>
+</div>
+</label>
+<!-- Scenario Card 2 -->
+<label class="custom-checkbox cursor-pointer relative block">
+<input class="sr-only" name="scenario" type="checkbox" value="纳税申报"/>
+<div class="flex items-center p-sm border border-outline-variant rounded-lg bg-surface-container-lowest transition-colors duration-200 hover:bg-surface-container-low">
+<div class="w-10 h-10 rounded bg-secondary/10 flex items-center justify-center mr-sm flex-shrink-0">
+<span class="material-symbols-outlined text-secondary">request_quote</span>
+</div>
+<span class="font-body-md text-body-md text-on-surface flex-grow">纳税申报</span>
+<span class="material-symbols-outlined text-transparent opacity-0 transition-opacity duration-200 icon-fill text-[20px]">check_circle</span>
+</div>
+</label>
+<!-- Scenario Card 3 -->
+<label class="custom-checkbox cursor-pointer relative block">
+<input class="sr-only" name="scenario" type="checkbox" value="资料整理"/>
+<div class="flex items-center p-sm border border-outline-variant rounded-lg bg-surface-container-lowest transition-colors duration-200 hover:bg-surface-container-low">
+<div class="w-10 h-10 rounded bg-tertiary/10 flex items-center justify-center mr-sm flex-shrink-0">
+<span class="material-symbols-outlined text-tertiary">folder_open</span>
+</div>
+<span class="font-body-md text-body-md text-on-surface flex-grow">资料整理</span>
+<span class="material-symbols-outlined text-transparent opacity-0 transition-opacity duration-200 icon-fill text-[20px]">check_circle</span>
+</div>
+</label>
+<!-- Scenario Card 4 -->
+<label class="custom-checkbox cursor-pointer relative block">
+<input class="sr-only" name="scenario" type="checkbox" value="风险检查"/>
+<div class="flex items-center p-sm border border-outline-variant rounded-lg bg-surface-container-lowest transition-colors duration-200 hover:bg-surface-container-low">
+<div class="w-10 h-10 rounded bg-error/10 flex items-center justify-center mr-sm flex-shrink-0">
+<span class="material-symbols-outlined text-error">gpp_maybe</span>
+</div>
+<span class="font-body-md text-body-md text-on-surface flex-grow">风险检查</span>
+<span class="material-symbols-outlined text-transparent opacity-0 transition-opacity duration-200 icon-fill text-[20px]">check_circle</span>
+</div>
+</label>
+<!-- Scenario Card 5 -->
+<label class="custom-checkbox cursor-pointer relative block">
+<input class="sr-only" name="scenario" type="checkbox" value="工作汇报"/>
+<div class="flex items-center p-sm border border-outline-variant rounded-lg bg-surface-container-lowest transition-colors duration-200 hover:bg-surface-container-low">
+<div class="w-10 h-10 rounded bg-primary-fixed-dim/20 flex items-center justify-center mr-sm flex-shrink-0">
+<span class="material-symbols-outlined text-primary-fixed-dim">analytics</span>
+</div>
+<span class="font-body-md text-body-md text-on-surface flex-grow">工作汇报</span>
+<span class="material-symbols-outlined text-transparent opacity-0 transition-opacity duration-200 icon-fill text-[20px]">check_circle</span>
+</div>
+</label>
+<!-- Scenario Card 6 -->
+<label class="custom-checkbox cursor-pointer relative block">
+<input class="sr-only" name="scenario" type="checkbox" value="政策查询"/>
+<div class="flex items-center p-sm border border-outline-variant rounded-lg bg-surface-container-lowest transition-colors duration-200 hover:bg-surface-container-low">
+<div class="w-10 h-10 rounded bg-secondary-container/20 flex items-center justify-center mr-sm flex-shrink-0">
+<span class="material-symbols-outlined text-secondary-container">policy</span>
+</div>
+<span class="font-body-md text-body-md text-on-surface flex-grow">政策查询</span>
+<span class="material-symbols-outlined text-transparent opacity-0 transition-opacity duration-200 icon-fill text-[20px]">check_circle</span>
+</div>
+</label>
+</div>
+</section>
+</div>
+<!-- Action Buttons -->
+<div class="flex gap-md w-full max-w-md">
+<button class="flex-1 py-sm px-lg rounded-full border border-primary text-primary font-label-lg text-label-lg hover:bg-surface-container-low transition-colors duration-200">
+                跳过
+            </button>
+<button class="flex-1 py-sm px-lg rounded-full bg-primary text-on-primary font-label-lg text-label-lg hover:brightness-95 transition-all duration-200 shadow-sm flex items-center justify-center">
+                进入工作台
+                <span class="material-symbols-outlined ml-xs text-[18px]">arrow_forward</span>
+</button>
+</div>
+</main>
+  <script src="../../assets/youzi-motion.js?v=20260707"></script>
+  <script src="../../assets/youzi-h5-interactions.js?v=20260709a"></script>
+</body></html>
+
+
+
+

@@ -1,0 +1,322 @@
+﻿<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>免责声明</title>
+  <link href="data:," rel="icon" />
+  <link href="../../assets/tailwind-all.generated.css?v=20260707-local" rel="stylesheet" />
+  <link href="../../assets/material-symbols-local.css?v=20260707-local" rel="stylesheet" />
+  <link href="../../assets/youzi-motion.css?v=20260707" rel="stylesheet" />
+  <link href="../../assets/youzi-layout-polish.css?v=20260707" rel="stylesheet" />
+  <link href="../../assets/youzi-qsoft-depth.css?v=20260708" rel="stylesheet" />
+  <style>
+    :root {
+      --ink: #332522;
+      --muted: #806965;
+      --primary: #874f4c;
+      --peach: #ffdad7;
+      --sky: #dff4fb;
+      --tea: #dcebc8;
+      --line: rgba(135, 79, 76, 0.12);
+      --card: rgba(255, 255, 255, 0.76);
+      --shadow: 0 18px 44px rgba(135, 79, 76, 0.1), inset 0 1px 0 rgba(255,255,255,.86);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      color: var(--ink);
+      font-family: "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+      background:
+        radial-gradient(circle at 12% 8%, rgba(255, 218, 215, 0.6), transparent 230px),
+        radial-gradient(circle at 88% 14%, rgba(223, 244, 251, 0.7), transparent 250px),
+        linear-gradient(180deg, #fffafa 0%, #fff6f3 52%, #fbfdf8 100%);
+      overflow-x: hidden;
+    }
+
+    .page {
+      width: min(100vw, 430px);
+      min-height: 100dvh;
+      margin: 0 auto;
+      padding: 12px 18px 24px;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      height: 54px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: linear-gradient(180deg, rgba(252, 248, 247, .98), rgba(252, 248, 247, .7));
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+    }
+
+    .icon-btn {
+      width: 38px;
+      height: 38px;
+      border: 0;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      color: var(--primary);
+      background: rgba(255,255,255,.76);
+      box-shadow: var(--shadow);
+    }
+
+    .title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--primary);
+      font-size: 20px;
+      font-weight: 900;
+    }
+
+    .title img {
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      object-fit: cover;
+      border: 2px solid rgba(255,255,255,.9);
+      background: linear-gradient(145deg, var(--peach), var(--sky));
+      box-shadow: 0 10px 20px rgba(135,79,76,.1);
+    }
+
+    .hero {
+      margin-top: 12px;
+      padding: 22px 20px;
+      border-radius: 30px;
+      background: var(--card);
+      border: 1px solid rgba(255,255,255,.82);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      right: -34px;
+      bottom: -58px;
+      width: 170px;
+      height: 170px;
+      border-radius: 999px;
+      background: radial-gradient(circle, rgba(183,231,247,.58), transparent 66%);
+      pointer-events: none;
+    }
+
+    .badge {
+      width: fit-content;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      color: #356572;
+      background: rgba(183, 231, 247, .58);
+      font-size: 12px;
+      font-weight: 900;
+    }
+
+    h1 {
+      position: relative;
+      margin: 12px 0 0;
+      color: var(--primary);
+      font-size: 28px;
+      line-height: 1.18;
+      letter-spacing: 0;
+    }
+
+    .hero p {
+      position: relative;
+      margin: 10px 0 0;
+      max-width: 300px;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1.7;
+    }
+
+    .rule-list {
+      display: grid;
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .rule {
+      display: grid;
+      grid-template-columns: 44px 1fr;
+      gap: 12px;
+      padding: 14px;
+      border-radius: 24px;
+      background: rgba(255,255,255,.72);
+      border: 1px solid rgba(255,255,255,.82);
+      box-shadow: 0 12px 28px rgba(135,79,76,.07), inset 0 1px 0 rgba(255,255,255,.88);
+    }
+
+    .rule-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 16px;
+      display: grid;
+      place-items: center;
+      color: var(--primary);
+      background: rgba(255, 218, 215, .66);
+    }
+
+    .rule:nth-child(2) .rule-icon {
+      color: #356572;
+      background: rgba(183, 231, 247, .58);
+    }
+
+    .rule:nth-child(3) .rule-icon {
+      color: #4c583c;
+      background: rgba(220, 235, 200, .72);
+    }
+
+    .rule h2 {
+      margin: 0;
+      color: var(--ink);
+      font-size: 15px;
+      line-height: 1.3;
+    }
+
+    .rule p {
+      margin: 5px 0 0;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.6;
+      font-weight: 700;
+    }
+
+    .actions {
+      display: grid;
+      grid-template-columns: .92fr 1.08fr;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .btn {
+      height: 48px;
+      border: 0;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-size: 14px;
+      font-weight: 900;
+      color: var(--primary);
+      background: rgba(255,255,255,.74);
+      box-shadow: var(--shadow);
+    }
+
+    .btn.primary {
+      color: #fff;
+      background: linear-gradient(145deg, #a36a66, #874f4c);
+    }
+
+    .footnote {
+      margin: 14px auto 0;
+      max-width: 330px;
+      color: rgba(128,105,101,.8);
+      font-size: 11px;
+      line-height: 1.55;
+      text-align: center;
+      font-weight: 700;
+    }
+
+    @media (max-width: 360px) {
+      .page {
+        padding-inline: 12px;
+      }
+
+      h1 {
+        font-size: 25px;
+      }
+
+      .actions {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="topbar">
+      <button class="icon-btn" type="button" aria-label="返回" onclick="window.history.back()">
+        <span class="material-symbols-outlined">arrow_back</span>
+      </button>
+      <div class="title">
+        <img src="../../assets/yuzu-qbot-cutout.png" alt="小柚头像" data-youzi-logo />
+        <span>免责声明</span>
+      </div>
+      <span class="icon-btn" aria-hidden="true">
+        <span class="material-symbols-outlined">verified_user</span>
+      </span>
+    </header>
+
+    <section class="hero">
+      <span class="badge">
+        <span class="material-symbols-outlined text-[15px]">info</span>
+        使用前请了解
+      </span>
+      <h1>小柚会尽力帮你整理判断，但关键结论要复核。</h1>
+      <p>财税判断涉及地区政策、材料完整性和业务事实，AI 输出适合作为草稿和线索，不直接替代专业意见。</p>
+    </section>
+
+    <section class="rule-list" aria-label="免责声明详情">
+      <article class="rule">
+        <span class="rule-icon"><span class="material-symbols-outlined">auto_awesome</span></span>
+        <div>
+          <h2>AI 内容仅作辅助参考</h2>
+          <p>识别、分类、测算、风险提示和报告草稿均需结合原始凭证与业务背景确认。</p>
+        </div>
+      </article>
+      <article class="rule">
+        <span class="rule-icon"><span class="material-symbols-outlined">fact_check</span></span>
+        <div>
+          <h2>重大事项需人工复核</h2>
+          <p>审计、鉴证、纳税申报、合同争议、行政处罚等事项，请咨询专业机构或主管部门。</p>
+        </div>
+      </article>
+      <article class="rule">
+        <span class="rule-icon"><span class="material-symbols-outlined">lock</span></span>
+        <div>
+          <h2>资料安全由你掌控</h2>
+          <p>上传材料前请确认授权范围，涉及身份证、银行流水、合同等敏感资料时建议脱敏处理。</p>
+        </div>
+      </article>
+    </section>
+
+    <div class="actions">
+      <button class="btn" type="button" onclick="window.history.back()">
+        <span class="material-symbols-outlined">arrow_back</span>
+        返回
+      </button>
+      <button class="btn primary" type="button">
+        <span class="material-symbols-outlined">check_circle</span>
+        我已了解
+      </button>
+    </div>
+    <p class="footnote">本说明用于明确产品边界，实际处理结果以你确认的材料、当地法规和主管部门要求为准。</p>
+  </main>
+  <script src="../../assets/youzi-motion.js?v=20260707"></script>
+  <script src="../../assets/youzi-h5-interactions.js?v=20260709a"></script>
+</body>
+</html>
+
+
+
+

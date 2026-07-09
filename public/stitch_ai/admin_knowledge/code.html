@@ -1,0 +1,61 @@
+﻿<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>知识库</title>
+    <link href="data:," rel="icon" />
+    <link rel="stylesheet" href="../../assets/material-symbols-local.css" />
+    <link rel="stylesheet" href="../../assets/youzi-admin.css" />
+      <script src="../../assets/youzi-admin-auth.js?v=20260708"></script>
+  </head>
+  <body>
+    <main class="admin-shell">
+      <aside class="sidebar" aria-label="后台导航">
+<div class="brand"><img src="../../assets/yuzu-qbot-crop.png" alt="后台标识" /><div><div class="brand-title">平台后台</div><div class="brand-subtitle">运营、接口、模型与安全</div></div></div>
+        <nav class="nav">
+          <a href="../admin_overview/code.html"><span class="material-symbols-outlined">dashboard</span>总览</a>
+          <a href="../admin_companies/code.html"><span class="material-symbols-outlined">domain</span>用户与公司</a>
+          <a href="../admin_materials/code.html"><span class="material-symbols-outlined">inventory_2</span>材料中心</a>
+          <a href="../admin_ai_queue/code.html"><span class="material-symbols-outlined">task_alt</span>AI 队列</a>
+<a href="../admin_model_keys/code.html"><span class="material-symbols-outlined">key</span>接口配置</a>
+          <a class="active" href="../admin_knowledge/code.html"><span class="material-symbols-outlined">library_books</span>知识库</a>
+          <a href="../admin_audit/code.html"><span class="material-symbols-outlined">verified_user</span>审计日志</a>
+          <a href="../admin_flags/code.html"><span class="material-symbols-outlined">toggle_on</span>功能开关</a>
+        </nav>
+      </aside>
+      <section class="main" aria-label="知识库">
+        <header class="topbar">
+          <div><p class="eyebrow">中国财税规则、口径和模板来源</p><h1>知识库要有来源、生效期和可用状态</h1></div>
+          <div class="top-actions"><button class="soft-button" type="button"><span class="material-symbols-outlined">rule</span>审核规则</button><button class="soft-button primary" type="button"><span class="material-symbols-outlined">add</span>新增来源</button></div>
+        </header>
+        <section class="stats">
+          <div class="stat"><div class="stat-top"><span class="stat-label">知识源</span><span class="stat-icon material-symbols-outlined">source</span></div><div><div class="stat-value">216</div><div class="stat-note">法规、口径、模板</div></div></div>
+          <div class="stat"><div class="stat-top"><span class="stat-label">已审核</span><span class="stat-icon material-symbols-outlined">verified</span></div><div><div class="stat-value">188</div><div class="stat-note">87% 可用于 RAG</div></div></div>
+          <div class="stat"><div class="stat-top"><span class="stat-label">待复核</span><span class="stat-icon material-symbols-outlined">rate_review</span></div><div><div class="stat-value">18</div><div class="stat-note">多为地区口径</div></div></div>
+          <div class="stat"><div class="stat-top"><span class="stat-label">失效提醒</span><span class="stat-icon material-symbols-outlined">event_busy</span></div><div><div class="stat-value">10</div><div class="stat-note">需更新生效期</div></div></div>
+        </section>
+        <section class="grid-2">
+          <div class="panel">
+            <div class="section-head"><h2 class="panel-title">法规来源</h2><div class="filter-strip"><span class="tag good">全国</span><span class="tag">上海</span><span class="tag">广东</span><span class="tag warn">待审</span></div></div>
+            <div class="soft-list">
+              <div class="soft-row"><span class="row-icon material-symbols-outlined">gavel</span><div><p class="row-title">增值税小规模纳税人申报口径</p><div class="row-sub">全国 / 2026-01-01 生效 / 来源已归档</div></div><span class="tag good">RAG 可用</span></div>
+              <div class="soft-row"><span class="row-icon material-symbols-outlined">account_balance</span><div><p class="row-title">企业所得税汇算清缴资料清单</p><div class="row-sub">全国 / 2026 年度 / 关联税期模板</div></div><span class="tag good">已审核</span></div>
+              <div class="soft-row"><span class="row-icon material-symbols-outlined">location_city</span><div><p class="row-title">上海地区电子发票归档口径</p><div class="row-sub">上海 / 地区规则 / 需复核引用口径</div></div><span class="tag warn">待复核</span></div>
+              <div class="soft-row"><span class="row-icon material-symbols-outlined">event_busy</span><div><p class="row-title">旧版差旅报销附件模板</p><div class="row-sub">模板中心 / 2025 版 / 已有新版替代</div></div><span class="tag hot">待停用</span></div>
+            </div>
+          </div>
+          <div class="panel">
+            <div class="section-head"><h2 class="panel-title">知识库护栏</h2><span class="mini-pill">必须保留</span></div>
+            <div class="card-grid">
+              <div class="mini-card"><span class="card-icon material-symbols-outlined">link</span><strong>来源可追溯</strong><p>每条规则必须记录来源、地区、生效日期。</p></div>
+              <div class="mini-card"><span class="card-icon material-symbols-outlined">approval_delegation</span><strong>审核状态</strong><p>未审核内容不能进入正式回答引用。</p></div>
+              <div class="mini-card"><span class="card-icon material-symbols-outlined">update</span><strong>版本保留</strong><p>规则更新不覆盖旧版本，支持历史账期追溯。</p></div>
+              <div class="mini-card"><span class="card-icon material-symbols-outlined">visibility</span><strong>回答引用</strong><p>助手回答要露出依据，不做空泛结论。</p></div>
+            </div>
+          </div>
+        </section>
+      </section>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,330 @@
+﻿<!DOCTYPE html>
+
+<html class="h-full antialiased" lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>老板汇报生成</title>
+<link href="data:," rel="icon" />
+<link href="../../assets/tailwind-all.generated.css?v=20260707-local" rel="stylesheet" />
+<link href="../../assets/material-symbols-local.css?v=20260707-local" rel="stylesheet" />
+<script>window.tailwind = window.tailwind || { config: {} };</script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary-container": "#ffb7b2",
+                        "surface-container-low": "#f6f3f2",
+                        "on-secondary-fixed-variant": "#693c00",
+                        "error-container": "#ffdad6",
+                        "outline-variant": "#d7c2c0",
+                        "tertiary-fixed": "#d1e4ff",
+                        "primary": "#874f4c",
+                        "on-error-container": "#93000a",
+                        "primary-fixed-dim": "#fcb4b0",
+                        "surface-container": "#f0eded",
+                        "on-secondary-container": "#653900",
+                        "surface-dim": "#dcd9d9",
+                        "on-tertiary-fixed": "#001d36",
+                        "inverse-on-surface": "#f3f0ef",
+                        "surface": "#fcf9f8",
+                        "secondary-fixed": "#ffdcbe",
+                        "on-error": "#ffffff",
+                        "inverse-primary": "#fcb4b0",
+                        "primary-fixed": "#ffdad7",
+                        "on-primary": "#ffffff",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-variant": "#e5e2e1",
+                        "on-primary-fixed-variant": "#6b3836",
+                        "secondary-container": "#ff9800",
+                        "tertiary-container": "#33a0fe",
+                        "on-secondary": "#ffffff",
+                        "secondary-fixed-dim": "#ffb870",
+                        "tertiary": "#0061a4",
+                        "on-background": "#1b1c1c",
+                        "outline": "#847372",
+                        "surface-container-high": "#eae7e7",
+                        "secondary": "#8b5000",
+                        "on-primary-container": "#7b4542",
+                        "on-tertiary-container": "#00355d",
+                        "on-surface-variant": "#524342",
+                        "error": "#ba1a1a",
+                        "on-tertiary": "#ffffff",
+                        "surface-bright": "#fcf9f8",
+                        "inverse-surface": "#303030",
+                        "on-secondary-fixed": "#2c1600",
+                        "surface-tint": "#874f4c",
+                        "background": "#fcf9f8",
+                        "on-tertiary-fixed-variant": "#00497d",
+                        "surface-container-highest": "#e5e2e1",
+                        "on-surface": "#1b1c1c",
+                        "tertiary-fixed-dim": "#9ecaff",
+                        "on-primary-fixed": "#360e0d"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "xl": "32px",
+                        "xs": "4px",
+                        "sm": "8px",
+                        "container-margin": "16px",
+                        "lg": "24px",
+                        "gutter": "12px",
+                        "unit": "4px",
+                        "md": "16px"
+                    },
+                    "fontFamily": {
+                        "body-sm": ["Noto Sans SC"],
+                        "headline-lg": ["Noto Sans SC"],
+                        "body-md": ["Noto Sans SC"],
+                        "body-lg": ["Noto Sans SC"],
+                        "label-lg": ["Noto Sans SC"],
+                        "headline-sm": ["Noto Sans SC"],
+                        "label-md": ["Noto Sans SC"],
+                        "numeral-lg": ["Roboto"],
+                        "headline-md": ["Noto Sans SC"]
+                    },
+                    "fontSize": {
+                        "body-sm": ["12px", { "lineHeight": "18px", "fontWeight": "400" }],
+                        "headline-lg": ["24px", { "lineHeight": "32px", "fontWeight": "700" }],
+                        "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.1px", "fontWeight": "500" }],
+                        "headline-sm": ["16px", { "lineHeight": "24px", "fontWeight": "700" }],
+                        "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.5px", "fontWeight": "500" }],
+                        "numeral-lg": ["22px", { "lineHeight": "28px", "fontWeight": "500" }],
+                        "headline-md": ["20px", { "lineHeight": "28px", "fontWeight": "700" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .material-symbols-outlined.fill {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        /* Custom scrollbar for editable area */
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background-color: #dcd9d9;
+            border-radius: 20px;
+        }
+        
+        /* Glassmorphism for the action bar */
+        .glass-panel {
+            background: rgba(252, 249, 248, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-top: 1px solid rgba(190, 202, 185, 0.3);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+    <link href="../../assets/youzi-motion.css?v=20260707" rel="stylesheet" />
+  <link href="../../assets/youzi-layout-polish.css?v=20260707" rel="stylesheet" />
+  <link href="../../assets/youzi-qsoft-depth.css?v=20260708" rel="stylesheet" />
+</head>
+<body class="bg-background text-on-background h-full flex flex-col overflow-hidden">
+<!-- TopAppBar -->
+<header class="bg-surface dark:bg-inverse-surface border-b border-outline-variant flex items-center justify-between px-md w-full h-14 flex-shrink-0 z-10 transition-colors duration-200 flat no shadows">
+<button class="text-primary dark:text-inverse-primary hover:bg-surface-container-low dark:hover:bg-surface-container-highest p-sm rounded-full transition-colors">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<div class="font-headline-md text-headline-md font-bold text-primary dark:text-primary-fixed-dim">
+            老板汇报
+        </div>
+<button class="text-primary dark:text-inverse-primary hover:bg-surface-container-low dark:hover:bg-surface-container-highest p-sm rounded-full transition-colors">
+<span class="material-symbols-outlined">search</span>
+</button>
+</header>
+<!-- Main Content Area - Scrollable -->
+<main class="flex-1 overflow-y-auto custom-scrollbar flex flex-col md:flex-row relative">
+<!-- Left Column / Top Section: Configuration Options -->
+<aside class="w-full md:w-80 md:border-r border-outline-variant bg-surface-container-lowest p-lg flex-shrink-0 overflow-y-auto">
+<div class="mb-lg">
+<h2 class="font-headline-sm text-headline-sm text-on-surface mb-sm">报告内容配置</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">选择需要包含在汇报中的模块</p>
+</div>
+<!-- Bento Grid style selection options -->
+<div class="grid grid-cols-1 gap-md">
+<!-- Option 1: Selected -->
+<label class="relative flex cursor-pointer rounded-lg border-2 border-primary bg-primary-container/10 p-md transition-all hover:bg-primary-container/20">
+<div class="flex w-full items-center justify-between">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-primary">analytics</span>
+<div class="flex flex-col">
+<span class="font-label-lg text-label-lg text-on-surface">本月财务工作汇报</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">核心财务数据与收支概览</span>
+</div>
+</div>
+<input checked="" class="h-5 w-5 rounded border-outline text-primary focus:ring-primary focus:ring-offset-surface-container-lowest" type="checkbox"/>
+</div>
+</label>
+<!-- Option 2: Selected -->
+<label class="relative flex cursor-pointer rounded-lg border-2 border-primary bg-primary-container/10 p-md transition-all hover:bg-primary-container/20">
+<div class="flex w-full items-center justify-between">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-secondary">warning</span>
+<div class="flex flex-col">
+<span class="font-label-lg text-label-lg text-on-surface">风险提示</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">税务、资金流等潜在风险</span>
+</div>
+</div>
+<input checked="" class="h-5 w-5 rounded border-outline text-primary focus:ring-primary focus:ring-offset-surface-container-lowest" type="checkbox"/>
+</div>
+</label>
+<!-- Option 3: Selected -->
+<label class="relative flex cursor-pointer rounded-lg border-2 border-primary bg-primary-container/10 p-md transition-all hover:bg-primary-container/20">
+<div class="flex w-full items-center justify-between">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-tertiary">folder_open</span>
+<div class="flex flex-col">
+<span class="font-label-lg text-label-lg text-on-surface">资料缺口说明</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">待补充的业务凭证清单</span>
+</div>
+</div>
+<input checked="" class="h-5 w-5 rounded border-outline text-primary focus:ring-primary focus:ring-offset-surface-container-lowest" type="checkbox"/>
+</div>
+</label>
+<!-- Option 4: Selected -->
+<label class="relative flex cursor-pointer rounded-lg border-2 border-primary bg-primary-container/10 p-md transition-all hover:bg-primary-container/20">
+<div class="flex w-full items-center justify-between">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-primary">pending_actions</span>
+<div class="flex flex-col">
+<span class="font-label-lg text-label-lg text-on-surface">申报进度说明</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">各税种本期申报完成情况</span>
+</div>
+</div>
+<input checked="" class="h-5 w-5 rounded border-outline text-primary focus:ring-primary focus:ring-offset-surface-container-lowest" type="checkbox"/>
+</div>
+</label>
+<!-- Option 5: Selected -->
+<label class="relative flex cursor-pointer rounded-lg border-2 border-primary bg-primary-container/10 p-md transition-all hover:bg-primary-container/20">
+<div class="flex w-full items-center justify-between">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-error">receipt_long</span>
+<div class="flex flex-col">
+<span class="font-label-lg text-label-lg text-on-surface">发票异常说明</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">作废、红冲及滞留发票情况</span>
+</div>
+</div>
+<input checked="" class="h-5 w-5 rounded border-outline text-primary focus:ring-primary focus:ring-offset-surface-container-lowest" type="checkbox"/>
+</div>
+</label>
+</div>
+<button class="mt-lg w-full flex items-center justify-center gap-sm bg-surface-container hover:bg-surface-container-high text-on-surface px-md py-sm rounded-full transition-colors border border-outline-variant font-label-lg text-label-lg">
+<span class="material-symbols-outlined text-[18px]">refresh</span>
+                重新生成草稿
+            </button>
+</aside>
+<!-- Right Column / Bottom Section: Report Draft Canvas -->
+<section class="flex-1 bg-surface-container-lowest relative flex flex-col min-w-0">
+<!-- Decorative Header Background -->
+<div class="absolute top-0 left-0 right-0 h-48 bg-gradient-to-b from-primary-container/10 to-transparent pointer-events-none"></div>
+<div class="p-lg md:p-xl flex-1 overflow-y-auto custom-scrollbar relative z-0 pb-32">
+<div class="max-w-3xl mx-auto">
+<div class="flex items-center justify-between mb-lg">
+<h1 class="font-headline-lg text-headline-lg text-on-surface">老板汇报草稿</h1>
+<span class="bg-primary/10 text-primary px-sm py-xs rounded-full font-label-md text-label-md flex items-center gap-xs">
+<span class="material-symbols-outlined text-[14px]">auto_awesome</span>
+                            AI已生成
+                        </span>
+</div>
+<!-- Editable Document Container -->
+<div class="bg-surface rounded-xl border border-outline-variant shadow-sm overflow-hidden transition-all focus-within:border-primary focus-within:ring-1 focus-within:ring-primary">
+<div class="bg-surface-container-low px-md py-sm border-b border-outline-variant flex items-center gap-md">
+<span class="font-label-md text-label-md text-on-surface-variant tracking-wider">文档编辑器</span>
+<div class="flex-1"></div>
+<button class="text-on-surface-variant hover:text-primary transition-colors p-xs" title="撤销"><span class="material-symbols-outlined text-[20px]">undo</span></button>
+<button class="text-on-surface-variant hover:text-primary transition-colors p-xs" title="重做"><span class="material-symbols-outlined text-[20px]">redo</span></button>
+</div>
+<div class="p-lg md:p-xl min-h-[500px] outline-none font-body-lg text-body-lg text-on-surface leading-relaxed" contenteditable="true" spellcheck="false">
+<h2 class="font-headline-md text-headline-md mb-md text-primary">本月财务工作汇报 (2023年10月)</h2>
+<p class="mb-md">尊敬的领导，您好：</p>
+<p class="mb-lg">现将本月财务核心工作及相关风险情况向您汇报如下，请查阅。</p>
+<h3 class="font-headline-sm text-headline-sm mt-lg mb-sm border-l-4 border-primary pl-sm">一、本月财务数据概览</h3>
+<p class="mb-md">本月公司主营业务收入实现平稳增长，各项支出控制在预算范围内。资金回笼率达85%，整体现金流保持健康状态。具体明细请参考附表一。</p>
+<h3 class="font-headline-sm text-headline-sm mt-lg mb-sm border-l-4 border-secondary pl-sm text-secondary">二、风险提示</h3>
+<p class="mb-md">经排查，本月存在两项需关注的风险点：<br/>
+                            1. <strong>应收账款账龄延长：</strong> 部分客户未按约定账期回款，超期30天以上应收账款占比较上月上升2%，建议加强催收力度。<br/>
+                            2. <strong>进项税抵扣风险：</strong> 部分供应商开具的发票品名与实际采购合同存在偏差，存在无法抵扣进项税的税务风险。</p>
+<h3 class="font-headline-sm text-headline-sm mt-lg mb-sm border-l-4 border-tertiary pl-sm">三、资料缺口说明</h3>
+<p class="mb-md">截至目前，尚有以下业务环节的财务资料缺失，影响账务处理进度：<br/>
+                            - 销售部：缺少3份已发货未结算的客户签收单原件。<br/>
+                            - 行政部：报销单据中有5笔缺乏明细清单及支付凭证附件。<br/>
+                            请协助督促相关部门于本周三前补齐交至财务部。</p>
+<h3 class="font-headline-sm text-headline-sm mt-lg mb-sm border-l-4 border-primary-fixed-dim pl-sm">四、申报进度说明</h3>
+<p class="mb-md">本月度各项税金申报工作正在有序推进。增值税及附加税已完成测算，预计明日提交申报；企业所得税季度预缴申报已顺利完成。社保及公积金缴纳已按时处理。</p>
+<h3 class="font-headline-sm text-headline-sm mt-lg mb-sm border-l-4 border-error pl-sm">五、发票异常说明</h3>
+<p class="mb-md">本期共涉及异常发票3份：<br/>
+                            - 作废发票1份（原因为开票信息错误）。<br/>
+                            - 红冲发票2份（涉及销售退回及折让）。<br/>
+                            以上异常发票均已按规定流程处理完毕，不影响整体税务申报。</p>
+<p class="mt-xl text-on-surface-variant font-body-md text-body-md">
+                                汇报人：财务部<br/>
+                                日期：2023年11月5日
+                            </p>
+</div>
+</div>
+</div>
+</div>
+<!-- Floating Action Bar (Glassmorphism) -->
+<div class="absolute bottom-0 left-0 right-0 p-md glass-panel z-20">
+<div class="max-w-3xl mx-auto flex items-center justify-end gap-sm">
+<button class="flex items-center gap-xs px-lg py-sm rounded-full bg-surface text-on-surface border border-outline-variant font-label-lg text-label-lg hover:bg-surface-container-low transition-colors shadow-sm">
+<span class="material-symbols-outlined text-[20px]">edit</span>
+                        继续编辑
+                    </button>
+<button class="flex items-center gap-xs px-lg py-sm rounded-full bg-surface text-on-surface border border-outline-variant font-label-lg text-label-lg hover:bg-surface-container-low transition-colors shadow-sm">
+<span class="material-symbols-outlined text-[20px]">content_copy</span>
+                        复制全文
+                    </button>
+<button class="flex items-center gap-xs px-lg py-sm rounded-full bg-primary text-on-primary font-label-lg text-label-lg hover:brightness-95 transition-all shadow-sm">
+<span class="material-symbols-outlined text-[20px]">ios_share</span>
+                        导出PDF
+                    </button>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar (Hidden on desktop, shown on mobile if it was a main destination, but suppressed here as it's a specific task screen) -->
+<!-- Navigation intentionally suppressed as this is a focused task/generation screen -->
+<script>
+        // Simple script to handle contenteditable focus state for parent div
+        document.addEventListener('DOMContentLoaded', () => {
+            const editor = document.querySelector('[contenteditable="true"]');
+            const container = editor.parentElement;
+            
+            editor.addEventListener('focus', () => {
+                container.classList.add('border-primary', 'ring-1', 'ring-primary');
+            });
+            
+            editor.addEventListener('blur', () => {
+                container.classList.remove('border-primary', 'ring-1', 'ring-primary');
+            });
+        });
+    </script>
+  <script src="../../assets/youzi-motion.js?v=20260707"></script>
+  <script src="../../assets/youzi-h5-interactions.js?v=20260709a"></script>
+</body></html>
+
+
+
+

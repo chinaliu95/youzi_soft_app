@@ -1,0 +1,98 @@
+﻿<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>用户与公司</title>
+    <link href="data:," rel="icon" />
+    <link rel="stylesheet" href="../../assets/material-symbols-local.css" />
+    <link rel="stylesheet" href="../../assets/youzi-admin.css" />
+      <script src="../../assets/youzi-admin-auth.js?v=20260708"></script>
+  </head>
+  <body>
+    <main class="admin-shell">
+      <aside class="sidebar" aria-label="后台导航">
+        <div class="brand">
+          <img src="../../assets/yuzu-qbot-crop.png" alt="后台标识" />
+<div><div class="brand-title">平台后台</div><div class="brand-subtitle">运营、接口、模型与安全</div></div>
+        </div>
+        <nav class="nav">
+          <a href="../admin_overview/code.html"><span class="material-symbols-outlined">dashboard</span>总览</a>
+          <a class="active" href="../admin_companies/code.html"><span class="material-symbols-outlined">domain</span>用户与公司</a>
+          <a href="../admin_materials/code.html"><span class="material-symbols-outlined">inventory_2</span>材料中心</a>
+          <a href="../admin_ai_queue/code.html"><span class="material-symbols-outlined">task_alt</span>AI 队列</a>
+<a href="../admin_model_keys/code.html"><span class="material-symbols-outlined">key</span>接口配置</a>
+          <a href="../admin_knowledge/code.html"><span class="material-symbols-outlined">library_books</span>知识库</a>
+          <a href="../admin_audit/code.html"><span class="material-symbols-outlined">verified_user</span>审计日志</a>
+          <a href="../admin_flags/code.html"><span class="material-symbols-outlined">toggle_on</span>功能开关</a>
+        </nav>
+      </aside>
+
+      <section class="main" aria-label="用户与公司">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">主体与账套 / 多公司隔离</p>
+            <h1>看清每个用户、公司和账套的运行状态</h1>
+          </div>
+          <div class="top-actions">
+            <button class="soft-button" type="button"><span class="material-symbols-outlined">search</span>筛选</button>
+            <button class="soft-button primary" type="button"><span class="material-symbols-outlined">add_business</span>新增公司</button>
+          </div>
+        </header>
+
+        <section class="hero-grid">
+          <div class="panel hero-card">
+            <div class="hero-copy">
+              <p class="eyebrow">当前重点</p>
+              <h1>3 家公司需要补齐账套资料</h1>
+              <p>后台只做平台运营和数据治理，不代替用户做最终会计确认。这里重点看主体资料、账套状态、权限关系和数据隔离风险。</p>
+              <div class="status-strip">
+                <span class="status-pill good"><i class="pulse-dot"></i>数据隔离正常</span>
+                <span class="status-pill">活跃用户 128</span>
+                <span class="status-pill">企业主体 42</span>
+              </div>
+            </div>
+            <div class="hero-mascot"><img src="../../assets/yuzu-qbot-cutout.png" alt="主体管理助手" /></div>
+          </div>
+          <div class="panel">
+            <div class="section-head"><h2 class="panel-title">账套健康</h2><span class="mini-pill">本月</span></div>
+            <div class="soft-list">
+              <div><div class="row-title">打开账套</div><div class="progress" style="margin-top:8px"><span style="width:72%"></span></div><div class="row-sub">28 个账套可继续处理</div></div>
+              <div><div class="row-title">待锁定账套</div><div class="progress" style="margin-top:8px"><span style="width:33%"></span></div><div class="row-sub">5 个账套已完成主要确认</div></div>
+              <div><div class="row-title">资料缺口</div><div class="progress" style="margin-top:8px"><span style="width:18%"></span></div><div class="row-sub">集中在流水和报销附件</div></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="stats">
+          <div class="stat"><div class="stat-top"><span class="stat-label">用户</span><span class="stat-icon material-symbols-outlined">group</span></div><div><div class="stat-value">128</div><div class="stat-note">本周新增 9</div></div></div>
+          <div class="stat"><div class="stat-top"><span class="stat-label">公司主体</span><span class="stat-icon material-symbols-outlined">apartment</span></div><div><div class="stat-value">42</div><div class="stat-note">3 家资料待补齐</div></div></div>
+          <div class="stat"><div class="stat-top"><span class="stat-label">账套</span><span class="stat-icon material-symbols-outlined">account_balance_wallet</span></div><div><div class="stat-value">76</div><div class="stat-note">5 个待锁定</div></div></div>
+          <div class="stat"><div class="stat-top"><span class="stat-label">隔离检查</span><span class="stat-icon material-symbols-outlined">shield</span></div><div><div class="stat-value">0</div><div class="stat-note">未发现越权访问</div></div></div>
+        </section>
+
+        <section class="grid-2">
+          <div class="panel">
+            <div class="section-head"><h2 class="panel-title">公司列表</h2><a class="tiny-link" href="#">导出</a></div>
+            <div class="table-card">
+              <div class="table-head" style="grid-template-columns:1.1fr .8fr .7fr .7fr .8fr"><span>公司</span><span>账套</span><span>资料</span><span>风险</span><span>下一步</span></div>
+              <div class="table-row" style="grid-template-columns:1.1fr .8fr .7fr .7fr .8fr"><strong>A 公司</strong><span>2026-10 打开</span><span class="tag good">完整</span><span class="tag good">低</span><span>推进凭证确认</span></div>
+              <div class="table-row" style="grid-template-columns:1.1fr .8fr .7fr .7fr .8fr"><strong>B 公司</strong><span>2026-10 打开</span><span class="tag warn">缺附件</span><span class="tag">中</span><span>补 3 项报销材料</span></div>
+              <div class="table-row" style="grid-template-columns:1.1fr .8fr .7fr .7fr .8fr"><strong>C 公司</strong><span>2026-10 打开</span><span class="tag warn">缺流水</span><span class="tag warn">中</span><span>上传 10 月流水</span></div>
+              <div class="table-row" style="grid-template-columns:1.1fr .8fr .7fr .7fr .8fr"><strong>D 公司</strong><span>2026-09 待锁定</span><span class="tag good">完整</span><span class="tag hot">高</span><span>查看成本波动</span></div>
+            </div>
+          </div>
+          <div class="panel">
+            <div class="section-head"><h2 class="panel-title">权限与隔离</h2><span class="mini-pill">已检查</span></div>
+            <div class="card-grid">
+              <div class="mini-card"><span class="card-icon material-symbols-outlined">admin_panel_settings</span><strong>管理员</strong><p>平台角色仅看脱敏摘要，访问原件需授权。</p></div>
+              <div class="mini-card"><span class="card-icon material-symbols-outlined">person_check</span><strong>财务用户</strong><p>只能访问自己绑定的公司和账套。</p></div>
+              <div class="mini-card"><span class="card-icon material-symbols-outlined">lock</span><strong>账套锁定</strong><p>锁定后只能走解锁流程，不直接改数。</p></div>
+              <div class="mini-card"><span class="card-icon material-symbols-outlined">hub</span><strong>租户隔离</strong><p>文件、向量、任务队列按公司隔离。</p></div>
+            </div>
+          </div>
+        </section>
+      </section>
+    </main>
+  </body>
+</html>

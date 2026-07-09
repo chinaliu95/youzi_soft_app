@@ -1,0 +1,366 @@
+﻿<!DOCTYPE html>
+
+<html class="light" lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>资料库</title>
+<link href="data:," rel="icon" />
+<link href="../../assets/tailwind-all.generated.css?v=20260707-local" rel="stylesheet" />
+<link href="../../assets/material-symbols-local.css?v=20260707-local" rel="stylesheet" />
+<script>window.tailwind = window.tailwind || { config: {} };</script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary-container": "#ffb7b2",
+                        "surface-container-low": "#f6f3f2",
+                        "on-secondary-fixed-variant": "#693c00",
+                        "error-container": "#ffdad6",
+                        "outline-variant": "#d7c2c0",
+                        "tertiary-fixed": "#d1e4ff",
+                        "primary": "#874f4c",
+                        "on-error-container": "#93000a",
+                        "primary-fixed-dim": "#fcb4b0",
+                        "surface-container": "#f0eded",
+                        "on-secondary-container": "#653900",
+                        "surface-dim": "#dcd9d9",
+                        "on-tertiary-fixed": "#001d36",
+                        "inverse-on-surface": "#f3f0ef",
+                        "surface": "#fcf9f8",
+                        "secondary-fixed": "#ffdcbe",
+                        "on-error": "#ffffff",
+                        "inverse-primary": "#fcb4b0",
+                        "primary-fixed": "#ffdad7",
+                        "on-primary": "#ffffff",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-variant": "#e5e2e1",
+                        "on-primary-fixed-variant": "#6b3836",
+                        "secondary-container": "#ff9800",
+                        "tertiary-container": "#33a0fe",
+                        "on-secondary": "#ffffff",
+                        "secondary-fixed-dim": "#ffb870",
+                        "tertiary": "#0061a4",
+                        "on-background": "#1b1c1c",
+                        "outline": "#847372",
+                        "surface-container-high": "#eae7e7",
+                        "secondary": "#8b5000",
+                        "on-primary-container": "#7b4542",
+                        "on-tertiary-container": "#00355d",
+                        "on-surface-variant": "#524342",
+                        "error": "#ba1a1a",
+                        "on-tertiary": "#ffffff",
+                        "surface-bright": "#fcf9f8",
+                        "inverse-surface": "#303030",
+                        "on-secondary-fixed": "#2c1600",
+                        "surface-tint": "#874f4c",
+                        "background": "#fcf9f8",
+                        "on-tertiary-fixed-variant": "#00497d",
+                        "surface-container-highest": "#e5e2e1",
+                        "on-surface": "#1b1c1c",
+                        "tertiary-fixed-dim": "#9ecaff",
+                        "on-primary-fixed": "#360e0d"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "xl": "32px",
+                        "xs": "4px",
+                        "sm": "8px",
+                        "container-margin": "16px",
+                        "lg": "24px",
+                        "gutter": "12px",
+                        "unit": "4px",
+                        "md": "16px"
+                    },
+                    "fontFamily": {
+                        "body-sm": ["Noto Sans SC"],
+                        "headline-lg": ["Noto Sans SC"],
+                        "body-md": ["Noto Sans SC"],
+                        "body-lg": ["Noto Sans SC"],
+                        "label-lg": ["Noto Sans SC"],
+                        "headline-sm": ["Noto Sans SC"],
+                        "label-md": ["Noto Sans SC"],
+                        "numeral-lg": ["Roboto"],
+                        "headline-md": ["Noto Sans SC"]
+                    },
+                    "fontSize": {
+                        "body-sm": ["12px", { "lineHeight": "18px", "fontWeight": "400" }],
+                        "headline-lg": ["24px", { "lineHeight": "32px", "fontWeight": "700" }],
+                        "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.1px", "fontWeight": "500" }],
+                        "headline-sm": ["16px", { "lineHeight": "24px", "fontWeight": "700" }],
+                        "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.5px", "fontWeight": "500" }],
+                        "numeral-lg": ["22px", { "lineHeight": "28px", "fontWeight": "500" }],
+                        "headline-md": ["20px", { "lineHeight": "28px", "fontWeight": "700" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+    <link href="../../assets/youzi-motion.css?v=20260707" rel="stylesheet" />
+  <link href="../../assets/youzi-layout-polish.css?v=20260707" rel="stylesheet" />
+  <link href="../../assets/youzi-qsoft-depth.css?v=20260708" rel="stylesheet" />
+</head>
+<body class="bg-surface text-on-surface font-body-md antialiased pb-24 md:pb-0">
+<!-- TopAppBar -->
+<header class="hidden md:flex items-center justify-between px-md w-full h-14 bg-surface border-b border-outline-variant sticky top-0 z-40 transition-colors duration-200">
+<div class="flex items-center gap-4">
+<button class="p-2 rounded-full hover:bg-surface-container-low text-on-surface-variant transition-colors duration-200">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">menu</span>
+</button>
+<h1 class="font-headline-md text-headline-md font-bold text-primary">资料库</h1>
+</div>
+<nav class="flex items-center gap-6 h-full">
+<a class="h-full flex items-center px-4 text-on-surface-variant hover:bg-surface-container-low transition-colors duration-200" href="#">
+<span class="font-label-lg text-label-lg">工作台</span>
+</a>
+<a class="h-full flex items-center px-4 text-on-surface-variant hover:bg-surface-container-low transition-colors duration-200" href="#">
+<span class="font-label-lg text-label-lg">助手</span>
+</a>
+<a class="h-full flex items-center px-4 text-on-surface-variant hover:bg-surface-container-low transition-colors duration-200" href="#">
+<span class="font-label-lg text-label-lg">发票</span>
+</a>
+<a class="h-full flex items-center px-4 border-b-2 border-primary text-primary font-bold hover:bg-surface-container-low transition-colors duration-200" href="#">
+<span class="font-label-lg text-label-lg">资料</span>
+</a>
+<a class="h-full flex items-center px-4 text-on-surface-variant hover:bg-surface-container-low transition-colors duration-200" href="#">
+<span class="font-label-lg text-label-lg">我的</span>
+</a>
+</nav>
+<button class="p-2 rounded-full hover:bg-surface-container-low text-on-surface-variant transition-colors duration-200">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">search</span>
+</button>
+</header>
+<!-- Main Content Canvas -->
+<main class="max-w-7xl mx-auto px-container-margin md:px-lg py-lg space-y-lg">
+<!-- Header & Search Section -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-md mb-xl">
+<div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface mb-xs">企业资料库</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">已更新至 2023 年 10 月</p>
+</div>
+<div class="w-full md:w-96 relative group">
+<span class="material-symbols-outlined absolute left-sm top-1/2 -translate-y-1/2 text-on-surface-variant group-focus-within:text-primary transition-colors">search</span>
+<input class="w-full bg-surface-container-low border border-outline-variant rounded-lg pl-10 pr-4 py-2 font-body-md text-on-surface focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all shadow-sm" placeholder="搜索资料、文件名称或关键字" type="text"/>
+</div>
+</div>
+<!-- Dashboard Widgets (Bento Grid Style) -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-md mb-xl">
+<!-- Widget 1: Storage -->
+<div class="bg-surface-container-lowest border border-surface-variant rounded-xl p-md flex items-center gap-md">
+<div class="w-12 h-12 rounded-full bg-tertiary-container/20 flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">cloud_done</span>
+</div>
+<div>
+<p class="font-label-md text-label-md text-on-surface-variant mb-1">云端存储空间</p>
+<div class="flex items-baseline gap-2">
+<span class="font-numeral-lg text-numeral-lg text-on-surface">45.2 GB</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">/ 100 GB</span>
+</div>
+<div class="w-full bg-surface-variant h-1.5 rounded-full mt-2 overflow-hidden">
+<div class="bg-tertiary h-full rounded-full" style="width: 45%"></div>
+</div>
+</div>
+</div>
+<!-- Widget 2: Recent Activity -->
+<div class="bg-surface-container-lowest border border-surface-variant rounded-xl p-md flex items-center gap-md">
+<div class="w-12 h-12 rounded-full bg-primary-container/20 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">update</span>
+</div>
+<div>
+<p class="font-label-md text-label-md text-on-surface-variant mb-1">本月新增文件</p>
+<div class="flex items-baseline gap-2">
+<span class="font-numeral-lg text-numeral-lg text-on-surface">128</span>
+<span class="font-body-sm text-body-sm text-primary">+12% 较上月</span>
+</div>
+</div>
+</div>
+<!-- Widget 3: Quick Action -->
+<button class="bg-primary hover:bg-surface-tint text-on-primary rounded-xl p-md flex flex-col items-center justify-center gap-2 transition-colors duration-200 shadow-sm group">
+<span class="material-symbols-outlined text-3xl group-hover:scale-110 transition-transform" style="font-variation-settings: 'FILL' 0;">upload_file</span>
+<span class="font-headline-sm text-headline-sm">上传新资料</span>
+</button>
+</div>
+<!-- Categories Section -->
+<h3 class="font-headline-md text-headline-md text-on-surface mb-md">资料分类</h3>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-md">
+<!-- Category Card 1 -->
+<div class="group bg-surface-container-lowest border border-surface-variant hover:border-outline-variant hover:shadow-md rounded-xl p-md cursor-pointer transition-all duration-200 relative overflow-hidden">
+<div class="flex justify-between items-start mb-4">
+<div class="p-2 bg-secondary-container/10 rounded-lg text-secondary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">assignment_ind</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant opacity-0 group-hover:opacity-100 transition-opacity">more_vert</span>
+</div>
+<h4 class="font-headline-sm text-headline-sm text-on-surface mb-1">营业执照</h4>
+<div class="flex items-center justify-between mt-auto pt-2">
+<span class="font-body-sm text-body-sm text-on-surface-variant">3 份文件</span>
+<span class="inline-flex items-center px-2 py-0.5 rounded-sm bg-primary-container/20 text-primary font-label-md text-[10px]">已核验</span>
+</div>
+<div class="mt-2 pt-2 border-t border-surface-variant flex items-center gap-1 text-on-surface-variant font-body-sm text-[11px]">
+<span class="material-symbols-outlined text-[14px]">history</span> 2天前更新
+                </div>
+</div>
+<!-- Category Card 2 -->
+<div class="group bg-surface-container-lowest border border-surface-variant hover:border-outline-variant hover:shadow-md rounded-xl p-md cursor-pointer transition-all duration-200 relative overflow-hidden">
+<div class="flex justify-between items-start mb-4">
+<div class="p-2 bg-tertiary-container/10 rounded-lg text-tertiary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">handshake</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant opacity-0 group-hover:opacity-100 transition-opacity">more_vert</span>
+</div>
+<h4 class="font-headline-sm text-headline-sm text-on-surface mb-1">合同</h4>
+<div class="flex items-center justify-between mt-auto pt-2">
+<span class="font-body-sm text-body-sm text-on-surface-variant">42 份文件</span>
+<span class="inline-flex items-center px-2 py-0.5 rounded-sm bg-surface-variant text-on-surface-variant font-label-md text-[10px]">归档中</span>
+</div>
+<div class="mt-2 pt-2 border-t border-surface-variant flex items-center gap-1 text-on-surface-variant font-body-sm text-[11px]">
+<span class="material-symbols-outlined text-[14px]">history</span> 1小时前更新
+                </div>
+</div>
+<!-- Category Card 3 -->
+<div class="group bg-surface-container-lowest border border-surface-variant hover:border-outline-variant hover:shadow-md rounded-xl p-md cursor-pointer transition-all duration-200 relative overflow-hidden">
+<div class="flex justify-between items-start mb-4">
+<div class="p-2 bg-primary-container/10 rounded-lg text-primary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">account_balance</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant opacity-0 group-hover:opacity-100 transition-opacity">more_vert</span>
+</div>
+<h4 class="font-headline-sm text-headline-sm text-on-surface mb-1">银行流水</h4>
+<div class="flex items-center justify-between mt-auto pt-2">
+<span class="font-body-sm text-body-sm text-on-surface-variant">156 份文件</span>
+<span class="inline-flex items-center px-2 py-0.5 rounded-sm bg-error-container text-on-error-container font-label-md text-[10px]">需补充</span>
+</div>
+<div class="mt-2 pt-2 border-t border-surface-variant flex items-center gap-1 text-on-surface-variant font-body-sm text-[11px]">
+<span class="material-symbols-outlined text-[14px]">history</span> 5小时前更新
+                </div>
+</div>
+<!-- Category Card 4 -->
+<div class="group bg-surface-container-lowest border border-surface-variant hover:border-outline-variant hover:shadow-md rounded-xl p-md cursor-pointer transition-all duration-200 relative overflow-hidden">
+<div class="flex justify-between items-start mb-4">
+<div class="p-2 bg-secondary-container/10 rounded-lg text-secondary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">payments</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant opacity-0 group-hover:opacity-100 transition-opacity">more_vert</span>
+</div>
+<h4 class="font-headline-sm text-headline-sm text-on-surface mb-1">工资表</h4>
+<div class="flex items-center justify-between mt-auto pt-2">
+<span class="font-body-sm text-body-sm text-on-surface-variant">24 份文件</span>
+<span class="inline-flex items-center px-2 py-0.5 rounded-sm bg-primary-container/20 text-primary font-label-md text-[10px]">已核验</span>
+</div>
+<div class="mt-2 pt-2 border-t border-surface-variant flex items-center gap-1 text-on-surface-variant font-body-sm text-[11px]">
+<span class="material-symbols-outlined text-[14px]">history</span> 上周更新
+                </div>
+</div>
+<!-- Category Card 5 -->
+<div class="group bg-surface-container-lowest border border-surface-variant hover:border-outline-variant hover:shadow-md rounded-xl p-md cursor-pointer transition-all duration-200 relative overflow-hidden">
+<div class="flex justify-between items-start mb-4">
+<div class="p-2 bg-tertiary-container/10 rounded-lg text-tertiary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">health_and_safety</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant opacity-0 group-hover:opacity-100 transition-opacity">more_vert</span>
+</div>
+<h4 class="font-headline-sm text-headline-sm text-on-surface mb-1">社保公积金</h4>
+<div class="flex items-center justify-between mt-auto pt-2">
+<span class="font-body-sm text-body-sm text-on-surface-variant">24 份文件</span>
+<span class="inline-flex items-center px-2 py-0.5 rounded-sm bg-primary-container/20 text-primary font-label-md text-[10px]">已核验</span>
+</div>
+<div class="mt-2 pt-2 border-t border-surface-variant flex items-center gap-1 text-on-surface-variant font-body-sm text-[11px]">
+<span class="material-symbols-outlined text-[14px]">history</span> 上周更新
+                </div>
+</div>
+<!-- Category Card 6 -->
+<div class="group bg-surface-container-lowest border border-surface-variant hover:border-outline-variant hover:shadow-md rounded-xl p-md cursor-pointer transition-all duration-200 relative overflow-hidden">
+<div class="flex justify-between items-start mb-4">
+<div class="p-2 bg-primary-container/10 rounded-lg text-primary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">insert_chart</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant opacity-0 group-hover:opacity-100 transition-opacity">more_vert</span>
+</div>
+<h4 class="font-headline-sm text-headline-sm text-on-surface mb-1">财务报表</h4>
+<div class="flex items-center justify-between mt-auto pt-2">
+<span class="font-body-sm text-body-sm text-on-surface-variant">36 份文件</span>
+<span class="inline-flex items-center px-2 py-0.5 rounded-sm bg-surface-variant text-on-surface-variant font-label-md text-[10px]">归档中</span>
+</div>
+<div class="mt-2 pt-2 border-t border-surface-variant flex items-center gap-1 text-on-surface-variant font-body-sm text-[11px]">
+<span class="material-symbols-outlined text-[14px]">history</span> 2天前更新
+                </div>
+</div>
+<!-- Category Card 7 -->
+<div class="group bg-surface-container-lowest border border-surface-variant hover:border-outline-variant hover:shadow-md rounded-xl p-md cursor-pointer transition-all duration-200 relative overflow-hidden">
+<div class="flex justify-between items-start mb-4">
+<div class="p-2 bg-error-container/50 rounded-lg text-on-error-container">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">receipt_long</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant opacity-0 group-hover:opacity-100 transition-opacity">more_vert</span>
+</div>
+<h4 class="font-headline-sm text-headline-sm text-on-surface mb-1">纳税申报表</h4>
+<div class="flex items-center justify-between mt-auto pt-2">
+<span class="font-body-sm text-body-sm text-on-surface-variant">48 份文件</span>
+<span class="inline-flex items-center px-2 py-0.5 rounded-sm bg-primary-container/20 text-primary font-label-md text-[10px]">已核验</span>
+</div>
+<div class="mt-2 pt-2 border-t border-surface-variant flex items-center gap-1 text-on-surface-variant font-body-sm text-[11px]">
+<span class="material-symbols-outlined text-[14px]">history</span> 1个月前更新
+                </div>
+</div>
+<!-- Category Card 8 -->
+<div class="group bg-surface-container-lowest border border-surface-variant hover:border-outline-variant hover:shadow-md rounded-xl p-md cursor-pointer transition-all duration-200 relative overflow-hidden">
+<div class="flex justify-between items-start mb-4">
+<div class="p-2 bg-surface-container-high rounded-lg text-on-surface-variant">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">folder</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant opacity-0 group-hover:opacity-100 transition-opacity">more_vert</span>
+</div>
+<h4 class="font-headline-sm text-headline-sm text-on-surface mb-1">其他资料</h4>
+<div class="flex items-center justify-between mt-auto pt-2">
+<span class="font-body-sm text-body-sm text-on-surface-variant">12 份文件</span>
+<span class="inline-flex items-center px-2 py-0.5 rounded-sm bg-surface-variant text-on-surface-variant font-label-md text-[10px]">归档中</span>
+</div>
+<div class="mt-2 pt-2 border-t border-surface-variant flex items-center gap-1 text-on-surface-variant font-body-sm text-[11px]">
+<span class="material-symbols-outlined text-[14px]">history</span> 昨天更新
+                </div>
+</div>
+</div>
+</main>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 w-full z-50 flex justify-around items-center px-container-margin py-xs bg-surface border-t border-outline-variant rounded-t-xl pb-safe">
+<button class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-low scale-95 duration-150 ease-in-out p-2 rounded-lg">
+<span class="material-symbols-outlined mb-1" style="font-variation-settings: 'FILL' 0;">dashboard</span>
+<span class="font-label-md text-label-md">工作台</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-low scale-95 duration-150 ease-in-out p-2 rounded-lg">
+<span class="material-symbols-outlined mb-1" style="font-variation-settings: 'FILL' 0;">smart_toy</span>
+<span class="font-label-md text-label-md">助手</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-low scale-95 duration-150 ease-in-out p-2 rounded-lg">
+<span class="material-symbols-outlined mb-1" style="font-variation-settings: 'FILL' 0;">receipt_long</span>
+<span class="font-label-md text-label-md">发票</span>
+</button>
+<button class="flex flex-col items-center justify-center text-primary font-bold hover:bg-surface-container-low scale-95 duration-150 ease-in-out p-2 rounded-lg">
+<span class="material-symbols-outlined mb-1" style="font-variation-settings: 'FILL' 1;">folder_open</span>
+<span class="font-label-md text-label-md">资料</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-low scale-95 duration-150 ease-in-out p-2 rounded-lg">
+<span class="material-symbols-outlined mb-1" style="font-variation-settings: 'FILL' 0;">person</span>
+<span class="font-label-md text-label-md">我的</span>
+</button>
+</nav>
+  <script src="../../assets/youzi-motion.js?v=20260707"></script>
+  <script src="../../assets/youzi-h5-interactions.js?v=20260709a"></script>
+</body></html>
+
+
+
+

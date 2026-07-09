@@ -1,0 +1,407 @@
+﻿<!DOCTYPE html>
+
+<html lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>任务中心</title>
+<link href="data:," rel="icon" />
+<link href="../../assets/tailwind-all.generated.css?v=20260707-local" rel="stylesheet" />
+<link href="../../assets/material-symbols-local.css?v=20260707-local" rel="stylesheet" />
+<script>window.tailwind = window.tailwind || { config: {} };</script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary-container": "#ffb7b2",
+                        "surface-container-low": "#f6f3f2",
+                        "on-secondary-fixed-variant": "#693c00",
+                        "error-container": "#ffdad6",
+                        "outline-variant": "#d7c2c0",
+                        "tertiary-fixed": "#d1e4ff",
+                        "primary": "#874f4c",
+                        "on-error-container": "#93000a",
+                        "primary-fixed-dim": "#fcb4b0",
+                        "surface-container": "#f0eded",
+                        "on-secondary-container": "#653900",
+                        "surface-dim": "#dcd9d9",
+                        "on-tertiary-fixed": "#001d36",
+                        "inverse-on-surface": "#f3f0ef",
+                        "surface": "#fcf9f8",
+                        "secondary-fixed": "#ffdcbe",
+                        "on-error": "#ffffff",
+                        "inverse-primary": "#fcb4b0",
+                        "primary-fixed": "#ffdad7",
+                        "on-primary": "#ffffff",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-variant": "#e5e2e1",
+                        "on-primary-fixed-variant": "#6b3836",
+                        "secondary-container": "#ff9800",
+                        "tertiary-container": "#33a0fe",
+                        "on-secondary": "#ffffff",
+                        "secondary-fixed-dim": "#ffb870",
+                        "tertiary": "#0061a4",
+                        "on-background": "#1b1c1c",
+                        "outline": "#847372",
+                        "surface-container-high": "#eae7e7",
+                        "secondary": "#8b5000",
+                        "on-primary-container": "#7b4542",
+                        "on-tertiary-container": "#00355d",
+                        "on-surface-variant": "#524342",
+                        "error": "#ba1a1a",
+                        "on-tertiary": "#ffffff",
+                        "surface-bright": "#fcf9f8",
+                        "inverse-surface": "#303030",
+                        "on-secondary-fixed": "#2c1600",
+                        "surface-tint": "#874f4c",
+                        "background": "#fcf9f8",
+                        "on-tertiary-fixed-variant": "#00497d",
+                        "surface-container-highest": "#e5e2e1",
+                        "on-surface": "#1b1c1c",
+                        "tertiary-fixed-dim": "#9ecaff",
+                        "on-primary-fixed": "#360e0d"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "xl": "32px",
+                        "xs": "4px",
+                        "sm": "8px",
+                        "container-margin": "16px",
+                        "lg": "24px",
+                        "gutter": "12px",
+                        "unit": "4px",
+                        "md": "16px"
+                    },
+                    "fontFamily": {
+                        "body-sm": ["Noto Sans SC"],
+                        "headline-lg": ["Noto Sans SC"],
+                        "body-md": ["Noto Sans SC"],
+                        "body-lg": ["Noto Sans SC"],
+                        "label-lg": ["Noto Sans SC"],
+                        "headline-sm": ["Noto Sans SC"],
+                        "label-md": ["Noto Sans SC"],
+                        "numeral-lg": ["Roboto"],
+                        "headline-md": ["Noto Sans SC"]
+                    },
+                    "fontSize": {
+                        "body-sm": ["12px", { "lineHeight": "18px", "fontWeight": "400" }],
+                        "headline-lg": ["24px", { "lineHeight": "32px", "fontWeight": "700" }],
+                        "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.1px", "fontWeight": "500" }],
+                        "headline-sm": ["16px", { "lineHeight": "24px", "fontWeight": "700" }],
+                        "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.5px", "fontWeight": "500" }],
+                        "numeral-lg": ["22px", { "lineHeight": "28px", "fontWeight": "500" }],
+                        "headline-md": ["20px", { "lineHeight": "28px", "fontWeight": "700" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { background-color: theme('colors.background'); color: theme('colors.on-background'); }
+        /* Hide scrollbar for clean look in horizontal scrolling containers */
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        
+        .bento-card {
+            position: relative;
+            overflow: hidden;
+            background:
+                radial-gradient(ellipse at 24% 14%, rgba(255,255,255,.86), transparent 38%),
+                linear-gradient(145deg, rgba(255,255,255,.9), rgba(255,248,246,.72) 58%, rgba(246,238,235,.72));
+            border: 1px solid rgba(255,255,255,.78);
+            border-radius: 24px;
+            box-shadow:
+                0 18px 36px rgba(135,79,76,.08),
+                0 5px 12px rgba(135,79,76,.04),
+                inset 4px 5px 10px rgba(255,255,255,.58),
+                inset -5px -7px 12px rgba(135,79,76,.04);
+            transition: transform .22s ease, box-shadow .22s ease;
+        }
+        .bento-card::before {
+            content: "";
+            position: absolute;
+            left: 18%;
+            right: 30%;
+            top: 8px;
+            height: 16px;
+            border-radius: 999px;
+            background: linear-gradient(180deg, rgba(255,255,255,.44), rgba(255,255,255,0));
+            pointer-events: none;
+        }
+        .bento-card:hover {
+            transform: translateY(-2px);
+            box-shadow:
+                0 22px 42px rgba(135,79,76,.1),
+                inset 5px 6px 12px rgba(255,255,255,.64),
+                inset -5px -7px 12px rgba(135,79,76,.045);
+        }
+        
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 2px 8px;
+            border-radius: theme('borderRadius.full');
+            font-family: theme('fontFamily.label-md');
+            font-size: 12px;
+            font-weight: 500;
+        }
+        .status-pending { background-color: theme('colors.surface-variant'); color: theme('colors.on-surface-variant'); }
+        .status-progress { background-color: theme('colors.tertiary-container'); color: theme('colors.on-tertiary-container'); }
+        .status-warning { background-color: theme('colors.secondary-container'); color: theme('colors.on-secondary-container'); }
+        .status-done { background-color: theme('colors.primary-container'); color: theme('colors.on-primary-container'); }
+        .status-overdue { background-color: theme('colors.error-container'); color: theme('colors.on-error-container'); }
+        .task-filter-row {
+            scroll-padding-inline: 16px;
+        }
+        .task-filter-chip {
+            flex: 0 0 auto;
+            min-width: max-content;
+            border-radius: 9999px;
+            background: rgba(255,255,255,0.76);
+            box-shadow: inset 0 1px 0 rgba(255,255,255,0.88), 0 8px 18px rgba(135,79,76,0.05);
+        }
+        .task-primary-action {
+            background:
+                radial-gradient(ellipse at 28% 18%, rgba(255,255,255,.72), transparent 42%),
+                linear-gradient(145deg, #ffe3de, #ffc2bb 54%, #efa5a0);
+            color: #6b3836;
+            box-shadow: 0 16px 30px rgba(166,91,86,.18), inset 4px 5px 10px rgba(255,255,255,.62), inset -5px -7px 12px rgba(141,76,72,.12);
+        }
+        .task-number {
+            animation: taskNumberBreath 3.8s ease-in-out infinite;
+        }
+        .task-list-card {
+            border-radius: 26px;
+        }
+        .task-list-card .w-10 {
+            box-shadow: 0 10px 18px rgba(135,79,76,.08), inset 3px 4px 8px rgba(255,255,255,.58), inset -4px -5px 9px rgba(135,79,76,.038);
+        }
+        @keyframes taskNumberBreath {
+            0%, 100% { transform: translateY(0) scale(1); filter: drop-shadow(0 4px 8px rgba(135,79,76,.05)); }
+            50% { transform: translateY(-1px) scale(1.04); filter: drop-shadow(0 8px 12px rgba(135,79,76,.09)); }
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+    <link href="../../assets/youzi-motion.css?v=20260707" rel="stylesheet" />
+  <link href="../../assets/youzi-layout-polish.css?v=20260707" rel="stylesheet" />
+  <link href="../../assets/youzi-qsoft-depth.css?v=20260708" rel="stylesheet" />
+</head>
+<body class="font-body-md text-body-md antialiased pb-24 md:pb-0">
+<!-- TopAppBar (From JSON) -->
+<header class="bg-surface dark:bg-inverse-surface text-primary dark:text-inverse-primary font-headline-md text-headline-md docked full-width top-0 bg-surface dark:bg-inverse-surface border-b border-outline-variant flat no shadows transition-colors duration-200 flex items-center justify-between px-md w-full h-14 sticky z-50">
+<button class="p-2 -ml-2 rounded-full hover:bg-surface-container-low dark:hover:bg-surface-container-highest transition-colors flex items-center justify-center">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">menu</span>
+</button>
+<div class="font-headline-md text-headline-md font-bold text-primary dark:text-primary-fixed-dim flex items-center gap-2">
+<span class="inline-grid place-items-center rounded-full">
+<img alt="小柚头像" class="w-8 h-8 rounded-full border-2 border-white object-cover shadow-sm" data-youzi-logo src="../../assets/yuzu-qbot-cutout.png"/>
+</span>
+<span>任务中心</span>
+        </div>
+<button class="p-2 -mr-2 rounded-full hover:bg-surface-container-low dark:hover:bg-surface-container-highest transition-colors flex items-center justify-center">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">search</span>
+</button>
+</header>
+<!-- Desktop Sidebar (Visible on md and up) -->
+<div class="hidden md:flex fixed left-0 top-14 bottom-0 w-64 bg-surface border-r border-surface-variant flex-col py-lg z-40">
+<nav class="flex-1 px-container-margin space-y-2">
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl text-on-surface-variant hover:bg-surface-container-low transition-colors text-label-lg font-label-lg" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+                工作台
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl bg-primary-container text-on-primary-container font-bold text-label-lg font-label-lg" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">smart_toy</span>
+                助手
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl text-on-surface-variant hover:bg-surface-container-low transition-colors text-label-lg font-label-lg" href="#">
+<span class="material-symbols-outlined">receipt_long</span>
+                发票
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl text-on-surface-variant hover:bg-surface-container-low transition-colors text-label-lg font-label-lg" href="#">
+<span class="material-symbols-outlined">folder_open</span>
+                资料
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl text-on-surface-variant hover:bg-surface-container-low transition-colors text-label-lg font-label-lg" href="#">
+<span class="material-symbols-outlined">person</span>
+                我的
+            </a>
+</nav>
+</div>
+<!-- Main Content Canvas -->
+<main class="md:ml-64 p-container-margin md:p-xl max-w-7xl mx-auto">
+<!-- Page Header & Primary Action -->
+<div class="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
+<div>
+<h1 class="font-headline-lg text-headline-lg text-on-background mb-2">任务中心</h1>
+<p class="font-body-md text-body-md text-on-surface-variant">管理您的所有财务待办事项与进度。</p>
+</div>
+<button class="task-primary-action flex items-center justify-center gap-2 px-6 py-3 rounded-full font-label-lg text-label-lg transition-all active:scale-95">
+<span class="material-symbols-outlined">add</span>
+                新建任务
+            </button>
+</div>
+<!-- Task Overview Summary (Bento Grid) -->
+<div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-lg">
+<div class="bento-card p-4 flex flex-col justify-between h-24">
+<div class="flex items-center gap-2 text-on-surface-variant font-label-md text-label-md">
+<span class="material-symbols-outlined text-sm">schedule</span>
+                    即将到期
+                </div>
+<div class="task-number font-numeral-lg text-numeral-lg text-secondary font-bold">3</div>
+</div>
+<div class="bento-card p-4 flex flex-col justify-between h-24">
+<div class="flex items-center gap-2 text-on-surface-variant font-label-md text-label-md">
+<span class="material-symbols-outlined text-sm">autorenew</span>
+                    进行中
+                </div>
+<div class="task-number font-numeral-lg text-numeral-lg text-primary font-bold">8</div>
+</div>
+<div class="bento-card p-4 flex flex-col justify-between h-24">
+<div class="flex items-center gap-2 text-on-surface-variant font-label-md text-label-md">
+<span class="material-symbols-outlined text-sm">warning</span>
+                    已逾期
+                </div>
+<div class="task-number font-numeral-lg text-numeral-lg text-error font-bold">1</div>
+</div>
+<div class="bento-card p-4 flex flex-col justify-between h-24 bg-surface-container">
+<div class="flex items-center gap-2 text-on-surface-variant font-label-md text-label-md">
+<span class="material-symbols-outlined text-sm">task_alt</span>
+                    本月已完成
+                </div>
+<div class="task-number font-numeral-lg text-numeral-lg text-on-background font-bold">24</div>
+</div>
+</div>
+<!-- Filter Chips -->
+<div class="task-filter-row flex gap-2 overflow-x-auto hide-scrollbar mb-6 pb-2">
+<button class="task-filter-chip px-4 py-1.5 border border-primary bg-primary-container/20 text-primary font-label-md text-label-md whitespace-nowrap">全部任务</button>
+<button class="task-filter-chip px-4 py-1.5 border border-outline-variant text-on-surface-variant hover:bg-surface-container-low font-label-md text-label-md whitespace-nowrap">待收集资料</button>
+<button class="task-filter-chip px-4 py-1.5 border border-outline-variant text-on-surface-variant hover:bg-surface-container-low font-label-md text-label-md whitespace-nowrap">待确认发票</button>
+<button class="task-filter-chip px-4 py-1.5 border border-outline-variant text-on-surface-variant hover:bg-surface-container-low font-label-md text-label-md whitespace-nowrap">待完成申报</button>
+<button class="task-filter-chip px-4 py-1.5 border border-outline-variant text-on-surface-variant hover:bg-surface-container-low font-label-md text-label-md whitespace-nowrap">待检查风险</button>
+<button class="task-filter-chip px-4 py-1.5 border border-outline-variant text-on-surface-variant hover:bg-surface-container-low font-label-md text-label-md whitespace-nowrap">待生成汇报</button>
+</div>
+<!-- Task List -->
+<div class="space-y-3">
+<!-- Task Item 1 -->
+<div class="bento-card task-list-card p-4 md:p-6 flex flex-col md:flex-row gap-4 items-start md:items-center justify-between cursor-pointer">
+<div class="flex gap-4 items-start w-full md:w-auto">
+<div class="w-10 h-10 rounded-full bg-secondary-container/20 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-secondary">warning_amber</span>
+</div>
+<div class="flex-1">
+<div class="flex items-center gap-2 mb-1">
+<h3 class="font-headline-sm text-headline-sm text-on-background">5月份增值税申报</h3>
+<span class="status-badge status-warning">即将到期</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-2">待完成申报 · 需要在今天17:00前提交</p>
+<div class="flex gap-2">
+<span class="text-xs text-secondary bg-secondary-fixed/50 px-2 py-0.5 rounded">高优先级</span>
+</div>
+</div>
+</div>
+<div class="w-full md:w-auto flex justify-end gap-2 border-t md:border-t-0 border-surface-variant pt-3 md:pt-0 mt-3 md:mt-0">
+<button class="px-4 py-2 text-primary font-label-md text-label-md hover:bg-primary-container/10 rounded-lg transition-colors">查看详情</button>
+<button class="px-4 py-2 bg-secondary text-on-secondary font-label-md text-label-md rounded-lg shadow-sm hover:opacity-90 transition-opacity">立即处理</button>
+</div>
+</div>
+<!-- Task Item 2 -->
+<div class="bento-card task-list-card p-4 md:p-6 flex flex-col md:flex-row gap-4 items-start md:items-center justify-between cursor-pointer">
+<div class="flex gap-4 items-start w-full md:w-auto">
+<div class="w-10 h-10 rounded-full bg-tertiary-container/20 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-tertiary">autorenew</span>
+</div>
+<div class="flex-1">
+<div class="flex items-center gap-2 mb-1">
+<h3 class="font-headline-sm text-headline-sm text-on-background">科技公司年度财务审核</h3>
+<span class="status-badge status-progress">进行中</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-2">待检查风险 · 进度 60%</p>
+<div class="w-48 h-1.5 bg-surface-variant rounded-full overflow-hidden">
+<div class="h-full bg-tertiary w-[60%]"></div>
+</div>
+</div>
+</div>
+<div class="w-full md:w-auto flex justify-end gap-2 border-t md:border-t-0 border-surface-variant pt-3 md:pt-0 mt-3 md:mt-0">
+<button class="px-4 py-2 text-primary font-label-md text-label-md hover:bg-primary-container/10 rounded-lg transition-colors">继续处理</button>
+</div>
+</div>
+<!-- Task Item 3 -->
+<div class="bento-card task-list-card p-4 md:p-6 flex flex-col md:flex-row gap-4 items-start md:items-center justify-between cursor-pointer">
+<div class="flex gap-4 items-start w-full md:w-auto">
+<div class="w-10 h-10 rounded-full bg-surface-variant flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-on-surface-variant">folder</span>
+</div>
+<div class="flex-1">
+<div class="flex items-center gap-2 mb-1">
+<h3 class="font-headline-sm text-headline-sm text-on-background">收集第二季度差旅报销单</h3>
+<span class="status-badge status-pending">未开始</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">待收集资料 · 截止日期: 6月15日</p>
+</div>
+</div>
+<div class="w-full md:w-auto flex justify-end gap-2 border-t md:border-t-0 border-surface-variant pt-3 md:pt-0 mt-3 md:mt-0">
+<button class="px-4 py-2 text-primary font-label-md text-label-md hover:bg-primary-container/10 rounded-lg transition-colors">开始收集</button>
+</div>
+</div>
+<!-- Task Item 4 -->
+<div class="bento-card task-list-card p-4 md:p-6 flex flex-col md:flex-row gap-4 items-start md:items-center justify-between cursor-pointer opacity-75 hover:opacity-100">
+<div class="flex gap-4 items-start w-full md:w-auto">
+<div class="w-10 h-10 rounded-full bg-primary-container/20 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-primary">done_all</span>
+</div>
+<div class="flex-1">
+<div class="flex items-center gap-2 mb-1">
+<h3 class="font-headline-sm text-headline-sm text-on-background line-through decoration-on-surface-variant/50">确认星巴克等餐饮发票真实性</h3>
+<span class="status-badge status-done">已完成</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">待确认发票 · 完成于 今天 09:30</p>
+</div>
+</div>
+<div class="w-full md:w-auto flex justify-end gap-2 border-t md:border-t-0 border-surface-variant pt-3 md:pt-0 mt-3 md:mt-0">
+<button class="px-4 py-2 text-on-surface-variant font-label-md text-label-md hover:bg-surface-container-low rounded-lg transition-colors">查看记录</button>
+</div>
+</div>
+</div>
+</main>
+<!-- BottomNavBar (From JSON) - Mobile Only -->
+<nav class="md:hidden bg-surface dark:bg-inverse-surface text-primary dark:text-primary-fixed-dim font-label-md text-label-md docked full-width bottom-0 rounded-t-xl bg-surface dark:bg-inverse-surface border-t border-outline-variant flat no shadows hover:bg-surface-container-low scale-95 duration-150 ease-in-out fixed bottom-0 w-full z-50 flex justify-around items-center px-container-margin py-xs">
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant w-16 h-14" href="#">
+<span class="material-symbols-outlined mb-1">dashboard</span>
+            工作台
+        </a>
+<a class="flex flex-col items-center justify-center text-primary dark:text-primary-fixed-dim font-bold w-16 h-14" href="#">
+<span class="material-symbols-outlined mb-1" style="font-variation-settings: 'FILL' 1;">smart_toy</span>
+            助手
+        </a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant w-16 h-14" href="#">
+<span class="material-symbols-outlined mb-1">receipt_long</span>
+            发票
+        </a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant w-16 h-14" href="#">
+<span class="material-symbols-outlined mb-1">folder_open</span>
+            资料
+        </a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant w-16 h-14" href="#">
+<span class="material-symbols-outlined mb-1">person</span>
+            我的
+        </a>
+</nav>
+  <script src="../../assets/youzi-motion.js?v=20260707"></script>
+  <script src="../../assets/youzi-h5-interactions.js?v=20260709a"></script>
+</body></html>
+
+
+
+

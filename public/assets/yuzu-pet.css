@@ -1,0 +1,180 @@
+@keyframes yuzuPetSquish {
+  0%, 100% { transform: scale(1) rotate(0deg); }
+  34% { transform: scale(0.985, 1.018) rotate(-1.4deg); }
+  68% { transform: scale(1.01, 0.992) rotate(1deg); }
+}
+
+@keyframes yuzuTouchRipple {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.52);
+    filter: blur(0);
+  }
+  16% {
+    opacity: 0.32;
+  }
+  68% {
+    opacity: 0.16;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(1.45);
+    filter: blur(1px);
+  }
+}
+
+@keyframes yuzuTouchRippleSoft {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.46) rotate(0deg);
+  }
+  20% {
+    opacity: 0.22;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(1.72) rotate(16deg);
+  }
+}
+
+@keyframes yuzuPetBubblePop {
+  0% { opacity: 0; transform: translate(-50%, -88%) scale(0.72); }
+  16% { opacity: 1; transform: translate(-50%, -116%) scale(1.04); }
+  78% { opacity: 1; transform: translate(-50%, -126%) scale(1); }
+  100% { opacity: 0; transform: translate(-50%, -140%) scale(0.92); }
+}
+
+.yuzu-pet {
+  appearance: none;
+  -webkit-appearance: none;
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  border: 0;
+  border-radius: 9999px;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  isolation: isolate;
+}
+
+.yuzu-pet::before,
+.yuzu-pet::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(142%, 318px);
+  aspect-ratio: 1;
+  border-radius: 9999px;
+  pointer-events: none;
+  opacity: 0;
+  z-index: 1;
+  transform: translate(-50%, -50%) scale(0.54);
+}
+
+.yuzu-pet::before {
+  background:
+    radial-gradient(circle, rgba(255, 255, 255, 0) 40%, rgba(255, 190, 188, 0.24) 42%, rgba(255, 190, 188, 0) 58%),
+    radial-gradient(circle, rgba(255, 255, 255, 0) 55%, rgba(190, 232, 244, 0.2) 57%, rgba(190, 232, 244, 0) 72%),
+    radial-gradient(circle, rgba(255, 232, 228, 0.09) 0 40%, rgba(255, 232, 228, 0) 74%);
+  box-shadow:
+    inset 0 0 28px rgba(255, 255, 255, 0.5),
+    0 14px 38px rgba(255, 190, 188, 0.1);
+}
+
+.yuzu-pet::after {
+  width: min(124%, 276px);
+  background:
+    radial-gradient(circle, rgba(255, 255, 255, 0) 40%, rgba(214, 238, 190, 0.22) 43%, rgba(214, 238, 190, 0) 60%),
+    conic-gradient(from 18deg, rgba(255, 226, 178, 0.14), rgba(198, 234, 245, 0.12), rgba(255, 205, 215, 0.12), rgba(255, 226, 178, 0.14));
+  filter: blur(0.35px);
+}
+
+.yuzu-pet.is-rippling::before {
+  animation: yuzuTouchRipple 0.92s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.yuzu-pet.is-rippling::after {
+  animation: yuzuTouchRippleSoft 1.12s 0.08s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.yuzu-pet:focus-visible {
+  outline: 3px solid rgba(183, 231, 247, 0.9);
+  outline-offset: 8px;
+}
+
+.yuzu-pet-inner {
+  display: inline-grid;
+  place-items: center;
+  border-radius: 9999px;
+  transform-origin: 50% 84%;
+  will-change: transform;
+  position: relative;
+  z-index: 2;
+}
+
+.yuzu-pet.is-petted .yuzu-pet-inner {
+  animation: yuzuPetSquish 0.38s cubic-bezier(0.22, 1.16, 0.36, 1) both;
+}
+
+.yuzu-pet-frame {
+  display: block;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.yuzu-pet[data-yuzu-frame-playing="true"] .yuzu-pet-frame {
+  filter: contrast(0.94) brightness(1.015) saturate(0.98);
+}
+
+.yuzu-emotion-bubble {
+  position: absolute;
+  top: 4px;
+  left: 50%;
+  z-index: 6;
+  pointer-events: none;
+  width: max-content;
+  max-width: min(272px, calc(100vw - 64px));
+  white-space: normal;
+  opacity: 0;
+  padding: 8px 13px;
+  border-radius: 9999px;
+  color: #874f4c;
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1.35;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.92);
+  box-shadow: 0 14px 26px rgba(135, 79, 76, 0.13), inset 0 1px 0 rgba(255, 255, 255, 0.92);
+}
+
+.yuzu-emotion-bubble::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -5px;
+  width: 10px;
+  height: 10px;
+  background: rgba(255, 255, 255, 0.9);
+  transform: translateX(-50%) rotate(45deg);
+  border-right: 1px solid rgba(255, 255, 255, 0.86);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.86);
+}
+
+.yuzu-emotion-bubble.show {
+  animation: yuzuPetBubblePop 2.35s ease both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .yuzu-pet.is-rippling::before,
+  .yuzu-pet.is-rippling::after,
+  .yuzu-pet.is-petted .yuzu-pet-inner,
+  .yuzu-emotion-bubble.show {
+    animation-duration: 0.01ms;
+    animation-iteration-count: 1;
+  }
+}

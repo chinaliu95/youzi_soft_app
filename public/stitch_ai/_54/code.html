@@ -1,0 +1,226 @@
+﻿<!DOCTYPE html>
+
+<html lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>错误状态</title>
+<link href="data:," rel="icon" />
+<link href="../../assets/tailwind-all.generated.css?v=20260707-local" rel="stylesheet" />
+<link href="../../assets/material-symbols-local.css?v=20260707-local" rel="stylesheet" />
+<script>window.tailwind = window.tailwind || { config: {} };</script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary-container": "#ffb7b2",
+                        "surface-container-low": "#f6f3f2",
+                        "on-secondary-fixed-variant": "#693c00",
+                        "error-container": "#ffdad6",
+                        "outline-variant": "#d7c2c0",
+                        "tertiary-fixed": "#d1e4ff",
+                        "primary": "#874f4c",
+                        "on-error-container": "#93000a",
+                        "primary-fixed-dim": "#fcb4b0",
+                        "surface-container": "#f0eded",
+                        "on-secondary-container": "#653900",
+                        "surface-dim": "#dcd9d9",
+                        "on-tertiary-fixed": "#001d36",
+                        "inverse-on-surface": "#f3f0ef",
+                        "surface": "#fcf9f8",
+                        "secondary-fixed": "#ffdcbe",
+                        "on-error": "#ffffff",
+                        "inverse-primary": "#fcb4b0",
+                        "primary-fixed": "#ffdad7",
+                        "on-primary": "#ffffff",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-variant": "#e5e2e1",
+                        "on-primary-fixed-variant": "#6b3836",
+                        "secondary-container": "#ff9800",
+                        "tertiary-container": "#33a0fe",
+                        "on-secondary": "#ffffff",
+                        "secondary-fixed-dim": "#ffb870",
+                        "tertiary": "#0061a4",
+                        "on-background": "#1b1c1c",
+                        "outline": "#847372",
+                        "surface-container-high": "#eae7e7",
+                        "secondary": "#8b5000",
+                        "on-primary-container": "#7b4542",
+                        "on-tertiary-container": "#00355d",
+                        "on-surface-variant": "#524342",
+                        "error": "#ba1a1a",
+                        "on-tertiary": "#ffffff",
+                        "surface-bright": "#fcf9f8",
+                        "inverse-surface": "#303030",
+                        "on-secondary-fixed": "#2c1600",
+                        "surface-tint": "#874f4c",
+                        "background": "#fcf9f8",
+                        "on-tertiary-fixed-variant": "#00497d",
+                        "surface-container-highest": "#e5e2e1",
+                        "on-surface": "#1b1c1c",
+                        "tertiary-fixed-dim": "#9ecaff",
+                        "on-primary-fixed": "#360e0d"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "xl": "32px",
+                        "xs": "4px",
+                        "sm": "8px",
+                        "container-margin": "16px",
+                        "lg": "24px",
+                        "gutter": "12px",
+                        "unit": "4px",
+                        "md": "16px"
+                    },
+                    "fontFamily": {
+                        "body-sm": ["Noto Sans SC"],
+                        "headline-lg": ["Noto Sans SC"],
+                        "body-md": ["Noto Sans SC"],
+                        "body-lg": ["Noto Sans SC"],
+                        "label-lg": ["Noto Sans SC"],
+                        "headline-sm": ["Noto Sans SC"],
+                        "label-md": ["Noto Sans SC"],
+                        "numeral-lg": ["Roboto"],
+                        "headline-md": ["Noto Sans SC"]
+                    },
+                    "fontSize": {
+                        "body-sm": ["12px", { "lineHeight": "18px", "fontWeight": "400" }],
+                        "headline-lg": ["24px", { "lineHeight": "32px", "fontWeight": "700" }],
+                        "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.1px", "fontWeight": "500" }],
+                        "headline-sm": ["16px", { "lineHeight": "24px", "fontWeight": "700" }],
+                        "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.5px", "fontWeight": "500" }],
+                        "numeral-lg": ["22px", { "lineHeight": "28px", "fontWeight": "500" }],
+                        "headline-md": ["20px", { "lineHeight": "28px", "fontWeight": "700" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { background-color: #F8F9FA; }
+        .error-card {
+            background-color: #FFFFFF;
+            border: 1px solid #E0E0E0;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+    <link href="../../assets/youzi-motion.css?v=20260707" rel="stylesheet" />
+  <link href="../../assets/youzi-layout-polish.css?v=20260707" rel="stylesheet" />
+  <link href="../../assets/youzi-qsoft-depth.css?v=20260708" rel="stylesheet" />
+</head>
+<body class="font-sans text-on-surface min-h-screen flex flex-col">
+<!-- TopAppBar -->
+<header class="bg-surface dark:bg-inverse-surface border-b border-outline-variant flat no shadows flex items-center justify-between px-md w-full h-14 sticky top-0 z-40 transition-colors duration-200">
+<button class="p-2 -ml-2 text-primary dark:text-inverse-primary hover:bg-surface-container-low dark:hover:bg-surface-container-highest rounded-full transition-colors">
+<span class="material-symbols-outlined" data-icon="menu">menu</span>
+</button>
+<h1 class="font-headline-md text-headline-md font-bold text-primary dark:text-primary-fixed-dim">识别失败</h1>
+<button class="p-2 -mr-2 text-primary dark:text-inverse-primary hover:bg-surface-container-low dark:hover:bg-surface-container-highest rounded-full transition-colors">
+<span class="material-symbols-outlined" data-icon="search">search</span>
+</button>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-1 w-full max-w-5xl mx-auto p-container-margin md:p-lg lg:p-xl flex flex-col gap-lg pb-32">
+<div class="mb-sm">
+<h2 class="font-headline-lg text-headline-lg text-on-surface mb-xs">系统通知</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">请检查并处理以下异常状态，以确保财务数据的准确性。</p>
+</div>
+<!-- Bento Grid for Errors -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-lg">
+<!-- Error 1: 资料上传失败 -->
+<div class="error-card rounded-xl p-lg flex flex-col justify-between h-full">
+<div>
+<div class="w-12 h-12 rounded-full bg-error-container flex items-center justify-center mb-md">
+<span class="material-symbols-outlined text-error text-[28px]" data-icon="upload_file">upload_file</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-sm">资料上传失败</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-lg">
+                        您提交的税务报表 (Q3_2023_Tax.pdf) 超过了系统允许的最大文件限制 (20MB)。请压缩文件后重新上传。
+                    </p>
+</div>
+<button class="w-full py-sm px-md rounded-lg bg-surface border border-primary text-primary font-label-lg text-label-lg hover:bg-surface-container-low transition-colors flex items-center justify-center gap-xs">
+<span class="material-symbols-outlined text-[18px]" data-icon="refresh">refresh</span>重新上传
+                </button>
+</div>
+<!-- Error 2: 网络连接失败 -->
+<div class="error-card rounded-xl p-lg flex flex-col justify-between h-full">
+<div>
+<div class="w-12 h-12 rounded-full bg-surface-container-high flex items-center justify-center mb-md">
+<span class="material-symbols-outlined text-on-surface-variant text-[28px]" data-icon="wifi_off">wifi_off</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-sm">网络连接失败</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-lg">
+                        无法连接到云端服务器，同步最新的发票数据失败。请检查您的网络连接或稍后再试。
+                    </p>
+</div>
+<button class="w-full py-sm px-md rounded-lg bg-primary text-on-primary font-label-lg text-label-lg hover:bg-primary/90 transition-colors flex items-center justify-center gap-xs">
+<span class="material-symbols-outlined text-[18px]" data-icon="sync">sync</span>立即重试
+                </button>
+</div>
+<!-- Error 3: 识别失败请重新上传 -->
+<div class="error-card rounded-xl p-lg flex flex-col justify-between h-full">
+<div>
+<div class="w-12 h-12 rounded-full bg-secondary-fixed flex items-center justify-center mb-md">
+<span class="material-symbols-outlined text-secondary text-[28px]" data-icon="document_scanner">document_scanner</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-sm">识别失败</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-lg">
+                        AI 未能清晰识别该发票 (INV-88392) 的核心信息。可能是图片模糊或光线不足，请重新拍摄并上传。
+                    </p>
+</div>
+<div class="flex gap-sm">
+<button class="flex-1 py-sm px-md rounded-lg bg-surface border border-outline text-on-surface-variant font-label-lg text-label-lg hover:bg-surface-container-low transition-colors flex items-center justify-center gap-xs">
+<span class="material-symbols-outlined text-[18px]" data-icon="delete">delete</span>删除
+                    </button>
+<button class="flex-1 py-sm px-md rounded-lg bg-surface border border-primary text-primary font-label-lg text-label-lg hover:bg-surface-container-low transition-colors flex items-center justify-center gap-xs">
+<span class="material-symbols-outlined text-[18px]" data-icon="photo_camera">photo_camera</span>重拍
+                    </button>
+</div>
+</div>
+</div>
+</main>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="fixed bottom-0 w-full z-50 flex justify-around items-center px-container-margin py-xs bg-surface dark:bg-inverse-surface border-t border-outline-variant rounded-t-xl md:hidden">
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-low scale-95 duration-150 ease-in-out p-2 rounded-lg flex-1">
+<span class="material-symbols-outlined mb-1" data-icon="dashboard">dashboard</span>
+<span class="font-label-md text-label-md">工作台</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-low scale-95 duration-150 ease-in-out p-2 rounded-lg flex-1">
+<span class="material-symbols-outlined mb-1" data-icon="smart_toy">smart_toy</span>
+<span class="font-label-md text-label-md">助手</span>
+</button>
+<button class="flex flex-col items-center justify-center text-primary dark:text-primary-fixed-dim font-bold hover:bg-surface-container-low scale-95 duration-150 ease-in-out p-2 rounded-lg flex-1 bg-surface-container-lowest relative">
+<div class="absolute -top-1 right-1/4 w-2 h-2 bg-error rounded-full"></div>
+<span class="material-symbols-outlined mb-1" data-icon="receipt_long" style="font-variation-settings: 'FILL' 1;">receipt_long</span>
+<span class="font-label-md text-label-md">发票</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-low scale-95 duration-150 ease-in-out p-2 rounded-lg flex-1">
+<span class="material-symbols-outlined mb-1" data-icon="folder_open">folder_open</span>
+<span class="font-label-md text-label-md">资料</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-low scale-95 duration-150 ease-in-out p-2 rounded-lg flex-1">
+<span class="material-symbols-outlined mb-1" data-icon="person">person</span>
+<span class="font-label-md text-label-md">我的</span>
+</button>
+</nav>
+  <script src="../../assets/youzi-motion.js?v=20260707"></script>
+  <script src="../../assets/youzi-h5-interactions.js?v=20260709a"></script>
+</body></html>
+
+
+
+
+

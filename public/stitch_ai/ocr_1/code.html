@@ -1,0 +1,1139 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>AI 识别</title>
+  <link href="data:," rel="icon" />
+  <link href="../../assets/tailwind-all.generated.css?v=20260707-local" rel="stylesheet" />
+  <link href="../../assets/material-symbols-local.css?v=20260707-local" rel="stylesheet" />
+  <style>
+    :root {
+      --surface: #fcf8f7;
+      --ink: #302421;
+      --muted: #7e6964;
+      --primary: #8f5d59;
+      --primary-deep: #6b3836;
+      --rose: #ffe0dc;
+      --rose-strong: #ffc3bd;
+      --sky: #d9f3f8;
+      --mint: #e8f1d6;
+      --paper: rgba(255, 255, 255, 0.88);
+      --line: rgba(135, 79, 76, 0.1);
+      --shadow: 0 18px 36px rgba(135, 79, 76, 0.1), inset 4px 5px 10px rgba(255, 255, 255, 0.56), inset -5px -7px 12px rgba(135, 79, 76, 0.045);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      width: 100%;
+      min-height: 100%;
+      overflow-x: hidden;
+      color: var(--ink);
+      background: var(--surface);
+      font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      min-height: max(884px, 100dvh);
+      background:
+        radial-gradient(circle at 10% 4%, rgba(255, 210, 204, 0.38), transparent 230px),
+        radial-gradient(circle at 90% 12%, rgba(217, 243, 248, 0.48), transparent 260px),
+        radial-gradient(circle at 50% 96%, rgba(232, 241, 214, 0.38), transparent 260px),
+        linear-gradient(180deg, #fffafb 0%, #fff5f2 54%, #fbfdf8 100%);
+    }
+
+    button,
+    input,
+    textarea {
+      font: inherit;
+    }
+
+    button,
+    a,
+    label {
+      touch-action: manipulation;
+    }
+
+    .page-shell {
+      width: min(100vw, 430px);
+      min-height: max(884px, 100dvh);
+      margin: 0 auto;
+      position: relative;
+      padding-bottom: 150px;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 18px;
+      background: rgba(252, 248, 247, 0.82);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.76);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+    }
+
+    .icon-button,
+    .logo-orb,
+    .soft-card,
+    .upload-panel,
+    .result-panel,
+    .export-bar,
+    .bottom-nav {
+      border: 1px solid rgba(255, 255, 255, 0.78);
+      background:
+        radial-gradient(ellipse at 28% 14%, rgba(255, 255, 255, 0.82), rgba(255, 255, 255, 0) 38%),
+        linear-gradient(145deg, rgba(255, 255, 255, 0.9), rgba(255, 247, 245, 0.72));
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+    }
+
+    .icon-button {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      border-radius: 18px;
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    .title-wrap {
+      min-width: 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo-orb {
+      width: 42px;
+      height: 42px;
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+      padding: 3px;
+      border-radius: 999px;
+      background:
+        radial-gradient(circle at 34% 20%, rgba(255, 255, 255, 0.78), rgba(255, 255, 255, 0) 34%),
+        linear-gradient(145deg, rgba(255, 226, 222, 0.86), rgba(217, 243, 248, 0.58));
+    }
+
+    .logo-orb img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+      border-radius: inherit;
+      border: 2px solid rgba(255, 255, 255, 0.86);
+    }
+
+    h1,
+    h2,
+    h3,
+    p {
+      margin: 0;
+    }
+
+    .topbar h1 {
+      color: var(--primary);
+      font-size: 23px;
+      line-height: 1.08;
+      font-weight: 950;
+      letter-spacing: 0;
+    }
+
+    .topbar p {
+      margin-top: 3px;
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.2;
+      font-weight: 800;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    main {
+      padding: 18px 18px 0;
+      display: grid;
+      gap: 18px;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 96px 1fr;
+      gap: 14px;
+      align-items: center;
+      padding: 16px;
+      border-radius: 32px;
+    }
+
+    .mascot-stage {
+      width: 96px;
+      height: 96px;
+      display: grid;
+      place-items: center;
+      border-radius: 30px;
+      background:
+        radial-gradient(circle at 36% 22%, rgba(255, 255, 255, 0.84), rgba(255, 255, 255, 0) 31%),
+        linear-gradient(145deg, rgba(255, 224, 220, 0.78), rgba(217, 243, 248, 0.52));
+      box-shadow: 0 16px 30px rgba(135, 79, 76, 0.1), inset 5px 6px 12px rgba(255, 255, 255, 0.56), inset -5px -7px 12px rgba(135, 79, 76, 0.05);
+    }
+
+    .mascot-stage img {
+      width: 88px;
+      height: 88px;
+      object-fit: contain;
+      filter: drop-shadow(0 14px 16px rgba(135, 79, 76, 0.12));
+      animation: floatMascot 4.2s ease-in-out infinite;
+    }
+
+    @keyframes floatMascot {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-5px) rotate(1.2deg); }
+    }
+
+    .hero h2 {
+      font-size: 21px;
+      line-height: 1.24;
+      font-weight: 950;
+    }
+
+    .hero p {
+      margin-top: 8px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.55;
+      font-weight: 750;
+    }
+
+    .mini-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .metric {
+      min-height: 48px;
+      display: grid;
+      align-content: center;
+      gap: 3px;
+      padding: 8px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.58);
+      border: 1px solid rgba(255, 255, 255, 0.78);
+      box-shadow: inset 2px 3px 6px rgba(255, 255, 255, 0.56), inset -3px -4px 8px rgba(135, 79, 76, 0.028);
+    }
+
+    .metric strong {
+      color: var(--primary-deep);
+      font-size: 15px;
+      line-height: 1;
+      font-weight: 950;
+    }
+
+    .metric span {
+      color: var(--muted);
+      font-size: 10px;
+      font-weight: 850;
+    }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+      padding: 0 4px;
+    }
+
+    .section-title h2 {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      color: var(--primary);
+      font-size: 18px;
+      line-height: 1.2;
+      font-weight: 950;
+    }
+
+    .section-title p {
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 850;
+      white-space: nowrap;
+    }
+
+    .upload-panel,
+    .result-panel,
+    .soft-card {
+      border-radius: 32px;
+      padding: 16px;
+    }
+
+    .upload-grid {
+      display: grid;
+      gap: 12px;
+    }
+
+    .drop-zone {
+      position: relative;
+      min-height: 178px;
+      display: grid;
+      place-items: center;
+      padding: 14px;
+      overflow: hidden;
+      border-radius: 28px;
+      border: 1px dashed rgba(135, 79, 76, 0.2);
+      background:
+        radial-gradient(circle at 48% 24%, rgba(255, 255, 255, 0.82), transparent 36%),
+        linear-gradient(145deg, rgba(255, 224, 220, 0.52), rgba(217, 243, 248, 0.38));
+      box-shadow: inset 4px 5px 10px rgba(255, 255, 255, 0.6), inset -5px -7px 12px rgba(135, 79, 76, 0.04);
+    }
+
+    .drop-empty {
+      display: grid;
+      justify-items: center;
+      gap: 10px;
+      text-align: center;
+    }
+
+    .drop-empty .material-symbols-outlined {
+      width: 54px;
+      height: 54px;
+      display: grid;
+      place-items: center;
+      border-radius: 20px;
+      color: var(--primary);
+      background: rgba(255, 255, 255, 0.68);
+      box-shadow: 0 12px 22px rgba(135, 79, 76, 0.08), inset 3px 4px 8px rgba(255, 255, 255, 0.66), inset -4px -5px 9px rgba(135, 79, 76, 0.04);
+    }
+
+    .drop-empty strong {
+      font-size: 16px;
+      font-weight: 950;
+    }
+
+    .drop-empty span:last-child {
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .preview-image {
+      width: 100%;
+      max-height: 280px;
+      object-fit: contain;
+      display: none;
+      border-radius: 22px;
+      background: rgba(255, 255, 255, 0.72);
+      box-shadow: 0 12px 24px rgba(135, 79, 76, 0.08);
+    }
+
+    .drop-zone.has-file .drop-empty {
+      display: none;
+    }
+
+    .drop-zone.has-file .preview-image {
+      display: block;
+    }
+
+    .actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .soft-button {
+      min-height: 48px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      border: 0;
+      border-radius: 19px;
+      color: var(--primary);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 950;
+      background:
+        radial-gradient(ellipse at 30% 18%, rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0) 40%),
+        linear-gradient(145deg, rgba(255, 255, 255, 0.9), rgba(255, 242, 239, 0.7));
+      box-shadow: 0 12px 22px rgba(135, 79, 76, 0.08), inset 4px 5px 9px rgba(255, 255, 255, 0.58), inset -4px -5px 10px rgba(135, 79, 76, 0.045);
+      transition: transform 0.22s cubic-bezier(0.22, 1.12, 0.36, 1), opacity 0.22s ease;
+    }
+
+    .soft-button:active {
+      transform: scale(0.95);
+    }
+
+    .soft-button.primary {
+      color: var(--primary-deep);
+      background:
+        radial-gradient(ellipse at 30% 18%, rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0) 40%),
+        linear-gradient(145deg, #ffe3de 0%, #ffc2bb 54%, #efa5a0 100%);
+      box-shadow: 0 15px 28px rgba(135, 79, 76, 0.13), inset 4px 5px 10px rgba(255, 255, 255, 0.58), inset -5px -7px 12px rgba(135, 79, 76, 0.065);
+    }
+
+    .soft-button.secondary {
+      color: #24545e;
+      background:
+        radial-gradient(ellipse at 30% 18%, rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0) 40%),
+        linear-gradient(145deg, #ecfbfe 0%, #c9edf4 54%, #a9d9e3 100%);
+    }
+
+    .soft-button:disabled {
+      opacity: 0.54;
+    }
+
+    .progress-wrap {
+      display: grid;
+      gap: 8px;
+      padding: 12px;
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.54);
+      border: 1px solid rgba(255, 255, 255, 0.78);
+    }
+
+    .progress-head {
+      display: flex;
+      justify-content: space-between;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 900;
+    }
+
+    .progress-track {
+      height: 12px;
+      overflow: hidden;
+      border-radius: 999px;
+      background: rgba(135, 79, 76, 0.06);
+      box-shadow: inset 2px 3px 6px rgba(135, 79, 76, 0.04);
+    }
+
+    .progress-fill {
+      width: 18%;
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, var(--rose-strong), var(--sky), var(--mint));
+      transition: width 0.32s ease;
+    }
+
+    .result-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 12px;
+      padding: 5px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.56);
+      box-shadow: inset 3px 4px 8px rgba(135, 79, 76, 0.045), inset -4px -5px 10px rgba(255, 255, 255, 0.68);
+    }
+
+    .tab-button {
+      min-height: 36px;
+      border: 0;
+      border-radius: 999px;
+      color: var(--muted);
+      background: transparent;
+      font-size: 12px;
+      font-weight: 950;
+    }
+
+    .tab-button.active {
+      color: var(--primary-deep);
+      background:
+        radial-gradient(ellipse at 30% 18%, rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0) 40%),
+        linear-gradient(145deg, #ffe3de, #ffc8c2);
+      box-shadow: 0 9px 16px rgba(135, 79, 76, 0.08), inset 3px 4px 8px rgba(255, 255, 255, 0.56);
+    }
+
+    .view {
+      display: none;
+    }
+
+    .view.active {
+      display: block;
+    }
+
+    .paper-result {
+      padding: 16px;
+      border-radius: 26px;
+      background: var(--paper);
+      border: 1px solid rgba(255, 255, 255, 0.86);
+      box-shadow: 0 14px 26px rgba(135, 79, 76, 0.07), inset 3px 4px 8px rgba(255, 255, 255, 0.58), inset -4px -5px 9px rgba(135, 79, 76, 0.03);
+    }
+
+    .paper-head {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 10px;
+      align-items: start;
+      padding-bottom: 12px;
+      border-bottom: 1px dashed rgba(135, 79, 76, 0.16);
+    }
+
+    .paper-head h3 {
+      font-size: 18px;
+      line-height: 1.25;
+      font-weight: 950;
+    }
+
+    .paper-head p {
+      margin-top: 5px;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 850;
+    }
+
+    .confidence {
+      min-width: 62px;
+      padding: 7px 9px;
+      border-radius: 999px;
+      color: #24545e;
+      background: rgba(217, 243, 248, 0.7);
+      text-align: center;
+      font-size: 11px;
+      font-weight: 950;
+      box-shadow: inset 2px 3px 6px rgba(255, 255, 255, 0.58), 0 8px 16px rgba(53, 101, 114, 0.08);
+    }
+
+    .layout-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+      margin-top: 12px;
+    }
+
+    .layout-cell {
+      min-height: 56px;
+      padding: 9px 10px;
+      border-radius: 16px;
+      background: rgba(252, 248, 247, 0.76);
+      border: 1px solid rgba(255, 255, 255, 0.82);
+    }
+
+    .layout-cell span,
+    .field-table span {
+      display: block;
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.2;
+      font-weight: 850;
+    }
+
+    .layout-cell strong,
+    .field-table strong {
+      display: block;
+      margin-top: 6px;
+      color: var(--ink);
+      font-size: 12px;
+      line-height: 1.26;
+      font-weight: 950;
+      overflow-wrap: anywhere;
+    }
+
+    .receipt-lines {
+      display: grid;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .receipt-line {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 10px;
+      align-items: center;
+      padding: 10px 11px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.64);
+      border: 1px solid rgba(255, 255, 255, 0.82);
+    }
+
+    .receipt-line span {
+      font-size: 12px;
+      font-weight: 900;
+    }
+
+    .receipt-line strong {
+      color: var(--primary);
+      font-size: 13px;
+      font-weight: 950;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .layout-note {
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: 18px;
+      color: var(--primary);
+      background: rgba(255, 224, 220, 0.36);
+      border: 1px solid rgba(255, 255, 255, 0.82);
+      font-size: 12px;
+      line-height: 1.55;
+      font-weight: 820;
+    }
+
+    .ocr-text {
+      width: 100%;
+      min-height: 270px;
+      resize: vertical;
+      padding: 14px;
+      border: 0;
+      outline: 0;
+      border-radius: 22px;
+      color: var(--ink);
+      background: rgba(255, 255, 255, 0.72);
+      box-shadow: inset 4px 5px 10px rgba(135, 79, 76, 0.046), inset -4px -5px 10px rgba(255, 255, 255, 0.62);
+      font-size: 13px;
+      line-height: 1.7;
+      font-weight: 720;
+    }
+
+    .field-table {
+      display: grid;
+      gap: 9px;
+    }
+
+    .field-table li {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 12px;
+      align-items: center;
+      list-style: none;
+      padding: 10px 11px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.64);
+      border: 1px solid rgba(255, 255, 255, 0.82);
+    }
+
+    .field-table ul {
+      display: grid;
+      gap: 9px;
+      margin: 0;
+      padding: 0;
+    }
+
+    .export-bar {
+      position: fixed;
+      left: 50%;
+      bottom: 74px;
+      z-index: 42;
+      width: min(calc(100vw - 28px), 402px);
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 8px;
+      padding: 10px;
+      border-radius: 28px;
+      transform: translateX(-50%);
+    }
+
+    .export-bar .soft-button {
+      min-height: 44px;
+      border-radius: 17px;
+      font-size: 12px;
+    }
+
+    .bottom-nav {
+      position: fixed;
+      left: 50%;
+      bottom: 0;
+      z-index: 40;
+      width: min(100vw, 430px);
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      min-height: 82px;
+      padding: 9px 16px max(12px, env(safe-area-inset-bottom));
+      border-radius: 28px 28px 0 0;
+      transform: translateX(-50%);
+    }
+
+    .nav-item {
+      min-height: 58px;
+      display: grid;
+      place-items: center;
+      gap: 3px;
+      border-radius: 20px;
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 11px;
+      font-weight: 850;
+    }
+
+    .nav-item.is-active {
+      color: var(--primary);
+      background: rgba(255, 224, 220, 0.48);
+      box-shadow: inset 3px 4px 8px rgba(255, 255, 255, 0.56), inset -3px -4px 8px rgba(135, 79, 76, 0.035);
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 166px;
+      z-index: 60;
+      min-width: 190px;
+      padding: 12px 16px;
+      border-radius: 999px;
+      color: var(--primary-deep);
+      text-align: center;
+      font-size: 13px;
+      font-weight: 950;
+      background:
+        radial-gradient(ellipse at 30% 18%, rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0) 40%),
+        linear-gradient(145deg, #ffe3de, #ffc2bb);
+      box-shadow: 0 14px 28px rgba(135, 79, 76, 0.14);
+      transform: translate(-50%, 12px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    input[type="file"] {
+      position: absolute;
+      inline-size: 1px;
+      block-size: 1px;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    @media (max-width: 370px) {
+      main {
+        padding-left: 14px;
+        padding-right: 14px;
+      }
+
+      .hero {
+        grid-template-columns: 78px 1fr;
+      }
+
+      .mascot-stage {
+        width: 78px;
+        height: 78px;
+      }
+
+      .mascot-stage img {
+        width: 72px;
+        height: 72px;
+      }
+
+      .actions,
+      .export-bar {
+        grid-template-columns: 1fr;
+      }
+
+      .page-shell {
+        padding-bottom: 254px;
+      }
+    }
+
+    @media (min-width: 860px) {
+      .page-shell {
+        width: min(100vw, 960px);
+        padding-bottom: 40px;
+      }
+
+      main {
+        grid-template-columns: 0.92fr 1.08fr;
+        align-items: start;
+      }
+
+      .hero {
+        grid-column: 1 / -1;
+      }
+
+      .export-bar,
+      .bottom-nav {
+        display: none;
+      }
+    }
+
+    @media print {
+      body {
+        background: #fff !important;
+      }
+
+      .topbar,
+      .hero,
+      .upload-panel,
+      .result-tabs,
+      .export-bar,
+      .bottom-nav {
+        display: none !important;
+      }
+
+      .page-shell {
+        width: 100%;
+        min-height: auto;
+        padding: 0;
+      }
+
+      main {
+        display: block;
+        padding: 0;
+      }
+
+      .result-panel {
+        box-shadow: none;
+        border: 0;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+  <link href="../../assets/youzi-motion.css?v=20260707" rel="stylesheet" />
+  <link href="../../assets/youzi-layout-polish.css?v=20260707" rel="stylesheet" />
+  <link href="../../assets/youzi-qsoft-depth.css?v=20260708" rel="stylesheet" />
+</head>
+<body>
+  <div class="page-shell">
+    <header class="topbar">
+      <a class="icon-button" href="../_32/code.html" aria-label="返回资料详情">
+        <span class="material-symbols-outlined">arrow_back</span>
+      </a>
+      <div class="title-wrap">
+        <div class="logo-orb">
+          <img src="../../assets/yuzu-qbot-cutout.png" alt="小柚 AI 识别助手" />
+        </div>
+        <div>
+          <h1>AI 识别</h1>
+          <p>图片转文字 · 可导出</p>
+        </div>
+      </div>
+      <button class="icon-button" type="button" aria-label="识别记录">
+        <span class="material-symbols-outlined">history</span>
+      </button>
+    </header>
+
+    <main>
+      <section class="hero soft-card" aria-label="AI 识别概览">
+        <div class="mascot-stage">
+          <img src="../../assets/yuzu-qbot-cutout.png" alt="小柚正在识别图片" />
+        </div>
+        <div>
+          <h2>图片文字，一键整理</h2>
+          <p>可复制，也可导出。</p>
+          <div class="mini-metrics" aria-label="识别能力">
+            <div class="metric"><strong>96%</strong><span>版式相似</span></div>
+            <div class="metric"><strong>3类</strong><span>导出方式</span></div>
+            <div class="metric"><strong>AI</strong><span>待确认</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="upload-panel" aria-label="图片上传与识别">
+        <div class="section-title">
+          <h2><span class="material-symbols-outlined">add_photo_alternate</span>图片来源</h2>
+          <p id="fileName">未选择</p>
+        </div>
+
+        <div class="upload-grid">
+          <label class="drop-zone" id="dropZone" for="imageInput">
+            <span class="drop-empty">
+              <span class="material-symbols-outlined">image_search</span>
+              <strong>选择图片</strong>
+              <span>截图、照片、扫描件</span>
+            </span>
+            <img class="preview-image" id="previewImage" alt="待识别图片预览" />
+          </label>
+          <input id="imageInput" type="file" accept="image/*" />
+
+          <div class="actions">
+            <label class="soft-button secondary" for="imageInput">
+              <span class="material-symbols-outlined">upload_file</span>
+              导入图片
+            </label>
+            <button class="soft-button primary" id="recognizeButton" type="button">
+              <span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1;">auto_awesome</span>
+              开始识别
+            </button>
+          </div>
+
+          <div class="progress-wrap" aria-live="polite">
+            <div class="progress-head">
+              <span id="progressText">等待图片</span>
+              <span id="progressValue">18%</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" id="progressFill"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="result-panel" aria-label="识别结果">
+        <div class="section-title">
+          <h2><span class="material-symbols-outlined">fact_check</span>识别结果</h2>
+          <p id="resultStatus">示例版式</p>
+        </div>
+
+        <div class="result-tabs" role="tablist" aria-label="结果视图">
+          <button class="tab-button active" type="button" data-view="layout">版式</button>
+          <button class="tab-button" type="button" data-view="text">文字</button>
+          <button class="tab-button" type="button" data-view="fields">字段</button>
+        </div>
+
+        <div class="view active" id="layoutView">
+          <article class="paper-result" id="exportLayout">
+            <div class="paper-head">
+              <div>
+                <h3>电子发票 / 报表截图识别稿</h3>
+                <p>按原图结构保留标题、字段区、明细行和备注区</p>
+              </div>
+              <div class="confidence">96%</div>
+            </div>
+
+            <div class="layout-grid">
+              <div class="layout-cell">
+                <span>购买方 / 主体</span>
+                <strong>青禾科技有限公司</strong>
+              </div>
+              <div class="layout-cell">
+                <span>识别日期</span>
+                <strong>2026-07-08</strong>
+              </div>
+              <div class="layout-cell">
+                <span>发票号码</span>
+                <strong>2451200000007821</strong>
+              </div>
+              <div class="layout-cell">
+                <span>税额合计</span>
+                <strong>¥82.54</strong>
+              </div>
+            </div>
+
+            <div class="receipt-lines">
+              <div class="receipt-line">
+                <span>服务费 / 咨询服务</span>
+                <strong>¥450.00</strong>
+              </div>
+              <div class="receipt-line">
+                <span>税率 6% · 增值税</span>
+                <strong>¥27.00</strong>
+              </div>
+              <div class="receipt-line">
+                <span>价税合计</span>
+                <strong>¥477.00</strong>
+              </div>
+            </div>
+
+            <div class="layout-note">关键字段入库前复核。</div>
+          </article>
+        </div>
+
+        <div class="view" id="textView">
+          <textarea class="ocr-text" id="ocrText">电子发票 / 报表截图识别稿
+
+购买方 / 主体：青禾科技有限公司
+识别日期：2026-07-08
+发票号码：2451200000007821
+税额合计：¥82.54
+
+明细：
+1. 服务费 / 咨询服务：¥450.00
+2. 税率 6% · 增值税：¥27.00
+3. 价税合计：¥477.00
+
+复核提示：
+关键字段入库前复核。</textarea>
+        </div>
+
+        <div class="view" id="fieldsView">
+          <div class="field-table">
+            <ul>
+              <li><span>主体名称</span><strong>青禾科技有限公司</strong></li>
+              <li><span>发票号码</span><strong>2451200000007821</strong></li>
+              <li><span>不含税金额</span><strong>¥450.00</strong></li>
+              <li><span>税额</span><strong>¥27.00</strong></li>
+              <li><span>价税合计</span><strong>¥477.00</strong></li>
+              <li><span>复核状态</span><strong>关键字段待确认</strong></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div class="export-bar" aria-label="导出操作">
+      <button class="soft-button" id="copyButton" type="button">
+        <span class="material-symbols-outlined">content_copy</span>
+        复制
+      </button>
+      <button class="soft-button secondary" id="wordButton" type="button">
+        <span class="material-symbols-outlined">description</span>
+        Word
+      </button>
+      <button class="soft-button primary" id="pdfButton" type="button">
+        <span class="material-symbols-outlined">picture_as_pdf</span>
+        PDF
+      </button>
+    </div>
+
+    <nav class="bottom-nav" aria-label="底部导航">
+      <a class="nav-item" href="../ai_4/code.html">
+        <span class="material-symbols-outlined">home</span>
+        工作台
+      </a>
+      <a class="nav-item" href="../ai_4/code.html">
+        <span class="material-symbols-outlined">smart_toy</span>
+        助手
+      </a>
+      <a class="nav-item" href="../_46/code.html">
+        <span class="material-symbols-outlined">receipt_long</span>
+        发票
+      </a>
+      <a class="nav-item is-active" href="../_21/code.html">
+        <span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1;">document_scanner</span>
+        识别
+      </a>
+      <a class="nav-item" href="../_39/code.html">
+        <span class="material-symbols-outlined">person</span>
+        我的
+      </a>
+    </nav>
+
+    <div class="toast" id="toast" role="status" aria-live="polite">已复制</div>
+  </div>
+
+  <script src="../../assets/youzi-motion.js?v=20260707"></script>
+  <script>
+    const imageInput = document.getElementById("imageInput");
+    const previewImage = document.getElementById("previewImage");
+    const dropZone = document.getElementById("dropZone");
+    const fileName = document.getElementById("fileName");
+    const recognizeButton = document.getElementById("recognizeButton");
+    const progressText = document.getElementById("progressText");
+    const progressValue = document.getElementById("progressValue");
+    const progressFill = document.getElementById("progressFill");
+    const resultStatus = document.getElementById("resultStatus");
+    const ocrText = document.getElementById("ocrText");
+    const toast = document.getElementById("toast");
+
+    function showToast(text) {
+      toast.textContent = text;
+      toast.classList.add("show");
+      window.clearTimeout(showToast.timer);
+      showToast.timer = window.setTimeout(() => toast.classList.remove("show"), 1300);
+    }
+
+    function setProgress(value, text) {
+      progressFill.style.width = `${value}%`;
+      progressValue.textContent = `${value}%`;
+      progressText.textContent = text;
+    }
+
+    imageInput.addEventListener("change", () => {
+      const file = imageInput.files && imageInput.files[0];
+      if (!file) return;
+      fileName.textContent = file.name.length > 14 ? `${file.name.slice(0, 11)}...` : file.name;
+      const reader = new FileReader();
+      reader.onload = () => {
+        previewImage.src = reader.result;
+        dropZone.classList.add("has-file");
+        setProgress(28, "图片已载入");
+      };
+      reader.readAsDataURL(file);
+    });
+
+    recognizeButton.addEventListener("click", () => {
+      recognizeButton.disabled = true;
+      resultStatus.textContent = "识别中";
+      const steps = [
+        [42, "正在校正文档角度"],
+        [63, "正在识别文字块"],
+        [82, "正在还原排版"],
+        [96, "识别完成"]
+      ];
+      let index = 0;
+      setProgress(34, "开始识别");
+      const timer = window.setInterval(() => {
+        const step = steps[index];
+        setProgress(step[0], step[1]);
+        index += 1;
+        if (index >= steps.length) {
+          window.clearInterval(timer);
+          recognizeButton.disabled = false;
+          resultStatus.textContent = "版式复刻 96%";
+          showToast("识别完成");
+        }
+      }, 420);
+    });
+
+    document.querySelectorAll(".tab-button").forEach((button) => {
+      button.addEventListener("click", () => {
+        document.querySelectorAll(".tab-button").forEach((item) => item.classList.remove("active"));
+        document.querySelectorAll(".view").forEach((view) => view.classList.remove("active"));
+        button.classList.add("active");
+        document.getElementById(`${button.dataset.view}View`).classList.add("active");
+      });
+    });
+
+    document.getElementById("copyButton").addEventListener("click", async () => {
+      const text = ocrText.value;
+      try {
+        await navigator.clipboard.writeText(text);
+        showToast("文字已复制");
+      } catch {
+        ocrText.focus();
+        ocrText.select();
+        document.execCommand("copy");
+        showToast("文字已复制");
+      }
+    });
+
+    document.getElementById("wordButton").addEventListener("click", () => {
+      const html = `<!doctype html><html><head><meta charset="utf-8"><title>柚子OCR识别结果</title></head><body><pre style="font-family:'Microsoft YaHei',sans-serif;line-height:1.7;white-space:pre-wrap;">${ocrText.value.replace(/[&<>]/g, (s) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[s]))}</pre></body></html>`;
+      const blob = new Blob(["\ufeff", html], { type: "application/msword;charset=utf-8" });
+      const link = document.createElement("a");
+      link.href = URL.createObjectURL(blob);
+      link.download = "柚子OCR识别结果.doc";
+      link.click();
+      URL.revokeObjectURL(link.href);
+      showToast("Word 已导出");
+    });
+
+    document.getElementById("pdfButton").addEventListener("click", () => {
+      const win = window.open("", "_blank");
+      if (!win) {
+        showToast("请允许弹窗后导出 PDF");
+        return;
+      }
+      win.document.write(`<!doctype html><html><head><meta charset="utf-8"><title>柚子OCR识别结果</title><style>body{font-family:'Microsoft YaHei',sans-serif;margin:32px;color:#302421}.paper{border:1px solid #ead8d4;border-radius:18px;padding:24px}pre{white-space:pre-wrap;line-height:1.8;font-size:14px}</style></head><body><div class="paper"><h1>柚子 OCR 识别结果</h1><pre>${ocrText.value.replace(/[&<>]/g, (s) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[s]))}</pre></div></body></html>`);
+      win.document.close();
+      win.focus();
+      window.setTimeout(() => win.print(), 180);
+      showToast("选择保存为 PDF");
+    });
+  </script>
+  <script src="../../assets/youzi-h5-interactions.js?v=20260709a"></script>
+</body>
+</html>
+
+
+
+

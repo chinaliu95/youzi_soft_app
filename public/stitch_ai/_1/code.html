@@ -1,0 +1,324 @@
+﻿<!DOCTYPE html>
+
+<html lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>安全与隐私</title>
+<link href="data:," rel="icon" />
+<link href="../../assets/tailwind-all.generated.css?v=20260707-local" rel="stylesheet" />
+<link href="../../assets/material-symbols-local.css?v=20260707-local" rel="stylesheet" />
+<script>window.tailwind = window.tailwind || { config: {} };</script>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "primary-container": "#ffb7b2",
+                      "surface-container-low": "#f6f3f2",
+                      "on-secondary-fixed-variant": "#693c00",
+                      "error-container": "#ffdad6",
+                      "outline-variant": "#d7c2c0",
+                      "tertiary-fixed": "#d1e4ff",
+                      "primary": "#874f4c",
+                      "on-error-container": "#93000a",
+                      "primary-fixed-dim": "#fcb4b0",
+                      "surface-container": "#f0eded",
+                      "on-secondary-container": "#653900",
+                      "surface-dim": "#dcd9d9",
+                      "on-tertiary-fixed": "#001d36",
+                      "inverse-on-surface": "#f3f0ef",
+                      "surface": "#fcf9f8",
+                      "secondary-fixed": "#ffdcbe",
+                      "on-error": "#ffffff",
+                      "inverse-primary": "#fcb4b0",
+                      "primary-fixed": "#ffdad7",
+                      "on-primary": "#ffffff",
+                      "surface-container-lowest": "#ffffff",
+                      "surface-variant": "#e5e2e1",
+                      "on-primary-fixed-variant": "#6b3836",
+                      "secondary-container": "#ff9800",
+                      "tertiary-container": "#33a0fe",
+                      "on-secondary": "#ffffff",
+                      "secondary-fixed-dim": "#ffb870",
+                      "tertiary": "#0061a4",
+                      "on-background": "#1b1c1c",
+                      "outline": "#847372",
+                      "surface-container-high": "#eae7e7",
+                      "secondary": "#8b5000",
+                      "on-primary-container": "#7b4542",
+                      "on-tertiary-container": "#00355d",
+                      "on-surface-variant": "#524342",
+                      "error": "#ba1a1a",
+                      "on-tertiary": "#ffffff",
+                      "surface-bright": "#fcf9f8",
+                      "inverse-surface": "#303030",
+                      "on-secondary-fixed": "#2c1600",
+                      "surface-tint": "#874f4c",
+                      "background": "#fcf9f8",
+                      "on-tertiary-fixed-variant": "#00497d",
+                      "surface-container-highest": "#e5e2e1",
+                      "on-surface": "#1b1c1c",
+                      "tertiary-fixed-dim": "#9ecaff",
+                      "on-primary-fixed": "#360e0d"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "xl": "32px",
+                      "xs": "4px",
+                      "sm": "8px",
+                      "container-margin": "16px",
+                      "lg": "24px",
+                      "gutter": "12px",
+                      "unit": "4px",
+                      "md": "16px"
+              },
+              "fontFamily": {
+                      "body-sm": [
+                              "Noto Sans SC"
+                      ],
+                      "headline-lg": [
+                              "Noto Sans SC"
+                      ],
+                      "body-md": [
+                              "Noto Sans SC"
+                      ],
+                      "body-lg": [
+                              "Noto Sans SC"
+                      ],
+                      "label-lg": [
+                              "Noto Sans SC"
+                      ],
+                      "headline-sm": [
+                              "Noto Sans SC"
+                      ],
+                      "label-md": [
+                              "Noto Sans SC"
+                      ],
+                      "numeral-lg": [
+                              "Roboto"
+                      ],
+                      "headline-md": [
+                              "Noto Sans SC"
+                      ]
+              },
+              "fontSize": {
+                      "body-sm": [
+                              "12px",
+                              {
+                                      "lineHeight": "18px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "headline-lg": [
+                              "24px",
+                              {
+                                      "lineHeight": "32px",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "body-md": [
+                              "14px",
+                              {
+                                      "lineHeight": "20px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "body-lg": [
+                              "16px",
+                              {
+                                      "lineHeight": "24px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "label-lg": [
+                              "14px",
+                              {
+                                      "lineHeight": "20px",
+                                      "letterSpacing": "0.1px",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "headline-sm": [
+                              "16px",
+                              {
+                                      "lineHeight": "24px",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "label-md": [
+                              "12px",
+                              {
+                                      "lineHeight": "16px",
+                                      "letterSpacing": "0.5px",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "numeral-lg": [
+                              "22px",
+                              {
+                                      "lineHeight": "28px",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "headline-md": [
+                              "20px",
+                              {
+                                      "lineHeight": "28px",
+                                      "fontWeight": "700"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+      </script>
+<style>
+        .toggle-checkbox:checked {
+            right: 0;
+            border-color: #874f4c;
+        }
+        .toggle-checkbox:checked + .toggle-label {
+            background-color: #874f4c;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+    <link href="../../assets/youzi-motion.css?v=20260707" rel="stylesheet" />
+  <link href="../../assets/youzi-layout-polish.css?v=20260707" rel="stylesheet" />
+  <link href="../../assets/youzi-qsoft-depth.css?v=20260708" rel="stylesheet" />
+</head>
+<body class="bg-background text-on-background min-h-screen flex flex-col font-body-md">
+<!-- Top App Bar (Modified for sub-page) -->
+<header class="bg-surface border-b border-outline-variant flex items-center justify-between px-md w-full h-14 sticky top-0 z-50">
+<button class="text-on-surface-variant hover:bg-surface-container-low transition-colors duration-200 p-2 rounded-full">
+<span class="material-symbols-outlined" data-icon="arrow_back">arrow_back</span>
+</button>
+<h1 class="font-headline-md text-headline-md font-bold text-on-surface">安全与隐私</h1>
+<div class="w-10"></div> <!-- Spacer for centering -->
+</header>
+<!-- Main Content -->
+<main class="flex-1 overflow-y-auto pb-xl">
+<div class="max-w-3xl mx-auto px-container-margin py-lg space-y-lg">
+<!-- Security Section -->
+<section class="bg-surface rounded-xl border border-outline-variant overflow-hidden">
+<div class="px-md py-sm bg-surface-container-low border-b border-outline-variant">
+<h2 class="font-label-lg text-label-lg text-primary">账号安全</h2>
+</div>
+<div class="divide-y divide-outline-variant">
+<!-- Biometric Unlock -->
+<div class="flex items-center justify-between p-md hover:bg-surface-container-lowest transition-colors">
+<div class="flex items-center gap-md">
+<span class="material-symbols-outlined text-outline" data-icon="fingerprint">fingerprint</span>
+<div>
+<h3 class="font-body-lg text-body-lg text-on-surface">生物识别解锁</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">指纹或面容解锁</p>
+</div>
+</div>
+<div class="relative inline-block w-10 mr-2 align-middle select-none transition duration-200 ease-in">
+<input checked="" class="toggle-checkbox absolute block w-5 h-5 rounded-full bg-white border-4 appearance-none cursor-pointer border-outline-variant z-10 top-0 left-0 transition-transform duration-200 ease-in-out" id="biometric-toggle" name="toggle" type="checkbox"/>
+<label class="toggle-label block overflow-hidden h-5 rounded-full bg-surface-variant cursor-pointer transition-colors duration-200 ease-in-out" for="biometric-toggle"></label>
+</div>
+</div>
+<!-- Device Management -->
+<a class="flex items-center justify-between p-md hover:bg-surface-container-lowest transition-colors cursor-pointer group" href="#">
+<div class="flex items-center gap-md">
+<span class="material-symbols-outlined text-outline group-hover:text-primary transition-colors" data-icon="devices">devices</span>
+<div>
+<h3 class="font-body-lg text-body-lg text-on-surface">登录设备管理</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">管理已登录设备</p>
+</div>
+</div>
+<div class="flex items-center gap-xs">
+<span class="font-body-sm text-body-sm text-on-surface-variant">2台设备在线</span>
+<span class="material-symbols-outlined text-outline" data-icon="chevron_right">chevron_right</span>
+</div>
+</a>
+<!-- Password Modification (Added for realism) -->
+<a class="flex items-center justify-between p-md hover:bg-surface-container-lowest transition-colors cursor-pointer group" href="#">
+<div class="flex items-center gap-md">
+<span class="material-symbols-outlined text-outline group-hover:text-primary transition-colors" data-icon="password">password</span>
+<div>
+<h3 class="font-body-lg text-body-lg text-on-surface">修改登录密码</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">更新登录密码</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline" data-icon="chevron_right">chevron_right</span>
+</a>
+</div>
+</section>
+<!-- Privacy Section -->
+<section class="bg-surface rounded-xl border border-outline-variant overflow-hidden">
+<div class="px-md py-sm bg-surface-container-low border-b border-outline-variant">
+<h2 class="font-label-lg text-label-lg text-primary">隐私保护</h2>
+</div>
+<div class="divide-y divide-outline-variant">
+<!-- Data Encryption -->
+<a class="flex items-center justify-between p-md hover:bg-surface-container-lowest transition-colors cursor-pointer group" href="#">
+<div class="flex items-center gap-md">
+<span class="material-symbols-outlined text-outline group-hover:text-primary transition-colors" data-icon="enhanced_encryption">enhanced_encryption</span>
+<div>
+<h3 class="font-body-lg text-body-lg text-on-surface">资料加密说明</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">查看加密规则</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline" data-icon="chevron_right">chevron_right</span>
+</a>
+<!-- Privacy Authorization -->
+<a class="flex items-center justify-between p-md hover:bg-surface-container-lowest transition-colors cursor-pointer group" href="#">
+<div class="flex items-center gap-md">
+<span class="material-symbols-outlined text-outline group-hover:text-primary transition-colors" data-icon="shield_person">shield_person</span>
+<div>
+<h3 class="font-body-lg text-body-lg text-on-surface">隐私授权管理</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">相机、相册等权限</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline" data-icon="chevron_right">chevron_right</span>
+</a>
+</div>
+</section>
+<!-- System Section -->
+<section class="bg-surface rounded-xl border border-outline-variant overflow-hidden">
+<div class="px-md py-sm bg-surface-container-low border-b border-outline-variant">
+<h2 class="font-label-lg text-label-lg text-primary">系统与数据</h2>
+</div>
+<div class="divide-y divide-outline-variant">
+<!-- Clear Cache -->
+<button class="w-full flex items-center justify-between p-md hover:bg-surface-container-lowest transition-colors cursor-pointer group">
+<div class="flex items-center gap-md">
+<span class="material-symbols-outlined text-outline group-hover:text-primary transition-colors" data-icon="delete_sweep">delete_sweep</span>
+<div class="text-left">
+<h3 class="font-body-lg text-body-lg text-on-surface">清除缓存</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">清理临时文件</p>
+</div>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant">124 MB</span>
+</button>
+</div>
+</section>
+<!-- Danger Zone -->
+<section class="pt-md">
+<button class="w-full flex items-center justify-center gap-sm p-md bg-error-container text-on-error-container rounded-xl font-label-lg text-label-lg hover:bg-[#ffc2bc] transition-colors border border-[#ffb4ab]">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+                    注销账号
+                </button>
+<p class="text-center font-body-sm text-body-sm text-on-surface-variant mt-sm">注销后数据将删除。</p>
+</section>
+</div>
+</main>
+<!-- Suppressed Bottom Navigation for focused sub-page intent -->
+  <script src="../../assets/youzi-motion.js?v=20260707"></script>
+  <script src="../../assets/youzi-h5-interactions.js?v=20260709a"></script>
+</body></html>
+
+
+
+

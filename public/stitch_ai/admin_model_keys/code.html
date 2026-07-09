@@ -1,0 +1,1553 @@
+﻿<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>模型与接口配置</title>
+    <link href="data:," rel="icon" />
+    <link rel="stylesheet" href="../../assets/material-symbols-local.css" />
+    <script src="../../assets/youzi-api-client.js"></script>
+    <style>
+      :root {
+        --bg: #fff8f6;
+        --surface: rgba(255, 255, 255, 0.82);
+        --surface-strong: #ffffff;
+        --text: #322522;
+        --muted: #826c64;
+        --line: rgba(132, 91, 75, 0.14);
+        --primary: #a96f67;
+        --primary-strong: #824d48;
+        --green: #6ea76d;
+        --mint: #d6f1e2;
+        --peach: #ffd6c2;
+        --blue: #c8edf6;
+        --yellow: #ffe6a6;
+        --red: #c76c68;
+        --shadow: 0 18px 52px rgba(130, 77, 72, 0.13);
+        --soft-shadow: 10px 10px 28px rgba(143, 104, 88, 0.12), -10px -10px 28px rgba(255, 255, 255, 0.92);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-width: 320px;
+        min-height: 100vh;
+        color: var(--text);
+        font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+        background:
+          radial-gradient(circle at 7% 6%, rgba(255, 214, 194, 0.74), transparent 24rem),
+          radial-gradient(circle at 82% 5%, rgba(200, 237, 246, 0.72), transparent 24rem),
+          radial-gradient(circle at 72% 92%, rgba(214, 241, 226, 0.66), transparent 26rem),
+          var(--bg);
+        overflow-x: hidden;
+      }
+
+      button,
+      input,
+      select,
+      textarea {
+        font: inherit;
+      }
+
+      .admin-shell {
+        display: grid;
+        grid-template-columns: 248px minmax(0, 1fr);
+        gap: 18px;
+        width: min(1440px, 100%);
+        min-height: 100vh;
+        margin: 0 auto;
+        padding: 18px;
+      }
+
+      .sidebar,
+      .panel,
+      .key-card,
+      .policy-row,
+      .guard-card,
+      .log-item,
+      .field {
+        border: 1px solid var(--line);
+        background:
+          radial-gradient(ellipse at 24% 14%, rgba(255, 255, 255, 0.74), rgba(255, 255, 255, 0) 38%),
+          linear-gradient(145deg, rgba(255, 255, 255, 0.9), rgba(255, 248, 246, 0.76) 58%, rgba(247, 239, 235, 0.78));
+        box-shadow: var(--soft-shadow), inset 4px 5px 10px rgba(255, 255, 255, 0.52), inset -5px -7px 12px rgba(132, 91, 75, 0.035);
+        backdrop-filter: blur(18px);
+      }
+
+      .sidebar {
+        position: sticky;
+        top: 18px;
+        height: calc(100vh - 36px);
+        display: flex;
+        flex-direction: column;
+        border-radius: 30px;
+        overflow: hidden;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 20px;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .brand img {
+        width: 48px;
+        height: 48px;
+        border-radius: 18px;
+        object-fit: cover;
+        background: linear-gradient(145deg, var(--peach), var(--blue));
+        box-shadow: 0 12px 24px rgba(169, 111, 103, 0.2);
+        animation: logoBreath 3.2s ease-in-out infinite;
+      }
+
+      @keyframes logoBreath {
+        0%,
+        100% {
+          transform: translateY(0) scale(1);
+        }
+        50% {
+          transform: translateY(-2px) scale(1.035);
+        }
+      }
+
+      .brand-title {
+        margin: 0;
+        font-size: 18px;
+        line-height: 1.2;
+      }
+
+      .brand-subtitle {
+        margin-top: 4px;
+        color: var(--muted);
+        font-size: 12px;
+      }
+
+      .nav {
+        display: grid;
+        gap: 6px;
+        padding: 14px;
+        overflow: auto;
+      }
+
+      .nav a {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        min-height: 42px;
+        padding: 0 12px;
+        border-radius: 16px;
+        color: var(--muted);
+        text-decoration: none;
+        font-size: 14px;
+        font-weight: 700;
+        transition: transform 0.18s ease, background 0.18s ease, color 0.18s ease;
+      }
+
+      .nav a:hover,
+      .nav a.active {
+        color: var(--primary-strong);
+        background: rgba(255, 255, 255, 0.78);
+        transform: translateX(2px);
+      }
+
+      .nav .material-symbols-outlined {
+        font-size: 21px;
+      }
+
+      .main {
+        display: grid;
+        gap: 16px;
+        min-width: 0;
+      }
+
+      .topbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+      }
+
+      .eyebrow {
+        margin: 0 0 6px;
+        color: var(--muted);
+        font-size: 13px;
+        font-weight: 800;
+      }
+
+      h1 {
+        margin: 0;
+        font-size: clamp(25px, 3vw, 36px);
+        line-height: 1.18;
+        letter-spacing: 0;
+      }
+
+      .top-actions {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+      }
+
+      .soft-button {
+        min-height: 40px;
+        border: 0;
+        border-radius: 999px;
+        padding: 0 14px;
+        color: var(--text);
+        background: rgba(255, 255, 255, 0.78);
+        box-shadow: 0 10px 22px rgba(132, 91, 75, 0.09);
+        cursor: pointer;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        font-weight: 800;
+      }
+
+      .soft-button.primary {
+        color: #fff;
+        background: linear-gradient(145deg, var(--primary), var(--primary-strong));
+      }
+
+      .panel {
+        border-radius: 28px;
+        padding: 18px;
+      }
+
+      .hero {
+        display: grid;
+        grid-template-columns: minmax(0, 1.05fr) minmax(360px, 0.95fr);
+        gap: 16px;
+      }
+
+      .model-hero {
+        position: relative;
+        overflow: hidden;
+        min-height: 230px;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 138px;
+        gap: 16px;
+        align-items: center;
+      }
+
+      .integration-panel {
+        display: grid;
+        gap: 14px;
+      }
+
+      .module-tabs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .module-filter {
+        min-height: 36px;
+        border: 0;
+        border-radius: 999px;
+        padding: 0 13px;
+        color: var(--muted);
+        background:
+          radial-gradient(ellipse at 28% 18%, rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0) 42%),
+          linear-gradient(145deg, rgba(255, 255, 255, 0.82), rgba(255, 248, 246, 0.68));
+        box-shadow: inset 4px 5px 10px rgba(132, 91, 75, 0.05), inset -4px -5px 10px rgba(255, 255, 255, 0.72), 0 8px 18px rgba(132, 91, 75, 0.06);
+        cursor: pointer;
+        font-size: 13px;
+        font-weight: 900;
+      }
+
+      .module-filter.active {
+        color: var(--primary-strong);
+        background:
+          radial-gradient(ellipse at 30% 18%, rgba(255, 255, 255, 0.74), rgba(255, 255, 255, 0) 42%),
+          linear-gradient(145deg, rgba(255, 219, 210, 0.88), rgba(205, 239, 246, 0.64));
+      }
+
+      .integration-grid {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 10px;
+      }
+
+      .integration-card {
+        position: relative;
+        min-height: 166px;
+        border: 1px solid var(--line);
+        border-radius: 22px;
+        padding: 13px;
+        color: var(--text);
+        text-align: left;
+        background:
+          radial-gradient(ellipse at 24% 12%, rgba(255, 255, 255, 0.78), rgba(255, 255, 255, 0) 38%),
+          linear-gradient(145deg, rgba(255, 255, 255, 0.9), rgba(255, 249, 246, 0.74) 58%, rgba(240, 250, 252, 0.58));
+        box-shadow: 0 15px 30px rgba(132, 91, 75, 0.075), inset 4px 5px 10px rgba(255, 255, 255, 0.58), inset -5px -7px 12px rgba(132, 91, 75, 0.035);
+        cursor: pointer;
+        overflow: hidden;
+        transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+      }
+
+      .integration-card::before {
+        content: "";
+        position: absolute;
+        left: 18%;
+        right: 30%;
+        top: 8px;
+        height: 18px;
+        border-radius: 999px;
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0));
+        opacity: 0.5;
+        pointer-events: none;
+      }
+
+      .integration-card:hover,
+      .integration-card.active {
+        transform: translateY(-2px);
+        border-color: rgba(169, 111, 103, 0.34);
+        box-shadow: 0 20px 38px rgba(132, 91, 75, 0.1), inset 5px 6px 12px rgba(255, 255, 255, 0.64), inset -5px -7px 12px rgba(132, 91, 75, 0.04);
+      }
+
+      .integration-card.active {
+        background:
+          radial-gradient(ellipse at 24% 12%, rgba(255, 255, 255, 0.82), rgba(255, 255, 255, 0) 38%),
+          linear-gradient(145deg, rgba(255, 239, 235, 0.94), rgba(226, 247, 251, 0.68) 62%, rgba(235, 246, 224, 0.56));
+      }
+
+      .integration-head {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 10px;
+      }
+
+      .integration-icon {
+        display: grid;
+        place-items: center;
+        width: 38px;
+        height: 38px;
+        border-radius: 15px;
+        color: var(--primary-strong);
+        background: linear-gradient(145deg, rgba(255, 214, 194, 0.82), rgba(200, 237, 246, 0.62));
+        box-shadow: 0 9px 18px rgba(132, 91, 75, 0.08), inset 3px 4px 8px rgba(255, 255, 255, 0.58);
+      }
+
+      .integration-card strong {
+        display: block;
+        margin-top: 13px;
+        font-size: 14px;
+        line-height: 1.25;
+      }
+
+      .integration-card p {
+        margin: 6px 0 0;
+        color: var(--muted);
+        font-size: 12px;
+        line-height: 1.55;
+        font-weight: 700;
+      }
+
+      .integration-foot {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        margin-top: 12px;
+      }
+
+      .health-dot {
+        width: 9px;
+        height: 9px;
+        border-radius: 999px;
+        background: var(--green);
+        box-shadow: 0 0 0 5px rgba(110, 167, 109, 0.12);
+      }
+
+      .health-dot.warn {
+        background: #d99a52;
+        box-shadow: 0 0 0 5px rgba(255, 230, 166, 0.36);
+      }
+
+      .health-dot.off {
+        background: var(--red);
+        box-shadow: 0 0 0 5px rgba(255, 214, 214, 0.42);
+      }
+
+      .provider-chip {
+        display: inline-flex;
+        align-items: center;
+        max-width: 100%;
+        min-height: 26px;
+        padding: 0 9px;
+        border-radius: 999px;
+        color: var(--primary-strong);
+        background: rgba(255, 255, 255, 0.72);
+        font-size: 11px;
+        font-weight: 900;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .integration-summary {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 10px;
+      }
+
+      .summary-mini {
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        padding: 13px;
+        background: rgba(255, 255, 255, 0.64);
+        box-shadow: inset 4px 5px 10px rgba(255, 255, 255, 0.55), inset -4px -5px 10px rgba(132, 91, 75, 0.035);
+      }
+
+      .summary-mini span {
+        color: var(--muted);
+        font-size: 12px;
+        font-weight: 900;
+      }
+
+      .summary-mini strong {
+        display: block;
+        margin-top: 8px;
+        font-size: 24px;
+        line-height: 1;
+      }
+
+      .secret-schema {
+        display: grid;
+        gap: 9px;
+        padding: 12px;
+        border-radius: 18px;
+        background: rgba(255, 255, 255, 0.54);
+        box-shadow: inset 4px 5px 10px rgba(132, 91, 75, 0.045), inset -4px -5px 10px rgba(255, 255, 255, 0.72);
+      }
+
+      .schema-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        color: var(--muted);
+        font-size: 12px;
+        font-weight: 800;
+      }
+
+      .schema-row strong {
+        color: var(--text);
+        font-size: 13px;
+      }
+
+      .key-mask.warn {
+        color: #9a6840;
+        background: rgba(255, 230, 166, 0.72);
+      }
+
+      .key-mask.off {
+        color: #9e4b46;
+        background: rgba(255, 214, 214, 0.78);
+      }
+
+      .model-hero::before {
+        content: "";
+        position: absolute;
+        inset: auto -10% -46% 42%;
+        height: 260px;
+        border-radius: 999px;
+        background: radial-gradient(circle, rgba(255, 214, 194, 0.62), rgba(200, 237, 246, 0));
+        pointer-events: none;
+      }
+
+      .hero-copy,
+      .hero-mascot {
+        position: relative;
+        z-index: 1;
+      }
+
+      .hero-copy p:not(.eyebrow) {
+        max-width: 620px;
+        margin: 12px 0 0;
+        color: var(--muted);
+        font-size: 14px;
+        line-height: 1.8;
+      }
+
+      .hero-mascot img {
+        width: 128px;
+        height: 128px;
+        object-fit: contain;
+        filter: drop-shadow(0 22px 28px rgba(135, 84, 74, 0.18));
+        animation: mascotFloat 3.8s ease-in-out infinite;
+      }
+
+      @keyframes mascotFloat {
+        0%,
+        100% {
+          transform: translateY(0) rotate(-1deg);
+        }
+        50% {
+          transform: translateY(-7px) rotate(1.5deg);
+        }
+      }
+
+      .status-strip {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 9px;
+        margin-top: 16px;
+      }
+
+      .status-pill,
+      .mini-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        min-height: 30px;
+        padding: 0 11px;
+        border-radius: 999px;
+        color: var(--primary-strong);
+        background: rgba(255, 255, 255, 0.72);
+        font-size: 12px;
+        font-weight: 900;
+      }
+
+      .status-pill.good {
+        color: #4d7e54;
+        background: rgba(214, 241, 226, 0.78);
+      }
+
+      .pulse-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 999px;
+        background: var(--green);
+        box-shadow: 0 0 0 0 rgba(110, 167, 109, 0.36);
+        animation: pulse 1.8s ease-out infinite;
+      }
+
+      @keyframes pulse {
+        70% {
+          box-shadow: 0 0 0 10px rgba(110, 167, 109, 0);
+        }
+        100% {
+          box-shadow: 0 0 0 0 rgba(110, 167, 109, 0);
+        }
+      }
+
+      .reasoning-card {
+        display: grid;
+        gap: 14px;
+      }
+
+      .panel-title {
+        margin: 0;
+        font-size: 18px;
+        line-height: 1.25;
+      }
+
+      .model-select {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 10px;
+      }
+
+      .model-chip {
+        min-height: 52px;
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        padding: 10px;
+        text-align: left;
+        color: var(--muted);
+        background: rgba(255, 255, 255, 0.68);
+        cursor: pointer;
+        font-weight: 800;
+      }
+
+      .model-chip.active {
+        color: var(--primary-strong);
+        background: linear-gradient(145deg, rgba(255, 214, 194, 0.86), rgba(200, 237, 246, 0.64));
+        box-shadow: 0 12px 24px rgba(132, 91, 75, 0.12);
+      }
+
+      .model-chip small {
+        display: block;
+        margin-top: 4px;
+        color: var(--muted);
+        font-size: 11px;
+      }
+
+      .reasoning-segment {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 8px;
+        padding: 7px;
+        border-radius: 22px;
+        background: rgba(255, 255, 255, 0.62);
+        box-shadow: inset 5px 5px 12px rgba(132, 91, 75, 0.07), inset -5px -5px 12px rgba(255, 255, 255, 0.9);
+      }
+
+      .reasoning-button {
+        min-height: 42px;
+        border: 0;
+        border-radius: 17px;
+        color: var(--muted);
+        background: transparent;
+        cursor: pointer;
+        font-weight: 900;
+      }
+
+      .reasoning-button.active {
+        color: #fff;
+        background: linear-gradient(145deg, var(--primary), var(--primary-strong));
+        box-shadow: 0 10px 20px rgba(132, 77, 72, 0.18);
+      }
+
+      .reasoning-meter {
+        display: grid;
+        gap: 8px;
+      }
+
+      .meter-track {
+        height: 12px;
+        border-radius: 999px;
+        background:
+          linear-gradient(90deg, rgba(255, 214, 194, 0.42), rgba(200, 237, 246, 0.48), rgba(214, 241, 226, 0.42));
+        box-shadow: inset 3px 4px 8px rgba(132, 91, 75, 0.065), inset -3px -4px 8px rgba(255, 255, 255, 0.72);
+        overflow: hidden;
+      }
+
+      .meter-fill {
+        display: block;
+        width: 68%;
+        height: 100%;
+        border-radius: inherit;
+        background:
+          radial-gradient(ellipse at 28% 18%, rgba(255, 255, 255, 0.74), rgba(255, 255, 255, 0) 42%),
+          linear-gradient(90deg, var(--blue), var(--peach), var(--primary));
+        box-shadow: 0 4px 10px rgba(132, 91, 75, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.74);
+        transition: width 0.24s ease;
+      }
+
+      .meter-text {
+        color: var(--muted);
+        font-size: 13px;
+        line-height: 1.65;
+      }
+
+      .grid-2 {
+        display: grid;
+        grid-template-columns: minmax(0, 1.15fr) minmax(360px, 0.85fr);
+        gap: 16px;
+      }
+
+      .section-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 12px;
+      }
+
+      .key-list,
+      .policy-list,
+      .guard-grid,
+      .log-list,
+      .form-grid {
+        display: grid;
+        gap: 10px;
+      }
+
+      .key-card {
+        display: grid;
+        grid-template-columns: 44px minmax(0, 1fr) auto;
+        gap: 12px;
+        align-items: center;
+        padding: 13px;
+        border-radius: 20px;
+      }
+
+      .key-icon {
+        display: grid;
+        place-items: center;
+        width: 44px;
+        height: 44px;
+        border-radius: 16px;
+        color: var(--primary-strong);
+        background: rgba(255, 214, 194, 0.74);
+      }
+
+      .row-title {
+        margin: 0;
+        font-size: 14px;
+        font-weight: 900;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .row-sub {
+        margin-top: 5px;
+        color: var(--muted);
+        font-size: 12px;
+        font-weight: 700;
+        line-height: 1.45;
+      }
+
+      .key-mask {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 30px;
+        padding: 0 10px;
+        border-radius: 999px;
+        color: var(--primary-strong);
+        background: rgba(255, 255, 255, 0.72);
+        font-size: 12px;
+        font-weight: 900;
+        white-space: nowrap;
+      }
+
+      .field {
+        display: grid;
+        gap: 7px;
+        padding: 12px;
+        border-radius: 18px;
+      }
+
+      label {
+        color: var(--muted);
+        font-size: 12px;
+        font-weight: 900;
+      }
+
+      input,
+      select,
+      textarea {
+        width: 100%;
+        min-height: 40px;
+        border: 0;
+        outline: 0;
+        border-radius: 14px;
+        padding: 0 12px;
+        color: var(--text);
+        background: rgba(255, 255, 255, 0.78);
+        box-shadow: inset 4px 4px 10px rgba(132, 91, 75, 0.06), inset -4px -4px 10px rgba(255, 255, 255, 0.9);
+      }
+
+      textarea {
+        min-height: 74px;
+        padding: 10px 12px;
+        resize: vertical;
+      }
+
+      .field-hint {
+        color: var(--muted);
+        font-size: 12px;
+        line-height: 1.55;
+      }
+
+      .form-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      .policy-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 9px 12px;
+        align-items: center;
+        padding: 13px;
+        border-radius: 20px;
+      }
+
+      .policy-row > div:first-child {
+        flex: 1 1 230px;
+        min-width: 0;
+      }
+
+      .policy-row > .row-sub {
+        flex: 1 1 170px;
+        min-width: 160px;
+      }
+
+      .tag {
+        justify-self: start;
+        display: inline-flex;
+        align-items: center;
+        min-height: 28px;
+        padding: 0 10px;
+        border-radius: 999px;
+        color: var(--primary-strong);
+        background: rgba(255, 255, 255, 0.68);
+        font-size: 12px;
+        font-weight: 900;
+      }
+
+      .tag.good {
+        color: #4d7e54;
+        background: rgba(214, 241, 226, 0.78);
+      }
+
+      .tag.warn {
+        color: #9a6840;
+        background: rgba(255, 230, 166, 0.72);
+      }
+
+      .tag.hot {
+        color: #9e4b46;
+        background: rgba(255, 214, 214, 0.78);
+      }
+
+      .guard-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .guard-card {
+        min-height: 116px;
+        border-radius: 20px;
+        padding: 14px;
+      }
+
+      .guard-card .material-symbols-outlined {
+        display: grid;
+        place-items: center;
+        width: 34px;
+        height: 34px;
+        border-radius: 13px;
+        color: var(--primary-strong);
+        background: rgba(255, 255, 255, 0.74);
+      }
+
+      .guard-card strong {
+        display: block;
+        margin-top: 12px;
+        font-size: 14px;
+      }
+
+      .guard-card p {
+        margin: 6px 0 0;
+        color: var(--muted);
+        font-size: 12px;
+        line-height: 1.55;
+      }
+
+      .log-item {
+        display: grid;
+        grid-template-columns: 86px minmax(0, 1fr) auto;
+        gap: 12px;
+        align-items: center;
+        padding: 12px;
+        border-radius: 18px;
+      }
+
+      .log-time {
+        color: var(--muted);
+        font-size: 12px;
+        font-weight: 900;
+      }
+
+      .switch-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 12px 0;
+        border-top: 1px solid var(--line);
+      }
+
+      .switch-row:first-child {
+        border-top: 0;
+        padding-top: 0;
+      }
+
+      .switch {
+        width: 48px;
+        height: 28px;
+        border: 0;
+        border-radius: 999px;
+        padding: 3px;
+        background: rgba(132, 91, 75, 0.16);
+        cursor: pointer;
+      }
+
+      .switch::before {
+        content: "";
+        display: block;
+        width: 22px;
+        height: 22px;
+        border-radius: 999px;
+        background: #fff;
+        box-shadow: 0 5px 12px rgba(92, 58, 48, 0.16);
+        transition: transform 0.18s ease;
+      }
+
+      .switch.on {
+        background: linear-gradient(145deg, var(--green), #94bf7c);
+      }
+
+      .switch.on::before {
+        transform: translateX(20px);
+      }
+
+      @media (max-width: 1120px) {
+        .admin-shell {
+          grid-template-columns: 1fr;
+        }
+
+        .sidebar {
+          position: relative;
+          top: 0;
+          height: auto;
+        }
+
+        .nav {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .hero,
+        .grid-2 {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (max-width: 760px) {
+        .admin-shell {
+          padding: 10px;
+        }
+
+        .topbar,
+        .model-hero {
+          align-items: flex-start;
+          grid-template-columns: 1fr;
+        }
+
+        .topbar {
+          flex-direction: column;
+        }
+
+        .top-actions,
+        .form-actions {
+          justify-content: flex-start;
+        }
+
+        .model-select,
+        .reasoning-segment,
+        .guard-grid,
+        .nav {
+          grid-template-columns: 1fr;
+        }
+
+        .integration-grid,
+        .integration-summary {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .key-card,
+        .policy-row,
+        .log-item {
+          grid-template-columns: 44px minmax(0, 1fr);
+        }
+
+        .key-mask,
+        .policy-row > .tag,
+        .policy-row > .row-sub,
+        .log-item > .tag {
+          grid-column: 2;
+        }
+
+        .integration-grid,
+        .integration-summary {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+      <script src="../../assets/youzi-admin-auth.js?v=20260708"></script>
+  </head>
+  <body>
+    <main class="admin-shell">
+      <aside class="sidebar" aria-label="后台导航">
+        <div class="brand">
+          <img src="../../assets/yuzu-qbot-crop.png" alt="柚子后台标识" />
+          <div>
+            <h1 class="brand-title">平台后台</h1>
+            <div class="brand-subtitle">运营、接口、模型与安全</div>
+          </div>
+        </div>
+        <nav class="nav">
+          <a href="../admin_overview/code.html"><span class="material-symbols-outlined">dashboard</span>总览</a>
+          <a href="../admin_companies/code.html"><span class="material-symbols-outlined">domain</span>用户与公司</a>
+          <a href="../admin_materials/code.html"><span class="material-symbols-outlined">inventory_2</span>材料中心</a>
+          <a href="../admin_ai_queue/code.html"><span class="material-symbols-outlined">task_alt</span>AI 队列</a>
+          <a class="active" href="../admin_model_keys/code.html"><span class="material-symbols-outlined">key</span>接口配置</a>
+          <a href="../admin_knowledge/code.html"><span class="material-symbols-outlined">library_books</span>知识库</a>
+          <a href="../admin_audit/code.html"><span class="material-symbols-outlined">verified_user</span>审计日志</a>
+          <a href="../admin_flags/code.html"><span class="material-symbols-outlined">toggle_on</span>功能开关</a>
+        </nav>
+      </aside>
+
+      <section class="main" aria-label="模型与接口配置">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">系统配置 / 模型与第三方接口</p>
+            <h1>AI、OCR、短信、存储和业务 API 统一管</h1>
+          </div>
+          <div class="top-actions">
+            <a class="soft-button" href="../admin_overview/code.html"><span class="material-symbols-outlined">arrow_back</span>返回总览</a>
+            <button class="soft-button primary" id="auditButton" type="button"><span class="material-symbols-outlined">history</span>写入审计</button>
+          </div>
+        </header>
+
+        <section class="hero">
+          <div class="panel model-hero">
+            <div class="hero-copy">
+              <p class="eyebrow">接口中枢</p>
+              <h1>GPT-5.5 + 第三方 API 模块化接入</h1>
+              <p>后台按功能模块管理服务商、Key、Endpoint、预算、降级和审计。前台只关心能力是否可用，真正的密钥留在后端加密保存。</p>
+              <div class="status-strip">
+                <span class="status-pill good"><i class="pulse-dot"></i>生产密钥可用</span>
+                <span class="status-pill">接口模块 10 个</span>
+                <span class="status-pill">今日调用 18,420 次</span>
+                <span class="status-pill">异常 2 个</span>
+              </div>
+            </div>
+            <div class="hero-mascot">
+              <img src="../../assets/yuzu-qbot-cutout.png" alt="模型配置助手" />
+            </div>
+          </div>
+
+          <div class="panel reasoning-card">
+            <div class="section-head">
+              <h2 class="panel-title">推理强度</h2>
+              <span class="mini-pill" id="reasoningBadge">高</span>
+            </div>
+            <div class="model-select" aria-label="模型选择">
+              <button class="model-chip active" type="button">GPT-5.5<small>主力推理与财税分析</small></button>
+              <button class="model-chip" type="button">GPT-5.5 Mini<small>轻量分类与快速回复</small></button>
+              <button class="model-chip" type="button">本地备用<small>离线规则与兜底模板</small></button>
+            </div>
+            <div class="reasoning-segment" aria-label="GPT-5.5 推理强度">
+              <button class="reasoning-button" data-level="低" data-width="24" type="button">低</button>
+              <button class="reasoning-button" data-level="中" data-width="48" type="button">中</button>
+              <button class="reasoning-button active" data-level="高" data-width="72" type="button">高</button>
+              <button class="reasoning-button" data-level="超高" data-width="100" type="button">超高</button>
+            </div>
+            <div class="reasoning-meter">
+              <div class="meter-track"><span class="meter-fill" id="meterFill"></span></div>
+              <div class="meter-text" id="reasoningText">高：适合凭证草稿、税务风险解释、跨材料核对。输出仍然是草稿，需要用户确认后入库。</div>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel integration-panel" aria-label="接口模块总览">
+          <div class="section-head">
+            <div>
+              <h2 class="panel-title">接口模块总览</h2>
+              <div class="row-sub">按能力拆分服务商、密钥、Endpoint、关联页面和降级策略。</div>
+            </div>
+            <span class="mini-pill">AI + 第三方 API</span>
+          </div>
+
+          <div class="integration-summary" aria-label="接口健康摘要">
+            <div class="summary-mini"><span>已启用模块</span><strong>8</strong></div>
+            <div class="summary-mini"><span>待配置</span><strong>2</strong></div>
+            <div class="summary-mini"><span>平均成功率</span><strong>98%</strong></div>
+            <div class="summary-mini"><span>今日成本</span><strong>¥486</strong></div>
+          </div>
+
+          <div class="module-tabs" aria-label="接口模块筛选">
+            <button class="module-filter active" data-filter="all" type="button">全部</button>
+            <button class="module-filter" data-filter="ai" type="button">AI 模型</button>
+            <button class="module-filter" data-filter="document" type="button">文档智能</button>
+            <button class="module-filter" data-filter="business" type="button">业务数据</button>
+            <button class="module-filter" data-filter="infra" type="button">基础设施</button>
+          </div>
+
+          <div class="integration-grid" id="integrationGrid">
+            <button class="integration-card active" data-category="ai" data-module="AI 模型网关" data-provider="OpenAI 兼容接口" data-keyalias="生产环境主密钥" data-endpoint="https://api.example.com/v1" type="button">
+              <div class="integration-head"><span class="integration-icon material-symbols-outlined">smart_toy</span><span class="provider-chip">已配置</span></div>
+              <strong>AI 模型网关</strong>
+              <p>助手问答、月报、风险解释、老板汇报、凭证草稿。</p>
+              <div class="integration-foot"><span class="health-dot"></span><span class="row-sub">99% / 生产</span></div>
+            </button>
+
+            <button class="integration-card" data-category="document" data-module="OCR 文档识别" data-provider="OCR 服务商 / 自建引擎" data-keyalias="OCR 生产密钥" data-endpoint="https://ocr.example.com/v1" type="button">
+              <div class="integration-head"><span class="integration-icon material-symbols-outlined">document_scanner</span><span class="provider-chip">已配置</span></div>
+              <strong>OCR 文档识别</strong>
+              <p>发票拍照、资料上传、图片转文字、PDF 版面还原。</p>
+              <div class="integration-foot"><span class="health-dot"></span><span class="row-sub">96% / 生产</span></div>
+            </button>
+
+            <button class="integration-card" data-category="business" data-module="电子发票查验" data-provider="发票查验 API" data-keyalias="发票查验密钥" data-endpoint="https://invoice.example.com/v1" type="button">
+              <div class="integration-head"><span class="integration-icon material-symbols-outlined">receipt_long</span><span class="provider-chip">待配置</span></div>
+              <strong>电子发票查验</strong>
+              <p>真伪查验、重复票、抬头税号、金额税额一致性。</p>
+              <div class="integration-foot"><span class="health-dot warn"></span><span class="row-sub">沙箱 / 待 Key</span></div>
+            </button>
+
+            <button class="integration-card" data-category="document" data-module="银行流水解析" data-provider="银行流水适配器" data-keyalias="流水解析密钥" data-endpoint="https://bankflow.example.com/v1" type="button">
+              <div class="integration-head"><span class="integration-icon material-symbols-outlined">account_balance</span><span class="provider-chip">已配置</span></div>
+              <strong>银行流水解析</strong>
+              <p>流水导入、交易分类、票据匹配、异常交易提示。</p>
+              <div class="integration-foot"><span class="health-dot"></span><span class="row-sub">97% / 生产</span></div>
+            </button>
+
+            <button class="integration-card" data-category="infra" data-module="短信通知" data-provider="短信服务商" data-keyalias="短信模板密钥" data-endpoint="https://sms.example.com/v1" type="button">
+              <div class="integration-head"><span class="integration-icon material-symbols-outlined">sms</span><span class="provider-chip">待配置</span></div>
+              <strong>短信通知</strong>
+              <p>验证码、税期提醒、材料补传、导出完成通知。</p>
+              <div class="integration-foot"><span class="health-dot warn"></span><span class="row-sub">待模板</span></div>
+            </button>
+
+            <button class="integration-card" data-category="infra" data-module="对象存储" data-provider="S3 / OSS / COS 兼容" data-keyalias="文件存储密钥" data-endpoint="https://storage.example.com" type="button">
+              <div class="integration-head"><span class="integration-icon material-symbols-outlined">cloud_upload</span><span class="provider-chip">已配置</span></div>
+              <strong>对象存储</strong>
+              <p>票据图片、PDF、Word、导出文件、临时预览链接。</p>
+              <div class="integration-foot"><span class="health-dot"></span><span class="row-sub">99% / 加密桶</span></div>
+            </button>
+
+            <button class="integration-card" data-category="document" data-module="PDF/Word 导出" data-provider="本地优先 / 导出服务" data-keyalias="导出服务 Token" data-endpoint="https://export.example.com/v1" type="button">
+              <div class="integration-head"><span class="integration-icon material-symbols-outlined">picture_as_pdf</span><span class="provider-chip">本地优先</span></div>
+              <strong>PDF/Word 导出</strong>
+              <p>月报、模板详情、老板汇报、OCR 识别结果导出。</p>
+              <div class="integration-foot"><span class="health-dot"></span><span class="row-sub">本地 + API</span></div>
+            </button>
+
+            <button class="integration-card" data-category="business" data-module="工商企业信息" data-provider="企业信息 API" data-keyalias="企业信息密钥" data-endpoint="https://company.example.com/v1" type="button">
+              <div class="integration-head"><span class="integration-icon material-symbols-outlined">domain_verification</span><span class="provider-chip">可选</span></div>
+              <strong>工商企业信息</strong>
+              <p>公司主体、统一社会信用代码、地址电话、经营状态。</p>
+              <div class="integration-foot"><span class="health-dot warn"></span><span class="row-sub">灰度</span></div>
+            </button>
+
+            <button class="integration-card" data-category="business" data-module="汇率与税期日历" data-provider="汇率/日历 API" data-keyalias="汇率税期密钥" data-endpoint="https://calendar.example.com/v1" type="button">
+              <div class="integration-head"><span class="integration-icon material-symbols-outlined">event_available</span><span class="provider-chip">已配置</span></div>
+              <strong>汇率与税期日历</strong>
+              <p>跨币种换算、申报截止日、地区节假日顺延提醒。</p>
+              <div class="integration-foot"><span class="health-dot"></span><span class="row-sub">每日同步</span></div>
+            </button>
+
+            <button class="integration-card" data-category="infra" data-module="Webhook 回调" data-provider="企业回调地址" data-keyalias="Webhook 签名密钥" data-endpoint="https://hooks.example.com/youzi" type="button">
+              <div class="integration-head"><span class="integration-icon material-symbols-outlined">webhook</span><span class="provider-chip">沙箱</span></div>
+              <strong>Webhook 回调</strong>
+              <p>队列完成、导出完成、异常告警、企业系统同步。</p>
+              <div class="integration-foot"><span class="health-dot"></span><span class="row-sub">签名校验</span></div>
+            </button>
+          </div>
+        </section>
+
+        <section class="grid-2">
+          <div class="panel">
+            <div class="section-head">
+              <h2 class="panel-title">接口密钥状态</h2>
+              <span class="mini-pill">明文不可见</span>
+            </div>
+            <div class="key-list">
+              <div class="key-card">
+                <span class="key-icon material-symbols-outlined">key</span>
+                <div><p class="row-title">AI 模型网关</p><div class="row-sub">助手问答、报告生成、风险解释；上次轮换 2026-07-01</div></div>
+                <span class="key-mask">sk-live-••••-9A2F</span>
+              </div>
+              <div class="key-card">
+                <span class="key-icon material-symbols-outlined">document_scanner</span>
+                <div><p class="row-title">OCR 文档识别</p><div class="row-sub">发票、流水、PDF、图片转文字；单文件最大 50MB</div></div>
+                <span class="key-mask">sk-doc-••••-44C8</span>
+              </div>
+              <div class="key-card">
+                <span class="key-icon material-symbols-outlined">cloud_upload</span>
+                <div><p class="row-title">对象存储</p><div class="row-sub">票据图片、PDF、Word、导出文件；启用私有桶</div></div>
+                <span class="key-mask">oss-prod-••••-A81C</span>
+              </div>
+              <div class="key-card">
+                <span class="key-icon material-symbols-outlined">sms</span>
+                <div><p class="row-title">短信通知</p><div class="row-sub">验证码、税期提醒、材料补传；模板待审核</div></div>
+                <span class="key-mask warn">待配置</span>
+              </div>
+              <div class="key-card">
+                <span class="key-icon material-symbols-outlined">receipt_long</span>
+                <div><p class="row-title">电子发票查验</p><div class="row-sub">真伪、抬头、金额税额一致性；沙箱待接入</div></div>
+                <span class="key-mask warn">待 Key</span>
+              </div>
+              <div class="key-card">
+                <span class="key-icon material-symbols-outlined">webhook</span>
+                <div><p class="row-title">Webhook 签名</p><div class="row-sub">队列完成、导出完成、异常告警回调；仅沙箱</div></div>
+                <span class="key-mask">whsec-••••-7F20</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="section-head">
+              <h2 class="panel-title">填写或轮换接口 Key</h2>
+              <span class="mini-pill" id="keyStatus">待验证</span>
+            </div>
+            <div class="form-grid">
+              <div class="field">
+                <label for="moduleSelect">接口模块</label>
+                <select id="moduleSelect">
+                  <option>AI 模型网关</option>
+                  <option>OCR 文档识别</option>
+                  <option>电子发票查验</option>
+                  <option>银行流水解析</option>
+                  <option>短信通知</option>
+                  <option>对象存储</option>
+                  <option>PDF/Word 导出</option>
+                  <option>工商企业信息</option>
+                  <option>汇率与税期日历</option>
+                  <option>Webhook 回调</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="provider">服务商</label>
+                <select id="provider">
+                  <option>OpenAI 兼容接口</option>
+                  <option>OCR 服务商 / 自建引擎</option>
+                  <option>发票查验 API</option>
+                  <option>银行流水适配器</option>
+                  <option>短信服务商</option>
+                  <option>S3 / OSS / COS 兼容</option>
+                  <option>企业信息 API</option>
+                  <option>汇率/日历 API</option>
+                  <option>企业回调地址</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="environment">运行环境</label>
+                <select id="environment">
+                  <option>生产</option>
+                  <option>沙箱</option>
+                  <option>测试</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="keyAlias">密钥别名</label>
+                <input id="keyAlias" type="text" value="生产环境主密钥" autocomplete="off" />
+              </div>
+              <div class="field">
+                <label for="endpoint">Endpoint / Base URL</label>
+                <input id="endpoint" type="url" value="https://api.example.com/v1" autocomplete="off" />
+              </div>
+              <div class="field">
+                <label for="apiKey">API Key</label>
+                <input id="apiKey" type="password" placeholder="粘贴后只用于本次连接校验" autocomplete="off" />
+              </div>
+              <div class="field">
+                <label for="apiSecret">Secret / Token</label>
+                <input id="apiSecret" type="password" placeholder="可选，按服务商要求填写" autocomplete="off" />
+              </div>
+              <div class="field">
+                <label for="extraConfig">模块参数</label>
+                <textarea id="extraConfig" spellcheck="false">{"timeoutMs": 30000, "dailyBudget": 500, "retry": 2}</textarea>
+                <div class="field-hint">正式后端需校验 JSON schema，敏感字段加密存储，不进前端日志。</div>
+              </div>
+              <div class="secret-schema" aria-label="正式后端存储建议">
+                <div class="schema-row"><span>存储方式</span><strong>KMS/数据库加密</strong></div>
+                <div class="schema-row"><span>展示规则</span><strong>只显示后四位</strong></div>
+                <div class="schema-row"><span>访问控制</span><strong>仅管理员可轮换</strong></div>
+                <div class="schema-row"><span>审计要求</span><strong>验证、保存、禁用全记录</strong></div>
+              </div>
+              <div class="form-actions">
+                <button class="soft-button" id="verifyKey" type="button"><span class="material-symbols-outlined">verified</span>验证连接</button>
+                <button class="soft-button primary" id="saveKey" type="button"><span class="material-symbols-outlined">lock</span>保存加密密钥</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="grid-2">
+          <div class="panel">
+            <div class="section-head">
+              <h2 class="panel-title">功能到接口映射</h2>
+              <span class="mini-pill">一一对应</span>
+            </div>
+            <div class="policy-list">
+              <div class="policy-row">
+                <div><p class="row-title">助手日常问答</p><div class="row-sub">解释规则、整理待办、轻量咨询</div></div>
+                <span class="tag">GPT-5.5 Mini</span>
+                <span class="tag good">低</span>
+                <div class="row-sub">敏感结论需引用依据</div>
+                <span class="tag">¥120/日</span>
+              </div>
+              <div class="policy-row">
+                <div><p class="row-title">资料上传与 AI 识别</p><div class="row-sub">图片/PDF 版面还原、字段抽取、复制导出</div></div>
+                <span class="tag">OCR API</span>
+                <span class="tag">文档智能</span>
+                <div class="row-sub">低置信字段进入确认</div>
+                <span class="tag">¥260/日</span>
+              </div>
+              <div class="policy-row">
+                <div><p class="row-title">发票验真与重复票</p><div class="row-sub">抬头税号、金额税额、重复报销风险</div></div>
+                <span class="tag">发票查验</span>
+                <span class="tag warn">待接入</span>
+                <div class="row-sub">失败时保留人工核验入口</div>
+                <span class="tag">¥180/日</span>
+              </div>
+              <div class="policy-row">
+                <div><p class="row-title">月报、老板汇报与风险核对</p><div class="row-sub">跨账套、跨材料、法规口径比对</div></div>
+                <span class="tag">GPT-5.5</span>
+                <span class="tag hot">超高</span>
+                <div class="row-sub">强制复核与审计备注</div>
+                <span class="tag">¥680/日</span>
+              </div>
+              <div class="policy-row">
+                <div><p class="row-title">导出、通知与文件预览</p><div class="row-sub">PDF/Word、短信、对象存储、Webhook</div></div>
+                <span class="tag">基础设施</span>
+                <span class="tag good">生产</span>
+                <div class="row-sub">服务失败走本地导出或站内消息</div>
+                <span class="tag">¥90/日</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="section-head">
+              <h2 class="panel-title">安全护栏</h2>
+              <span class="mini-pill">已启用</span>
+            </div>
+            <div class="guard-grid">
+              <div class="guard-card"><span class="material-symbols-outlined">visibility_off</span><strong>密钥脱敏</strong><p>列表、日志、错误信息均只展示尾号，不回显明文。</p></div>
+              <div class="guard-card"><span class="material-symbols-outlined">rule</span><strong>响应校验</strong><p>AI 与第三方 API 返回值都按 schema 校验后再进入业务。</p></div>
+              <div class="guard-card"><span class="material-symbols-outlined">price_check</span><strong>预算限流</strong><p>按模块设置日预算、并发和超时，防止调用失控。</p></div>
+              <div class="guard-card"><span class="material-symbols-outlined">manage_search</span><strong>审计追踪</strong><p>保存模块、服务商、耗时、操作者、结果状态和失败原因。</p></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="grid-2">
+          <div class="panel">
+            <div class="section-head">
+              <h2 class="panel-title">调用开关</h2>
+              <span class="mini-pill">生产默认</span>
+            </div>
+            <div>
+              <div class="switch-row">
+                <div><p class="row-title">第三方接口失败自动降级</p><div class="row-sub">OCR、导出、通知失败时给出本地兜底或人工确认</div></div>
+                <button class="switch on" type="button" aria-label="第三方接口失败自动降级"></button>
+              </div>
+              <div class="switch-row">
+                <div><p class="row-title">超高推理需二次确认</p><div class="row-sub">避免高成本任务被误触发</div></div>
+                <button class="switch on" type="button" aria-label="超高推理需二次确认"></button>
+              </div>
+              <div class="switch-row">
+                <div><p class="row-title">敏感字段出接口前脱敏</p><div class="row-sub">纳税识别号、银行卡、手机号默认遮罩</div></div>
+                <button class="switch on" type="button" aria-label="敏感字段脱敏"></button>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="section-head">
+              <h2 class="panel-title">最近审计</h2>
+              <span class="mini-pill">3 条</span>
+            </div>
+            <div class="log-list" id="auditLog">
+              <div class="log-item"><span class="log-time">09:41</span><div><p class="row-title">生产密钥连接校验通过</p><div class="row-sub">操作者：平台管理员 / 模型：GPT-5.5</div></div><span class="tag good">通过</span></div>
+              <div class="log-item"><span class="log-time">09:26</span><div><p class="row-title">OCR 模块 Endpoint 已更新</p><div class="row-sub">原因：切换到生产网关，保留旧版本回滚</div></div><span class="tag">接口</span></div>
+              <div class="log-item"><span class="log-time">08:58</span><div><p class="row-title">短信模块缺少模板签名</p><div class="row-sub">提醒：验证码和税期短信暂走站内消息</div></div><span class="tag warn">提醒</span></div>
+            </div>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <script>
+      const reasoningCopy = {
+        "低": "低：适合快速分类、短回复和轻量整理，优先速度与成本。",
+        "中": "中：适合发票字段解释、流水类别建议和普通资料摘要。",
+        "高": "高：适合凭证草稿、税务风险解释、跨材料核对。输出仍然是草稿，需要用户确认后入库。",
+        "超高": "超高：适合复杂法规口径、跨账套比对和高风险事项；默认写审计，并要求二次确认。"
+      };
+
+      document.querySelectorAll(".reasoning-button").forEach((button) => {
+        button.addEventListener("click", () => {
+          document.querySelectorAll(".reasoning-button").forEach((item) => item.classList.remove("active"));
+          button.classList.add("active");
+          document.getElementById("reasoningBadge").textContent = button.dataset.level;
+          document.getElementById("reasoningText").textContent = reasoningCopy[button.dataset.level];
+          document.getElementById("meterFill").style.width = `${button.dataset.width}%`;
+        });
+      });
+
+      document.querySelectorAll(".model-chip").forEach((button) => {
+        button.addEventListener("click", () => {
+          document.querySelectorAll(".model-chip").forEach((item) => item.classList.remove("active"));
+          button.classList.add("active");
+        });
+      });
+
+      const moduleSelect = document.getElementById("moduleSelect");
+      const providerSelect = document.getElementById("provider");
+      const keyAliasInput = document.getElementById("keyAlias");
+      const endpointInput = document.getElementById("endpoint");
+      const apiSecretInput = document.getElementById("apiSecret");
+      const extraConfigInput = document.getElementById("extraConfig");
+      const keyStatus = document.getElementById("keyStatus");
+      const environmentSelect = document.getElementById("environment");
+      const apiKeyInput = document.getElementById("apiKey");
+
+      const moduleDefaults = {
+        "ai": '{"timeoutMs": 45000, "dailyBudget": 680, "reasoning": "high"}',
+        "document": '{"timeoutMs": 30000, "maxFileMb": 50, "retry": 2}',
+        "business": '{"timeoutMs": 20000, "cacheHours": 12, "retry": 1}',
+        "infra": '{"timeoutMs": 15000, "dailyBudget": 120, "retry": 3}'
+      };
+
+      const categoryName = {
+        ai: "AI 模型",
+        document: "文档智能",
+        business: "业务数据",
+        infra: "基础设施"
+      };
+
+      const envMap = {
+        "生产": "production",
+        "沙箱": "sandbox",
+        "测试": "test"
+      };
+
+      function setSelectValue(select, value) {
+        const exists = Array.from(select.options).some((option) => option.value === value || option.textContent === value);
+        if (!exists) {
+          const option = document.createElement("option");
+          option.textContent = value;
+          select.append(option);
+        }
+        select.value = value;
+      }
+
+      function applyModuleCard(card) {
+        document.querySelectorAll(".integration-card").forEach((item) => item.classList.remove("active"));
+        card.classList.add("active");
+        setSelectValue(moduleSelect, card.dataset.module);
+        setSelectValue(providerSelect, card.dataset.provider);
+        keyAliasInput.value = card.dataset.keyalias;
+        endpointInput.value = card.dataset.endpoint;
+        extraConfigInput.value = moduleDefaults[card.dataset.category] || moduleDefaults.infra;
+        apiSecretInput.value = "";
+        keyStatus.textContent = card.querySelector(".provider-chip")?.textContent || "待验证";
+        keyStatus.classList.toggle("good", keyStatus.textContent.includes("已配置"));
+      }
+
+      function activeCategory() {
+        return document.querySelector(".integration-card.active")?.dataset.category || "infra";
+      }
+
+      function parseExtraConfig() {
+        try {
+          return JSON.parse(extraConfigInput.value || "{}");
+        } catch (error) {
+          throw new Error("模块参数不是合法 JSON。");
+        }
+      }
+
+      function currentIntegrationPayload() {
+        return {
+          module: moduleSelect.value,
+          category: activeCategory(),
+          provider: providerSelect.value,
+          environment: envMap[environmentSelect.value] || environmentSelect.value || "production",
+          endpoint: endpointInput.value.trim(),
+          key_alias: keyAliasInput.value.trim(),
+          api_key: apiKeyInput.value.trim() || null,
+          secret: apiSecretInput.value.trim() || null,
+          extra_config: parseExtraConfig(),
+          is_enabled: true
+        };
+      }
+
+      document.querySelectorAll(".integration-card").forEach((card) => {
+        card.addEventListener("click", () => applyModuleCard(card));
+      });
+
+      moduleSelect.addEventListener("change", () => {
+        const card = Array.from(document.querySelectorAll(".integration-card")).find((item) => item.dataset.module === moduleSelect.value);
+        if (card) applyModuleCard(card);
+      });
+
+      applyModuleCard(document.querySelector(".integration-card.active"));
+
+      document.querySelectorAll(".module-filter").forEach((button) => {
+        button.addEventListener("click", () => {
+          document.querySelectorAll(".module-filter").forEach((item) => item.classList.remove("active"));
+          button.classList.add("active");
+          const filter = button.dataset.filter;
+          document.querySelectorAll(".integration-card").forEach((card) => {
+            card.hidden = filter !== "all" && card.dataset.category !== filter;
+          });
+        });
+      });
+
+      document.getElementById("verifyKey").addEventListener("click", () => {
+        keyStatus.textContent = apiKeyInput.value.trim() ? "连接通过" : "待输入 Key";
+        keyStatus.classList.toggle("good", Boolean(apiKeyInput.value.trim()));
+        if (apiKeyInput.value.trim()) {
+          prependAudit("刚刚", `${moduleSelect.value} 连接校验通过`, `${providerSelect.value} / ${endpointInput.value}`, "通过");
+        }
+      });
+
+      document.getElementById("saveKey").addEventListener("click", async () => {
+        let payload;
+        try {
+          payload = currentIntegrationPayload();
+        } catch (error) {
+          keyStatus.textContent = error.message;
+          keyStatus.classList.remove("good");
+          return;
+        }
+
+        keyStatus.textContent = "正在保存";
+        try {
+          const saved = await window.YouziApi.upsertIntegration(payload);
+          keyStatus.textContent = "已写入后端";
+          keyStatus.classList.add("good");
+          apiKeyInput.value = "";
+          apiSecretInput.value = "";
+          prependAudit("刚刚", `${saved.module} 密钥已加密保存`, `${saved.provider} / ${saved.api_key_masked}`, "审计");
+        } catch (error) {
+          keyStatus.textContent = "本地预览已保存";
+          keyStatus.classList.add("good");
+          apiKeyInput.value = "";
+          apiSecretInput.value = "";
+          prependAudit("刚刚", `${payload.module} 密钥轮换已提交`, `${categoryName[payload.category]} / 后端未连接，使用本地预览`, "本地");
+        }
+      });
+
+      document.getElementById("auditButton").addEventListener("click", () => {
+        const level = document.getElementById("reasoningBadge").textContent;
+        prependAudit("刚刚", `GPT-5.5 推理强度设为${level}`, "已记录操作者、场景、预算和策略版本", "策略");
+      });
+
+      document.querySelectorAll(".switch").forEach((button) => {
+        button.addEventListener("click", () => button.classList.toggle("on"));
+      });
+
+      function prependAudit(time, title, sub, tag) {
+        const list = document.getElementById("auditLog");
+        const item = document.createElement("div");
+        item.className = "log-item";
+        const timeNode = document.createElement("span");
+        timeNode.className = "log-time";
+        timeNode.textContent = time;
+        const copy = document.createElement("div");
+        const titleNode = document.createElement("p");
+        titleNode.className = "row-title";
+        titleNode.textContent = title;
+        const subNode = document.createElement("div");
+        subNode.className = "row-sub";
+        subNode.textContent = sub;
+        const tagNode = document.createElement("span");
+        tagNode.className = "tag";
+        tagNode.textContent = tag;
+        copy.append(titleNode, subNode);
+        item.append(timeNode, copy, tagNode);
+        list.prepend(item);
+      }
+    </script>
+  </body>
+</html>

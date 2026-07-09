@@ -1,0 +1,64 @@
+﻿<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AI 任务队列</title>
+    <link href="data:," rel="icon" />
+    <link rel="stylesheet" href="../../assets/material-symbols-local.css" />
+    <link rel="stylesheet" href="../../assets/youzi-admin.css" />
+      <script src="../../assets/youzi-admin-auth.js?v=20260708"></script>
+  </head>
+  <body>
+    <main class="admin-shell">
+      <aside class="sidebar" aria-label="后台导航">
+<div class="brand"><img src="../../assets/yuzu-qbot-crop.png" alt="后台标识" /><div><div class="brand-title">平台后台</div><div class="brand-subtitle">运营、接口、模型与安全</div></div></div>
+        <nav class="nav">
+          <a href="../admin_overview/code.html"><span class="material-symbols-outlined">dashboard</span>总览</a>
+          <a href="../admin_companies/code.html"><span class="material-symbols-outlined">domain</span>用户与公司</a>
+          <a href="../admin_materials/code.html"><span class="material-symbols-outlined">inventory_2</span>材料中心</a>
+          <a class="active" href="../admin_ai_queue/code.html"><span class="material-symbols-outlined">task_alt</span>AI 队列</a>
+<a href="../admin_model_keys/code.html"><span class="material-symbols-outlined">key</span>接口配置</a>
+          <a href="../admin_knowledge/code.html"><span class="material-symbols-outlined">library_books</span>知识库</a>
+          <a href="../admin_audit/code.html"><span class="material-symbols-outlined">verified_user</span>审计日志</a>
+          <a href="../admin_flags/code.html"><span class="material-symbols-outlined">toggle_on</span>功能开关</a>
+        </nav>
+      </aside>
+      <section class="main" aria-label="AI 任务队列">
+        <header class="topbar">
+          <div><p class="eyebrow">长任务、重试与人工复核</p><h1>AI 任务必须知道跑到哪、为什么失败、谁来确认</h1></div>
+          <div class="top-actions"><a class="soft-button" href="../admin_model_keys/code.html"><span class="material-symbols-outlined">key</span>模型策略</a><button class="soft-button primary" type="button"><span class="material-symbols-outlined">restart_alt</span>批量重试</button></div>
+        </header>
+        <section class="hero-grid">
+          <div class="panel hero-card">
+            <div class="hero-copy"><p class="eyebrow">队列健康</p><h1>当前压力 42%，失败集中在文件质量</h1><p>队列页面把 OCR、分类、匹配、凭证草稿、税务风险和报告生成统一排队。失败任务不能静默，需要明确下一步：重试、补材料或人工复核。</p><div class="status-strip"><span class="status-pill good"><i class="pulse-dot"></i>并发正常</span><span class="status-pill">运行中 21</span><span class="status-pill">失败 5</span></div></div>
+            <div class="hero-mascot"><img src="../../assets/yuzu-qbot-cutout.png" alt="AI 队列助手" /></div>
+          </div>
+          <div class="panel">
+            <div class="section-head"><h2 class="panel-title">模型消耗</h2><span class="mini-pill">今日</span></div>
+            <div class="soft-list">
+              <div><div class="row-title">GPT-5.5 高</div><div class="progress" style="margin-top:8px"><span style="width:58%"></span></div><div class="row-sub">凭证、月报、风险解释</div></div>
+              <div><div class="row-title">GPT-5.5 中</div><div class="progress" style="margin-top:8px"><span style="width:44%"></span></div><div class="row-sub">发票流水分类</div></div>
+              <div><div class="row-title">GPT-5.5 超高</div><div class="progress" style="margin-top:8px"><span style="width:18%"></span></div><div class="row-sub">复杂税务风险，需二次确认</div></div>
+            </div>
+          </div>
+        </section>
+        <section class="panel">
+          <div class="section-head"><h2 class="panel-title">任务列表</h2><div class="filter-strip"><span class="tag good">成功</span><span class="tag">运行中</span><span class="tag warn">需复核</span><span class="tag hot">失败</span></div></div>
+          <div class="table-card">
+            <div class="table-head" style="grid-template-columns:1fr .75fr .65fr .65fr .75fr .85fr"><span>任务</span><span>场景</span><span>强度</span><span>状态</span><span>耗时</span><span>动作</span></div>
+            <div class="table-row" style="grid-template-columns:1fr .75fr .65fr .65fr .75fr .85fr"><strong>JOB-2801 发票识别</strong><span>A 公司 10 月</span><span class="tag">中</span><span class="tag good">成功</span><span>48 秒</span><span>查看结果</span></div>
+            <div class="table-row" style="grid-template-columns:1fr .75fr .65fr .65fr .75fr .85fr"><strong>JOB-2802 流水匹配</strong><span>C 公司 10 月</span><span class="tag">中</span><span class="tag warn">需复核</span><span>2 分 10 秒</span><span>打开复核</span></div>
+            <div class="table-row" style="grid-template-columns:1fr .75fr .65fr .65fr .75fr .85fr"><strong>JOB-2803 凭证草稿</strong><span>B 公司 10 月</span><span class="tag warn">高</span><span class="tag">运行中</span><span>排队 1 分</span><span>查看日志</span></div>
+            <div class="table-row" style="grid-template-columns:1fr .75fr .65fr .65fr .75fr .85fr"><strong>JOB-2804 PDF 解析</strong><span>合同附件</span><span class="tag">低</span><span class="tag hot">失败</span><span>12 秒</span><span>补材料</span></div>
+          </div>
+        </section>
+        <section class="grid-3">
+          <div class="mini-card"><span class="card-icon material-symbols-outlined">schema</span><strong>输出校验</strong><p>所有模型输出先过 schema，不直接写入业务表。</p></div>
+          <div class="mini-card"><span class="card-icon material-symbols-outlined">published_with_changes</span><strong>幂等重试</strong><p>失败重试使用同一业务键，避免重复入库。</p></div>
+          <div class="mini-card"><span class="card-icon material-symbols-outlined">person_alert</span><strong>复核路径</strong><p>低置信或高风险任务必须回到用户确认。</p></div>
+        </section>
+      </section>
+    </main>
+  </body>
+</html>

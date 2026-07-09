@@ -1,0 +1,91 @@
+# 柚子整改进度记录
+
+## 2026-07-07
+- 收到新目标：所有页面整改，补动态 logo，产品设计参与，加入企业会计协助板块，并规划 AI/OCR/PDF 等处理方式。
+- 已读取并采用相关技能：CPA 产品经理、CPA 移动产品设计、CPA AI 财税工作流、CPA 全团队协作、CPA 工程协调、前端 UI 工程。
+- 初步扫描发现大量页面仍有外链资源和英文品牌残留。
+- 创建项目计划文件：`task_plan.md`、`findings.md`、`progress.md`。
+- 新增共享动效资源：`public/assets/youzi-motion.css`、`public/assets/youzi-motion.js`。
+- 批量将共享动效资源接入 31 个 Stitch 页面。
+- 第一次批量注入时 PowerShell `-replace` 字符串拼接被解析为多参数，未写入；已改为预先构造替换字符串后成功执行。
+- 新增产品蓝图：`docs/youzi-product-blueprint.md`，包含个人助理、企业会计协助和 AI 处理方式矩阵。
+- 浏览器验证 `_39`、`ai_4`、`_44` 的共享动效接入情况。
+- 批量清理源码品牌残留：`Pomelo/pomelo/POMELO` 已无匹配。
+- 将 `_39`、`_9`、`_51` 的主要小柚/头像图替换成本地资产。
+- 在 `ai_4` 首页新增“企业会计协助”卡片，并通过浏览器确认四个动作入口存在。
+- 修复 `ai_4` 新增入口按钮依赖未生成 Tailwind class 的问题，改为专用 CSS；截图保存在 `output/playwright/ai_4-enterprise-card-fixed.png`。
+- 生成透明小柚 PNG：`public/assets/yuzu-qbot-cutout.png`、`public/assets/yuzu-qbot-blink-cutout.png`。
+- 将 7 个页面的小柚图片引用切换为透明主体图。
+- 新增平台架构草案：`docs/youzi-platform-architecture.md`。
+- 新增数据库模型草案：`docs/youzi-data-model.md`。
+- 浏览器验证 `_9` 添加支出/收入页使用透明小柚素材，截图保存在 `output/playwright/_9-yuzu-cutout.png`。
+- 新增顶级版 PRD：`docs/youzi-top-prd.md`。
+- 新增移动端页面 IA：`docs/youzi-mobile-ia.md`。
+- 新增平台后台 IA：`docs/youzi-admin-ia.md`。
+- 新增设计系统规格：`docs/youzi-design-system-spec.md`。
+- 新增 API 契约草案：`docs/youzi-api-contracts.md`。
+- 新增 AI 工作流契约：`docs/youzi-ai-workflow-contracts.md`。
+- 新增路线图与 QA 验收标准：`docs/youzi-roadmap-qa.md`。
+- 重构 `public/stitch_ai/ai_4/code.html`：补企业/个人模式、公司账套上下文、企业会计六入口、材料处理流水线和新版底部导航。
+- 修复 `ai_4` 直接页面 favicon 404，浏览器 console 验收为 0 error / 0 warning。
+- 浏览器验证 `ai_4` 小柚 hover 气泡可触发，截图保存在 `output/playwright/ai_4-mobile-pet-hover.png`。
+- 浏览器验证 `index.html#ai_4` 已加载新稿，截图保存在 `output/playwright/ai_4-index-product-foundation.png`。
+- 确认品牌露出策略：业务页面标题不反复使用“柚子XX”，只在预览壳、登录、启动、我的、关于等位置保留品牌。
+- 批量降低业务页品牌噪音，将页面标题改为助手、发票、消息中心、月报、工具等功能名。
+- 将示例公司名从“柚子科技/大柚子科技”等替换为“青禾科技”，避免品牌名和客户公司混淆。
+- 产品上决定加入轻量小憩小游戏，但不进入核心工作流；已在 `docs` 中记录呼吸泡泡、揉揉小柚、软糖消消乐三项。
+- 在 `public/stitch_ai/_51/code.html` 工具页新增“小憩一下”分区，并把底部导航改为工作台/助手/材料/工具/我的。
+- 浏览器验证预览壳品牌降噪，截图保存在 `output/playwright/index-brand-noise-reduced.png`。
+- 浏览器验证工具页小憩分区，截图保存在 `output/playwright/_51-relax-section.png`；该页仍有旧 Tailwind CDN warning，后续本地化时处理。
+- 新增羊式层叠三消复刻玩法页：`public/stitch_ai/sheep_stack/code.html`，命名为“叠叠消挑战”。
+- `叠叠消挑战` 已实现 66 张层叠牌、遮挡判定、底部 7 槽、三张同图消除、槽满失败、撤回、洗牌、提示、重开和下一关。
+- 将工具页 `_51` 的小憩第三项改为“叠叠消挑战”入口，并接入 `../sheep_stack/code.html`。
+- 将“叠叠消挑战”加入 `index.html` 预览目录和 `pages.json`。
+- 浏览器验证 `sheep_stack` 直接页 console 为 0 error / 0 warning，截图保存在 `output/playwright/sheep-stack-final-mobile.png`。
+- 浏览器验证 `index.html#sheep_stack` 可在预览壳中加载，截图保存在 `output/playwright/sheep-stack-index-preview.png`。
+- 压力小测连续点击可用牌可触发“槽位满啦”失败弹窗，证明失败边界可用。
+- 新增全局排版护栏：`public/assets/youzi-layout-polish.css`，并注入全部 `public/stitch_ai/*/code.html` 页面，统一处理文字换行、固定底栏、卡片最小宽度、焦点态和移动端溢出。
+- 对核心页面做移动端排版优化：`ai_4`、`_46`、`_58`、`_43`、`_51`、`sheep_stack`，重点解决拥挤、底部遮挡、趋势数值、小游戏层级和搜索按钮挤压。
+- 已清理 `public/stitch_ai` 下远程 `lh3.googleusercontent.com/aida-public` 图片引用；资料详情的文档预览改为本地 HTML 报表骨架。
+- 用户指出 `_32` 资料详情不符合软糯 3D Q 萌态；已将 `public/stitch_ai/_32/code.html` 从旧 Material 绿重写为本地软糯版，包含小柚资料助手、柔和文档预览、AI 提取字段、关联任务、底部操作和底部导航。
+- 已将“页面不一致即重做为软糯 3D Q 萌态”写入 `docs/youzi-design-system-spec.md`。
+- 浏览器验证核心 8 页：`ai_4`、`_46`、`_26`、`_58`、`_43`、`_51`、`sheep_stack`、`_32` 在 390px 宽度下均无横向溢出；`_32` 为 0 error / 0 warning / 0 CDN。
+- 批量清理旧硬绿主色：将 `#006e1c/#4caf50` 等旧 Material 绿替换为小柚蜜桃/棕红体系，命中 `_1`、`_11`、`_14`、`_2`、`_20`、`_21`、`_22`、`_37`、`_38`、`_48`、`_52`、`_54`、`_59`。
+- 在共享动效层新增旧页标题小柚自动锚点：缺少小柚图标的旧页会给可见主标题补一个动态小头像，不增加“柚子”文字。
+- 浏览器抽查 `_21`、`_20`、`_38`、`_59`：无横向溢出，旧绿主色未再出现；`_21` 标题小柚锚点可见。
+- 生成全站本地 Tailwind 样式：`public/assets/tailwind-all.generated.css`，并将 32 个 `public/stitch_ai/*/code.html` 全部接入。
+- 本地化 Three.js：新增 `public/assets/three-r128.min.js`，移除 Stitch 页中的 Tailwind CDN、Google Fonts、Cloudflare/Ajax Three 外链。
+- 为所有仍包含 `tailwind.config = ...` 的旧 Stitch 页补 `window.tailwind` 兼容层，避免移除 CDN 后出现运行时错误。
+- 重写 `_44` 登录页，删除坏掉的 Stitch shader/Three 嵌套脚本，改成本地小柚、柔光波纹、中文登录表单的软糯版本。
+- 补强 `_20` 任务中心：标题小柚锚点独立动效、筛选标签改为可横滑胶囊，避免文字挤压。
+- 清理可见英文 UI：`_11`、`_14`、`_15`、`_24`、`_27`、`_51`、`_56` 的英文标题/导航/模式/按钮已中文化；剩余英文扫描命中均为文件名、容量、税号或任务编号等业务数据值。
+- 最终顺序验收 32 页：无外部网络请求、无页面 JS 错误、无 console error/warning、无整体横向滚动、均有小柚视觉锚点；截图统一输出为 `output/playwright/all-pages-*.png`。
+
+## 2026-07-08
+- 用户指出游戏排版不行，其他页面还不够完美；本轮先审视缺口，再做重点整改。
+- 重写 `public/stitch_ai/sheep_stack/code.html` 的游戏布局：从“说明页 + 牌堆”改为“关卡头 + 本关目标 + HUD + 牌堆主舞台 + 槽位操作台”。
+- 叠叠消挑战新增/补强内容：本关目标、剩余牌、步数、得分、槽位压力条、可点牌数量、道具图标化、胜负弹窗小柚形象。
+- 游戏小屏适配：390px 保持底部操作台可见；360/320px 低高度场景取消吸底遮挡，避免槽位操作台盖住牌堆。
+- 游戏交互验证通过：点牌、提示、撤回、洗牌均能更新状态，无 console error / page error。
+- 根据全页缩略图审查，`_22` 免责声明上半屏过空且内容缺失；已重写为完整合规说明页，补 AI 参考、人工复核、资料安全三块内容和明确操作按钮。
+- 再次全量验收 32 页：无外部网络请求、无页面 JS 错误、无 console error/warning、无整体横向滚动。
+- 新增平台后台可点击页面：`public/stitch_ai/admin_overview/code.html`，包含运营总览、系统健康、AI 队列、公司健康、后台模块和异常时间线。
+- 新增模型 Key 配置页：`public/stitch_ai/admin_model_keys/code.html`，包含 Key 脱敏列表、新增/轮换 Key、GPT-5.5 模型选择、低/中/高/超高推理强度、场景策略、预算、安全护栏、调用开关和审计日志。
+- 将后台页面接入 `index.html` 预览壳，新增“平台后台”分页；`admin_*` 页面自动切换为桌面预览框。
+- 更新 `pages.json`，补 `adminPages`：后台总览、模型 Key 配置。
+- 补充 `docs/youzi-admin-ia.md`、`docs/youzi-api-contracts.md`、`docs/youzi-data-model.md` 的模型与密钥、模型策略、调用日志、API Key 安全存储和调用审计范围。
+- 浏览器验证后台两页和预览壳后台入口：无外部网络请求、无 console error/warning、无页面 JS 错误、无整体横向滚动；模型 Key 页“超高”切换、连接验证、保存后清空输入和新增审计记录均通过。
+- 按用户要求重启本地预览服务，`http://127.0.0.1:4177/index.html` 返回 200。
+- 新增后台共享样式 `public/assets/youzi-admin.css`，统一后台侧栏、卡片、指标、表格行、状态标签、筛选条和开关。
+- 新增 6 个平台后台子页：`admin_companies` 用户与公司、`admin_materials` 材料中心、`admin_ai_queue` AI 任务队列、`admin_knowledge` 知识库、`admin_audit` 审计日志、`admin_flags` 功能开关。
+- 更新 `index.html` 与 `pages.json`，平台后台分页现在包含 8 个页面：后台总览、用户与公司、材料中心、AI 任务队列、模型 Key 配置、知识库、审计日志、功能开关。
+- 修正 `admin_overview` 与 `admin_model_keys` 侧栏占位链接，总览模块卡片也接入真实后台页面。
+- 浏览器验收 8 个后台页面：直开无外部网络请求、无 console error/warning、无页面 JS 错误、无整体横向滚动；预览壳 `#admin_flags` 正确使用桌面框。
+- 根据用户反馈补后台账号密码登录：新增 `public/stitch_ai/admin_login/code.html`，账号与密码输入齐全，密码不保存，登录态使用本次会话 `sessionStorage`。
+- 新增后台门禁脚本 `public/assets/youzi-admin-auth.js`，未登录访问 `admin_*` 页面会跳转到后台登录页；登录后返回原后台页面。
+- 新增移动端全局软糯 3D 质感层 `public/assets/youzi-qsoft-depth.css`，补卡片内高光、拟态投影、果冻图标框、气泡呼吸、图表/表格柔化、输入框拟态和底部导航柔化。
+- 已将 `youzi-qsoft-depth.css` 注入全部非后台 Stitch 页面，覆盖用户点名的月报、财务规划、记账、账单、资料、任务、工具、叠叠消、个税、模板、老板汇报、风险、安全、助手、发票、拍照、消息和计算器等页面。
+- 定点修复 `_43` 月报 AI 气泡，加入 `qsoft-speech-bubble` 呼吸类。
+- 定点修复 `_39` 个人工具箱错误 AI/柚子图：移除不对的 Three.js 小球容器，替换为本地透明小柚 `yuzu-qbot-cutout.png`，并停用 WebGL 背景避免浏览器性能 warning。
+- 浏览器验收后台登录：未登录访问后台总览会跳转登录页；输入账号和至少 6 位密码后进入后台总览；无 console error/warning。
+- 浏览器验收用户点名 23 个移动页：均已加载 `youzi-qsoft-depth.css`，无外部网络请求、无页面 JS 错误、无整体横向滚动；`_39` 复测无 console warning/error。

@@ -1,0 +1,733 @@
+﻿<!DOCTYPE html>
+
+<html class="light" lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>月度财务报告</title>
+<link href="data:," rel="icon" />
+<link href="../../assets/tailwind-all.generated.css?v=20260707-local" rel="stylesheet" />
+<link href="../../assets/tailwind-_43.generated.css?v=20260707-local" rel="stylesheet"/>
+<link href="../../assets/material-symbols-local.css?v=20260707-local" rel="stylesheet"/>
+<style>
+        :root {
+            --soft-shadow-white: -10px -10px 24px rgba(255, 255, 255, 0.95);
+            --soft-shadow-color: 12px 12px 28px rgba(135, 79, 76, 0.08);
+            --squishy-press: scale(0.96);
+            --squircle-radius: 2.5rem;
+        }
+
+        body {
+            background-color: #fcf8f7;
+            overflow-x: hidden;
+            -webkit-tap-highlight-color: transparent;
+            font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans SC", system-ui, sans-serif;
+        }
+
+        .neumorphic-card {
+            background: #ffffff;
+            box-shadow: var(--soft-shadow-white), var(--soft-shadow-color);
+            border-radius: var(--squircle-radius);
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+
+        .neumorphic-inset {
+            background: #f7f3f2;
+            box-shadow: inset 8px 8px 16px rgba(135, 79, 76, 0.05), 
+                        inset -8px -8px 16px rgba(255, 255, 255, 0.9);
+            border-radius: 2rem;
+        }
+
+        .squishy-button {
+            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.3s ease;
+        }
+        .squishy-button:active {
+            transform: var(--squishy-press);
+        }
+
+        .macaron-gradient-1 {
+            background: linear-gradient(180deg, rgba(255, 183, 178, 0.8) 0%, rgba(255, 183, 178, 0.2) 100%);
+        }
+        .macaron-gradient-2 {
+            background: linear-gradient(180deg, rgba(183, 231, 247, 0.8) 0%, rgba(183, 231, 247, 0.2) 100%);
+        }
+
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 2px solid rgba(255, 255, 255, 0.8);
+        }
+
+        .floating-anim {
+            animation: floating 4s ease-in-out infinite;
+        }
+
+        @keyframes floating {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .bouncy-hover {
+            transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+        .bouncy-hover:hover {
+            transform: scale(1.05);
+        }
+
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+
+        .report-soft-bg {
+            position: fixed;
+            inset: 0;
+            z-index: -10;
+            pointer-events: none;
+            background:
+                radial-gradient(circle at 20% 8%, rgba(255, 218, 215, 0.52), transparent 32%),
+                radial-gradient(circle at 90% 38%, rgba(183, 231, 247, 0.32), transparent 30%),
+                linear-gradient(180deg, #fffaf7 0%, #fcf8f7 54%, #f7f1ee 100%);
+            animation: reportAurora 10s ease-in-out infinite;
+            overflow: hidden;
+        }
+
+        .report-soft-bg::before,
+        .report-soft-bg::after {
+            content: "";
+            position: absolute;
+            border-radius: 9999px;
+            transform-style: preserve-3d;
+            pointer-events: none;
+        }
+
+        .report-soft-bg::before {
+            width: 180px;
+            height: 180px;
+            left: -54px;
+            top: 118px;
+            background: radial-gradient(circle at 34% 30%, rgba(255, 255, 255, 0.92), rgba(255, 183, 178, 0.28) 44%, rgba(255, 183, 178, 0) 70%);
+            filter: blur(2px);
+            opacity: 0.78;
+            animation: floatCoinCluster 8s ease-in-out infinite;
+        }
+
+        .report-soft-bg::after {
+            width: 150px;
+            height: 150px;
+            right: -44px;
+            top: 310px;
+            background: radial-gradient(circle at 36% 32%, rgba(255, 255, 255, 0.88), rgba(183, 231, 247, 0.34) 46%, rgba(183, 231, 247, 0) 72%);
+            filter: blur(1px);
+            opacity: 0.72;
+            animation: floatCoinCluster 9s ease-in-out -2.2s infinite reverse;
+        }
+
+        .monthly-scene {
+            perspective: 960px;
+            transform-style: preserve-3d;
+        }
+
+        .report-hero-card,
+        .report-chart-card,
+        .report-health-card {
+            position: relative;
+            overflow: hidden;
+            transform-style: preserve-3d;
+        }
+
+        .report-hero-card::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            background:
+                linear-gradient(118deg, rgba(255, 255, 255, 0) 18%, rgba(255, 255, 255, 0.72) 42%, rgba(255, 255, 255, 0) 62%),
+                radial-gradient(circle at 82% 18%, rgba(183, 231, 247, 0.34), transparent 30%);
+            opacity: 0.62;
+            transform: translateX(-42%) skewX(-10deg);
+            animation: glassSweep 6.4s ease-in-out infinite;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .report-hero-card::after {
+            content: "";
+            position: absolute;
+            right: 12px;
+            bottom: 14px;
+            width: 64px;
+            height: 64px;
+            border-radius: 9999px;
+            background:
+                radial-gradient(circle at 34% 28%, #ffffff 0 12%, #f8dcc5 13% 34%, #dba46f 35% 58%, rgba(135, 79, 76, 0.18) 59% 62%, rgba(255, 255, 255, 0) 64%),
+                linear-gradient(145deg, rgba(255, 255, 255, 0.7), rgba(255, 183, 178, 0.18));
+            box-shadow:
+                inset -8px -10px 16px rgba(135, 79, 76, 0.12),
+                inset 8px 8px 16px rgba(255, 255, 255, 0.82),
+                0 18px 30px rgba(135, 79, 76, 0.14);
+            opacity: 0.38;
+            transform: translateZ(28px) rotateX(58deg) rotateZ(-12deg);
+            animation: coinWobble 5.8s ease-in-out infinite;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .report-hero-card > * {
+            position: relative;
+            z-index: 1;
+        }
+
+        .monthly-balance {
+            position: relative;
+            z-index: 1;
+            text-shadow: 0 12px 22px rgba(135, 79, 76, 0.12);
+        }
+
+        .report-metric-grid {
+            position: relative;
+            z-index: 1;
+        }
+
+        .report-bot-shell {
+            position: relative;
+            transform-style: preserve-3d;
+        }
+
+        .report-bot-shell::before,
+        .report-bot-shell::after {
+            content: "";
+            position: absolute;
+            inset: 10px;
+            border-radius: 9999px;
+            border: 1px solid rgba(255, 183, 178, 0.38);
+            transform: rotateX(68deg) rotateZ(0deg);
+            animation: orbitRing 5.2s linear infinite;
+            pointer-events: none;
+        }
+
+        .report-bot-shell::after {
+            inset: 3px;
+            border-color: rgba(183, 231, 247, 0.42);
+            animation-duration: 7s;
+            animation-direction: reverse;
+        }
+
+        .glass-panel {
+            transform-style: preserve-3d;
+            box-shadow: 0 18px 36px rgba(135, 79, 76, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.86);
+        }
+
+        .glass-panel::before {
+            content: "";
+            position: absolute;
+            inset: 2px;
+            border-radius: inherit;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.56), rgba(255, 255, 255, 0) 42%);
+            pointer-events: none;
+        }
+
+        .chart-stage {
+            position: relative;
+            overflow: hidden;
+            padding-top: 44px !important;
+            transform-style: preserve-3d;
+            background:
+                radial-gradient(ellipse at 50% 100%, rgba(183, 231, 247, 0.2), transparent 58%),
+                #f7f3f2;
+        }
+
+        .chart-stage::before {
+            content: "";
+            position: absolute;
+            left: 18px;
+            right: 18px;
+            bottom: 18px;
+            height: 26px;
+            border-radius: 9999px;
+            background: radial-gradient(ellipse, rgba(135, 79, 76, 0.12), rgba(135, 79, 76, 0));
+            filter: blur(4px);
+            pointer-events: none;
+        }
+
+        .chart-stage > div {
+            position: relative;
+            transform: translateZ(22px);
+            transform-origin: 50% 100%;
+            box-shadow:
+                inset -5px -7px 10px rgba(135, 79, 76, 0.1),
+                inset 5px 5px 10px rgba(255, 255, 255, 0.78),
+                0 12px 16px rgba(135, 79, 76, 0.1);
+            animation: barBreath 3.6s ease-in-out infinite;
+        }
+
+        .chart-stage > div::before {
+            content: attr(data-value);
+            position: absolute;
+            left: 50%;
+            top: -28px;
+            min-width: 38px;
+            padding: 3px 6px;
+            border-radius: 9999px;
+            background: rgba(255, 255, 255, 0.78);
+            border: 1px solid rgba(255, 255, 255, 0.88);
+            box-shadow: 0 8px 14px rgba(135, 79, 76, 0.08);
+            color: #745945;
+            font-size: 10px;
+            font-weight: 800;
+            line-height: 1;
+            text-align: center;
+            white-space: nowrap;
+            transform: translateX(-50%) translateZ(34px);
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        .chart-stage > div:nth-child(2n) {
+            animation-delay: -0.7s;
+        }
+
+        .chart-stage > div:nth-child(2n)::before {
+            color: #356572;
+        }
+
+        .chart-stage > div::after {
+            content: "";
+            position: absolute;
+            left: 18%;
+            top: 7px;
+            width: 42%;
+            height: 18px;
+            border-radius: 9999px;
+            background: rgba(255, 255, 255, 0.58);
+            filter: blur(1px);
+        }
+
+        .report-health-card {
+            animation: cardFloat 6s ease-in-out infinite;
+        }
+
+        .report-health-card:nth-child(2) {
+            animation-delay: -1.6s;
+        }
+
+        @media (max-width: 360px) {
+            .chart-stage {
+                padding-left: 16px !important;
+                padding-right: 16px !important;
+            }
+
+            .chart-stage > div::before {
+                min-width: 32px;
+                padding: 3px 4px;
+                font-size: 9px;
+            }
+        }
+
+        @keyframes reportAurora {
+            0%, 100% { filter: saturate(1) brightness(1); }
+            50% { filter: saturate(1.08) brightness(1.025); }
+        }
+
+        @keyframes floatCoinCluster {
+            0%, 100% { transform: translate3d(0, 0, 0) rotateZ(-4deg) scale(1); }
+            50% { transform: translate3d(14px, -18px, 26px) rotateZ(8deg) scale(1.05); }
+        }
+
+        @keyframes glassSweep {
+            0%, 28% { transform: translateX(-62%) skewX(-10deg); opacity: 0; }
+            45% { opacity: 0.7; }
+            68%, 100% { transform: translateX(62%) skewX(-10deg); opacity: 0; }
+        }
+
+        @keyframes coinWobble {
+            0%, 100% { transform: translateZ(28px) rotateX(58deg) rotateZ(-12deg) translateY(0); }
+            50% { transform: translateZ(38px) rotateX(54deg) rotateZ(8deg) translateY(-8px); }
+        }
+
+        @keyframes orbitRing {
+            to { transform: rotateX(68deg) rotateZ(360deg); }
+        }
+
+        @keyframes barBreath {
+            0%, 100% { transform: translateZ(22px) scaleY(1); }
+            50% { transform: translateZ(30px) scaleY(1.035); }
+        }
+
+        @keyframes cardFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-4px); }
+        }
+
+        .yuzu-avatar-img,
+        .yuzu-report-bot {
+            object-fit: cover;
+            border-radius: 9999px;
+        }
+
+        .yuzu-report-bot {
+            filter: drop-shadow(0 18px 22px rgba(135, 79, 76, 0.16));
+        }
+
+        .monthly-report-content {
+            padding-bottom: 180px;
+        }
+
+        .monthly-fab {
+            bottom: 118px;
+        }
+
+        .monthly-bottom-nav {
+            min-height: 112px;
+            left: 50%;
+            max-width: 430px;
+            transform: translateX(-50%);
+        }
+
+        .monthly-balance {
+            font-size: clamp(2.5rem, 12vw, 3rem);
+            line-height: 1.05;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .chart-summary-row {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 0.75rem;
+            margin: -0.35rem 0 1.25rem;
+        }
+
+        .chart-summary-pill {
+            min-height: 54px;
+            padding: 0.72rem 0.82rem;
+            border-radius: 1.4rem;
+            background: rgba(255, 255, 255, 0.62);
+            border: 1px solid rgba(255, 255, 255, 0.84);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.88);
+        }
+
+        .chart-summary-pill span,
+        .chart-summary-pill strong {
+            display: block;
+            line-height: 1.1;
+        }
+
+        .chart-summary-pill span {
+            color: rgba(82, 67, 66, 0.64);
+            font-size: 0.68rem;
+            font-weight: 900;
+        }
+
+        .chart-summary-pill strong {
+            margin-top: 0.35rem;
+            font-size: 1.02rem;
+            font-weight: 950;
+        }
+
+        @media (max-width: 767px) {
+            .monthly-fab {
+                display: none !important;
+            }
+        }
+
+        @media (max-width: 390px) {
+            .monthly-report-content {
+                padding-left: 18px !important;
+                padding-right: 18px !important;
+            }
+
+            .report-hero-card,
+            .report-chart-card {
+                padding: 1.4rem !important;
+            }
+
+            .report-metric-grid {
+                gap: 1rem !important;
+            }
+
+            .chart-stage {
+                height: 11.5rem !important;
+                padding-left: 1rem !important;
+                padding-right: 1rem !important;
+            }
+
+            .chart-stage > div {
+                width: 1rem !important;
+            }
+        }
+
+        @media (max-height: 760px) {
+            .monthly-report-content {
+                padding-bottom: 164px;
+            }
+
+            .monthly-bottom-nav {
+                min-height: 96px;
+                padding-top: 10px !important;
+                padding-bottom: 22px !important;
+                border-top-left-radius: 2rem !important;
+                border-top-right-radius: 2rem !important;
+            }
+        }
+
+        @media (max-height: 620px) {
+            .monthly-report-content {
+                padding-top: 0.75rem !important;
+            }
+
+            .monthly-report-content > :not([hidden]) ~ :not([hidden]) {
+                margin-top: 1.25rem !important;
+            }
+
+            .monthly-report-content section:first-of-type {
+                padding: 1.5rem !important;
+            }
+
+            .monthly-balance {
+                font-size: clamp(2.25rem, 11vw, 2.75rem);
+            }
+
+            .monthly-bottom-nav {
+                min-height: 88px;
+                padding-bottom: 18px !important;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: .01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: .01ms !important;
+            }
+        }
+    </style>
+<script>window.tailwind = window.tailwind || { config: {} };</script>
+<script id="tailwind-config" type="application/json">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "primary": "#874f4c",
+                    "primary-container": "#ffb7b2",
+                    "secondary": "#356572",
+                    "secondary-container": "#b7e7f7",
+                    "tertiary": "#745945",
+                    "tertiary-container": "#e6c2aa",
+                    "surface": "#fcf8f7",
+                    "on-surface": "#1c1b1b",
+                    "on-surface-variant": "#524342",
+                    "background": "#fcf8f7",
+                    "outline-variant": "#d7c2c0",
+                    "on-primary": "#ffffff",
+                    "on-secondary": "#ffffff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "1rem",
+                    "lg": "2.5rem",
+                    "xl": "3rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "container-padding": "24px",
+                    "md": "16px",
+                    "lg": "24px",
+                    "xl": "40px"
+            },
+            "fontFamily": {
+                    "headline": ["Plus Jakarta Sans"],
+                    "body": ["Quicksand"]
+            }
+          },
+        },
+      }
+    </script>
+  <link href="../../assets/youzi-motion.css?v=20260707" rel="stylesheet" />
+  <link href="../../assets/youzi-layout-polish.css?v=20260707" rel="stylesheet" />
+  <link href="../../assets/youzi-qsoft-depth.css?v=20260708" rel="stylesheet" />
+</head>
+<body class="min-h-screen">
+<div class="report-soft-bg" aria-hidden="true"></div>
+<!-- Top App Bar -->
+<nav class="sticky top-0 z-50 backdrop-blur-xl bg-surface/85 flex justify-between items-center w-full px-container-padding h-20">
+<div class="flex items-center gap-4">
+<div class="w-11 h-11 rounded-full overflow-hidden border-2 border-primary-container/50 shadow-inner bg-white p-0.5 bouncy-hover cursor-pointer">
+<img alt="小柚头像" class="w-full h-full yuzu-avatar-img" src="../../assets/yuzu-qbot-cutout.png"/>
+</div>
+<h1 class="font-bold text-2xl text-primary tracking-tight">月报</h1>
+</div>
+<button class="w-12 h-12 flex items-center justify-center text-primary bg-primary-container/20 rounded-full squishy-button">
+<span class="material-symbols-outlined text-2xl">notifications</span>
+</button>
+</nav>
+<main class="monthly-scene monthly-report-content px-container-padding pt-4 space-y-8 max-w-md mx-auto">
+<!-- Monthly Summary Card -->
+<section class="report-hero-card neumorphic-card p-8 space-y-6">
+<div class="flex justify-between items-center">
+<span class="font-semibold text-lg text-on-surface-variant/80">本月结余</span>
+<span class="bg-secondary-container/40 text-secondary font-bold px-4 py-1.5 rounded-full text-xs tracking-wider">2026年7月</span>
+</div>
+<div class="monthly-balance text-5xl font-extrabold text-primary tracking-tight">
+            ¥12,480.00
+        </div>
+<div class="report-metric-grid grid grid-cols-2 gap-6 pt-6 border-t border-dashed border-outline-variant/40">
+<div class="space-y-1">
+<p class="text-xs font-bold text-on-surface-variant/60 uppercase tracking-widest">月收入总计</p>
+<p class="text-2xl text-secondary font-extrabold">¥25,000</p>
+</div>
+<div class="space-y-1">
+<p class="text-xs font-bold text-on-surface-variant/60 uppercase tracking-widest">月支出总计</p>
+<p class="text-2xl text-primary font-extrabold">¥12,520</p>
+</div>
+</div>
+</section>
+<!-- AI Insights (Bubbly AI Section) -->
+<section class="relative">
+<div class="flex items-end gap-4 mb-4">
+<div class="report-bot-shell w-20 h-20 floating-anim shrink-0">
+<img alt="小柚月报助手" class="w-full h-full yuzu-report-bot" src="../../assets/yuzu-qbot-cutout.png"/>
+</div>
+<div class="glass-panel qsoft-speech-bubble p-5 rounded-[2rem] rounded-bl-none shadow-sm flex-1 relative border-primary-container/30">
+<p class="text-[15px] leading-relaxed text-on-surface font-medium">
+                    储蓄率 <span class="text-secondary font-bold underline decoration-secondary/30 underline-offset-4">49.9%</span>，现金流稳；餐饮支出略高。
+                </p>
+</div>
+</div>
+</section>
+<!-- Data Visualization (Macaron Wave Chart) -->
+<section class="report-chart-card neumorphic-card p-8">
+<div class="flex items-center justify-between mb-8">
+<h3 class="font-bold text-xl text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary">bubble_chart</span>
+                收支趋势
+            </h3>
+</div>
+<div class="chart-summary-row" aria-label="收支趋势关键数值">
+<div class="chart-summary-pill">
+<span>收入最高点</span>
+<strong class="text-secondary">¥7.4k</strong>
+</div>
+<div class="chart-summary-pill">
+<span>支出最高点</span>
+<strong class="text-primary">¥5.6k</strong>
+</div>
+</div>
+<div class="chart-stage neumorphic-inset h-40 flex items-end justify-around px-6 pb-2 pt-8">
+<div class="w-5 macaron-gradient-1 rounded-full shadow-inner bouncy-hover" data-value="¥3.2k" style="height: 40%"></div>
+<div class="w-5 macaron-gradient-2 rounded-full shadow-inner bouncy-hover" data-value="¥5.1k" style="height: 65%"></div>
+<div class="w-5 macaron-gradient-1 rounded-full shadow-inner bouncy-hover" data-value="¥4.0k" style="height: 50%"></div>
+<div class="w-5 macaron-gradient-2 rounded-full shadow-inner bouncy-hover" data-value="¥6.8k" style="height: 85%"></div>
+<div class="w-5 macaron-gradient-1 rounded-full shadow-inner bouncy-hover" data-value="¥5.6k" style="height: 70%"></div>
+<div class="w-5 macaron-gradient-2 rounded-full shadow-inner bouncy-hover" data-value="¥7.4k" style="height: 95%"></div>
+<div class="w-5 macaron-gradient-1 rounded-full shadow-inner bouncy-hover" data-value="¥4.8k" style="height: 60%"></div>
+</div>
+<div class="flex justify-between mt-4 px-4 text-[11px] font-bold text-on-surface-variant/50 tracking-tighter">
+<span>10.01</span>
+<span>10.15</span>
+<span>10.31</span>
+</div>
+</section>
+<!-- Financial Health Analysis -->
+<section class="space-y-6">
+<h3 class="font-bold text-xl text-on-surface flex items-center gap-2 pl-2">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">favorite</span>
+            健康状况分析
+        </h3>
+<div class="grid grid-cols-2 gap-6">
+<div class="report-health-card neumorphic-card p-6 flex flex-col items-center text-center space-y-2">
+<p class="text-xs font-bold text-on-surface-variant/60">负债收入比</p>
+<p class="text-3xl text-secondary font-extrabold">12%</p>
+<span class="text-[10px] font-bold text-secondary bg-secondary-container/30 px-3 py-1 rounded-full border border-secondary/10">极佳</span>
+</div>
+<div class="report-health-card neumorphic-card p-6 flex flex-col items-center text-center space-y-2">
+<p class="text-xs font-bold text-on-surface-variant/60">流动性比率</p>
+<p class="text-3xl text-primary font-extrabold">3.5x</p>
+<span class="text-[10px] font-bold text-primary bg-primary-container/30 px-3 py-1 rounded-full border border-primary/10">健康</span>
+</div>
+</div>
+</section>
+<!-- Action Buttons -->
+<section class="grid grid-cols-2 gap-4 pb-12">
+<button class="squishy-button bg-primary text-on-primary h-16 rounded-[1.5rem] shadow-[0_8px_20px_rgba(135,79,76,0.3)] flex items-center justify-center gap-2 font-bold text-lg border-b-4 border-black/10">
+<span class="material-symbols-outlined text-2xl">auto_fix_high</span>
+            优化预算
+        </button>
+<button class="squishy-button bg-secondary text-on-secondary h-16 rounded-[1.5rem] shadow-[0_8px_20px_rgba(53,101,114,0.3)] flex items-center justify-center gap-2 font-bold text-lg border-b-4 border-black/10">
+<span class="material-symbols-outlined text-2xl">psychology</span>
+            理财规划
+        </button>
+</section>
+</main>
+<!-- Bottom Nav Bar -->
+<nav class="monthly-bottom-nav fixed bottom-0 w-full z-50 flex justify-around items-center px-4 pt-4 pb-10 backdrop-blur-2xl bg-white/70 border-t border-white shadow-[0px_-10px_30px_rgba(0,0,0,0.03)] rounded-t-[2.5rem]">
+<a class="flex flex-col items-center justify-center text-on-surface-variant/70 hover:text-primary transition-colors group" href="#">
+<span class="material-symbols-outlined text-2xl group-active:scale-90 transition-transform">grid_view</span>
+<span class="text-[11px] font-bold mt-1">小工具</span>
+</a>
+<a class="flex flex-col items-center justify-center relative -top-2" href="#">
+<div class="bg-primary-container/30 p-3 rounded-full mb-1 border-2 border-white shadow-sm">
+<span class="material-symbols-outlined text-3xl text-primary" style="font-variation-settings: 'FILL' 1;">smart_toy</span>
+</div>
+<span class="text-[11px] font-extrabold text-primary">AI 助手</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant/70 hover:text-primary transition-colors group" href="#">
+<span class="material-symbols-outlined text-2xl group-active:scale-90 transition-transform">person</span>
+<span class="text-[11px] font-bold mt-1">我的</span>
+</a>
+</nav>
+<!-- Floating Action Button -->
+<button class="monthly-fab fixed right-6 w-16 h-16 bg-primary text-on-primary rounded-full shadow-2xl flex items-center justify-center squishy-button z-40 border-4 border-white/20">
+<span class="material-symbols-outlined text-4xl" style="font-variation-settings: 'FILL' 1;">add</span>
+</button>
+<script>
+    // Micro-interactions and scroll effects
+    const observerOptions = { threshold: 0.1 };
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.style.opacity = "1";
+                entry.target.style.transform = "translateY(0) scale(1)";
+            }
+        });
+    }, observerOptions);
+
+    document.querySelectorAll('section, .neumorphic-card').forEach(el => {
+        el.style.opacity = "0";
+        el.style.transform = "translateY(30px) scale(0.98)";
+        el.style.transition = "all 0.7s cubic-bezier(0.23, 1, 0.32, 1)";
+        observer.observe(el);
+    });
+
+    // Add a soft pop sound feel to clicks
+    document.querySelectorAll('.squishy-button').forEach(btn => {
+        btn.addEventListener('click', () => {
+            if (window.navigator.vibrate) window.navigator.vibrate(10);
+        });
+    });
+
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    document.querySelectorAll('.report-hero-card, .report-chart-card').forEach(card => {
+        card.addEventListener('pointermove', event => {
+            if (reduceMotion.matches) return;
+            const rect = card.getBoundingClientRect();
+            const x = (event.clientX - rect.left) / rect.width - 0.5;
+            const y = (event.clientY - rect.top) / rect.height - 0.5;
+            card.style.transform = `translateY(-3px) rotateX(${(-y * 5).toFixed(2)}deg) rotateY(${(x * 6).toFixed(2)}deg)`;
+            card.style.boxShadow = '0 26px 58px rgba(135, 79, 76, 0.14), inset 0 1px 0 rgba(255,255,255,0.9)';
+        });
+
+        card.addEventListener('pointerleave', () => {
+            card.style.transform = 'translateY(0) scale(1)';
+            card.style.boxShadow = '';
+        });
+    });
+</script>
+  <script src="../../assets/youzi-motion.js?v=20260707"></script>
+  <script src="../../assets/youzi-h5-interactions.js?v=20260709a"></script>
+</body></html>
+
+
+
+
+

@@ -1,0 +1,568 @@
+﻿<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+    <title>工作台</title>
+    <link href="data:," rel="icon" />
+    <link href="../../assets/material-symbols-local.css?v=20260708" rel="stylesheet" />
+    <link href="../../assets/yuzu-pet.css?v=20260708" rel="stylesheet" />
+    <link href="../../assets/youzi-qsoft-depth.css?v=20260708" rel="stylesheet" />
+    <style>
+      :root {
+        --bg: #fcf8f7;
+        --ink: #2f2422;
+        --muted: #806b66;
+        --primary: #874f4c;
+        --pink: #ffdad7;
+        --blue: #d9f1f6;
+        --green: #e4efd1;
+        --warn: #ba1a1a;
+        --line: rgba(135, 79, 76, 0.12);
+        --shadow: 0 18px 38px rgba(135, 79, 76, 0.09), inset 0 1px 0 rgba(255, 255, 255, 0.84);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        min-height: 100%;
+        color: var(--ink);
+        font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+        background:
+          radial-gradient(circle at 12% 8%, rgba(255, 218, 215, 0.72), transparent 16rem),
+          radial-gradient(circle at 92% 16%, rgba(217, 241, 246, 0.72), transparent 15rem),
+          radial-gradient(circle at 45% 98%, rgba(228, 239, 209, 0.64), transparent 18rem),
+          var(--bg);
+      }
+
+      body {
+        min-height: max(884px, 100dvh);
+        overflow-x: hidden;
+      }
+
+      button,
+      input {
+        font: inherit;
+      }
+
+      .app {
+        max-width: 430px;
+        min-height: 100dvh;
+        margin: 0 auto;
+        padding: 14px 18px 116px;
+      }
+
+      .topbar {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        min-height: 58px;
+        margin: -14px -18px 12px;
+        padding: 10px 18px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.64);
+        background: rgba(255, 255, 255, 0.58);
+        backdrop-filter: blur(18px);
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        min-width: 0;
+      }
+
+      .brand img {
+        width: 38px;
+        height: 38px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 2px solid #fff;
+        box-shadow: 0 10px 18px rgba(135, 79, 76, 0.12);
+        animation: logoBreath 3.4s ease-in-out infinite;
+      }
+
+      @keyframes logoBreath {
+        50% {
+          transform: translateY(-1px) scale(1.055);
+        }
+      }
+
+      h1,
+      h2,
+      h3,
+      p {
+        margin: 0;
+      }
+
+      .brand h1 {
+        color: var(--primary);
+        font-size: 22px;
+        line-height: 1.08;
+      }
+
+      .brand p {
+        margin-top: 2px;
+        color: rgba(82, 67, 66, 0.7);
+        font-size: 11px;
+        font-weight: 800;
+      }
+
+      .icon-button {
+        display: inline-grid;
+        place-items: center;
+        width: 40px;
+        height: 40px;
+        border: 0;
+        border-radius: 50%;
+        color: var(--primary);
+        background: rgba(255, 255, 255, 0.72);
+        box-shadow: var(--shadow);
+      }
+
+      .hero {
+        position: relative;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 128px;
+        gap: 10px;
+        min-height: 174px;
+        padding: 18px;
+        border: 1px solid rgba(255, 255, 255, 0.84);
+        border-radius: 30px;
+        overflow: hidden;
+        background:
+          radial-gradient(circle at 74% 24%, rgba(255, 218, 215, 0.78), transparent 7rem),
+          linear-gradient(145deg, rgba(255, 255, 255, 0.92), rgba(255, 248, 246, 0.72));
+        box-shadow: var(--shadow);
+      }
+
+      .hero::after {
+        content: "";
+        position: absolute;
+        inset: auto -40px -70px 38%;
+        height: 140px;
+        border-radius: 999px;
+        background: rgba(217, 241, 246, 0.52);
+        filter: blur(20px);
+      }
+
+      .hero-copy {
+        position: relative;
+        z-index: 1;
+      }
+
+      .eyebrow {
+        color: var(--muted);
+        font-size: 12px;
+        font-weight: 900;
+      }
+
+      .hero h2 {
+        margin-top: 8px;
+        color: var(--primary);
+        font-size: 25px;
+        line-height: 1.18;
+        letter-spacing: 0;
+      }
+
+      .hero p:last-child {
+        margin-top: 9px;
+        color: var(--muted);
+        font-size: 13px;
+        font-weight: 700;
+        line-height: 1.55;
+      }
+
+      .hero-bot {
+        position: relative;
+        z-index: 1;
+        align-self: center;
+        width: 128px;
+        height: 128px;
+        object-fit: contain;
+        filter: drop-shadow(0 18px 24px rgba(135, 79, 76, 0.18));
+        animation: floatBot 4.2s ease-in-out infinite;
+      }
+
+      @keyframes floatBot {
+        50% {
+          transform: translateY(-7px) rotate(1.5deg);
+        }
+      }
+
+      .status-strip {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 9px;
+        margin-top: 12px;
+      }
+
+      .status-pill {
+        min-height: 70px;
+        padding: 12px 10px;
+        border: 1px solid rgba(255, 255, 255, 0.82);
+        border-radius: 22px;
+        background: rgba(255, 255, 255, 0.7);
+        box-shadow: var(--shadow);
+      }
+
+      .status-pill strong {
+        display: block;
+        color: var(--primary);
+        font-size: 22px;
+        line-height: 1;
+      }
+
+      .status-pill span {
+        display: block;
+        margin-top: 7px;
+        color: var(--muted);
+        font-size: 11px;
+        font-weight: 850;
+      }
+
+      .section {
+        margin-top: 18px;
+      }
+
+      .section-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 10px;
+      }
+
+      .section-head h2 {
+        font-size: 18px;
+      }
+
+      .section-head span {
+        color: var(--muted);
+        font-size: 12px;
+        font-weight: 850;
+      }
+
+      .quick-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 10px;
+      }
+
+      .quick-action,
+      .task-row,
+      .insight-card,
+      .company-row {
+        border: 1px solid rgba(255, 255, 255, 0.82);
+        background:
+          radial-gradient(ellipse at 30% 16%, rgba(255, 255, 255, 0.8), transparent 44%),
+          rgba(255, 255, 255, 0.68);
+        box-shadow: var(--shadow);
+        backdrop-filter: blur(18px);
+      }
+
+      .quick-action {
+        display: grid;
+        justify-items: center;
+        gap: 8px;
+        min-height: 86px;
+        padding: 12px 8px;
+        border-radius: 24px;
+        color: var(--ink);
+        text-align: center;
+      }
+
+      .quick-action .material-symbols-outlined {
+        display: grid;
+        place-items: center;
+        width: 40px;
+        height: 40px;
+        border-radius: 17px;
+        color: var(--primary);
+        background: linear-gradient(145deg, rgba(255, 218, 215, 0.88), rgba(217, 241, 246, 0.68));
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.82);
+      }
+
+      .quick-action span:last-child {
+        font-size: 12px;
+        font-weight: 900;
+      }
+
+      .task-list {
+        display: grid;
+        gap: 10px;
+      }
+
+      .task-row {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        min-height: 74px;
+        padding: 13px;
+        border-radius: 25px;
+      }
+
+      .task-icon {
+        display: grid;
+        place-items: center;
+        width: 44px;
+        height: 44px;
+        border-radius: 18px;
+        color: var(--primary);
+        background: var(--pink);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.76);
+      }
+
+      .task-row h3 {
+        font-size: 14px;
+        line-height: 1.3;
+      }
+
+      .task-row p {
+        margin-top: 4px;
+        color: var(--muted);
+        font-size: 12px;
+        font-weight: 700;
+      }
+
+      .tag {
+        margin-left: auto;
+        padding: 6px 9px;
+        border-radius: 999px;
+        color: var(--primary);
+        background: rgba(255, 218, 215, 0.56);
+        font-size: 11px;
+        font-weight: 900;
+        white-space: nowrap;
+      }
+
+      .company-row {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 12px;
+        padding: 15px;
+        border-radius: 26px;
+      }
+
+      .company-row h3 {
+        font-size: 15px;
+      }
+
+      .company-row p {
+        margin-top: 5px;
+        color: var(--muted);
+        font-size: 12px;
+        font-weight: 750;
+      }
+
+      .company-score {
+        display: grid;
+        place-items: center;
+        width: 52px;
+        height: 52px;
+        border-radius: 20px;
+        color: #356572;
+        background: rgba(217, 241, 246, 0.72);
+        font-size: 18px;
+        font-weight: 950;
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8);
+      }
+
+      .insight-card {
+        display: grid;
+        grid-template-columns: 64px 1fr;
+        gap: 13px;
+        align-items: center;
+        padding: 14px;
+        border-radius: 28px;
+      }
+
+      .insight-card img {
+        width: 64px;
+        height: 64px;
+        object-fit: contain;
+        filter: drop-shadow(0 12px 16px rgba(135, 79, 76, 0.12));
+      }
+
+      .insight-card h3 {
+        font-size: 15px;
+      }
+
+      .insight-card p {
+        margin-top: 5px;
+        color: var(--muted);
+        font-size: 12px;
+        font-weight: 750;
+        line-height: 1.45;
+      }
+
+      .bottom-nav {
+        position: fixed;
+        left: 50%;
+        bottom: 0;
+        z-index: 50;
+        display: flex;
+        justify-content: space-around;
+        align-items: center;
+        width: min(430px, 100%);
+        padding: 10px 16px 24px;
+        border-top: 1px solid rgba(255, 255, 255, 0.74);
+        border-radius: 30px 30px 0 0;
+        background: rgba(255, 255, 255, 0.72);
+        box-shadow: 0 -10px 30px rgba(135, 79, 76, 0.06);
+        backdrop-filter: blur(22px);
+        transform: translateX(-50%);
+      }
+
+      .bottom-nav button {
+        display: grid;
+        place-items: center;
+        gap: 3px;
+        min-width: 54px;
+        border: 0;
+        color: rgba(82, 67, 66, 0.72);
+        background: transparent;
+        font-size: 11px;
+        font-weight: 850;
+      }
+
+      .bottom-nav button.is-active {
+        color: var(--primary);
+      }
+
+      .bottom-nav .material-symbols-outlined {
+        font-size: 25px;
+      }
+
+      @media (max-width: 380px) {
+        .hero {
+          grid-template-columns: 1fr 104px;
+          padding: 16px;
+        }
+
+        .hero h2 {
+          font-size: 22px;
+        }
+
+        .hero-bot {
+          width: 104px;
+          height: 104px;
+        }
+
+        .quick-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="app">
+      <header class="topbar">
+        <div class="brand">
+          <img src="../../assets/yuzu-qbot-cutout.png" alt="小柚工作台头像" />
+          <div>
+            <h1>工作台</h1>
+            <p>张会计 · 青禾科技 · 7 月账套</p>
+          </div>
+        </div>
+        <button class="icon-button" type="button" aria-label="消息中心">
+          <span class="material-symbols-outlined">notifications_active</span>
+        </button>
+      </header>
+
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">今天先处理这些</p>
+          <h2>把资料、发票和税期排好队</h2>
+          <p>小柚已按紧急程度整理待办，先补材料，再确认异常票。</p>
+        </div>
+        <img class="hero-bot" src="../../assets/yuzu-qbot-cutout.png" alt="小柚正在整理工作台" />
+      </section>
+
+      <section class="status-strip" aria-label="今日状态">
+        <div class="status-pill"><strong>12</strong><span>待处理</span></div>
+        <div class="status-pill"><strong>4</strong><span>缺材料</span></div>
+        <div class="status-pill"><strong>5天</strong><span>增值税截止</span></div>
+      </section>
+
+      <section class="section">
+        <div class="section-head">
+          <h2>快捷入口</h2>
+          <span>常用功能</span>
+        </div>
+        <div class="quick-grid">
+          <button class="quick-action" data-youzi-route="assistant" type="button"><span class="material-symbols-outlined">smart_toy</span><span>助手</span></button>
+          <button class="quick-action" data-youzi-route="invoice" type="button"><span class="material-symbols-outlined">receipt_long</span><span>发票</span></button>
+          <button class="quick-action" data-youzi-route="upload" type="button"><span class="material-symbols-outlined">upload_file</span><span>上传资料</span></button>
+          <button class="quick-action" data-youzi-route="ocr" type="button"><span class="material-symbols-outlined">document_scanner</span><span>AI识别</span></button>
+          <button class="quick-action" data-youzi-route="plan" type="button"><span class="material-symbols-outlined">savings</span><span>预算</span></button>
+          <button class="quick-action" data-youzi-route="tools" type="button"><span class="material-symbols-outlined">apps</span><span>工具</span></button>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-head">
+          <h2>优先待办</h2>
+          <span>按风险排序</span>
+        </div>
+        <div class="task-list">
+          <button class="task-row" data-youzi-route="upload" type="button">
+            <span class="task-icon material-symbols-outlined">account_balance</span>
+            <span><h3>C 公司 10 月对公流水未上传</h3><p>影响凭证草稿和老板汇报</p></span>
+            <span class="tag">去上传</span>
+          </button>
+          <button class="task-row" data-youzi-route="invoice" type="button">
+            <span class="task-icon material-symbols-outlined">receipt_long</span>
+            <span><h3>B 公司 5 条异常发票待确认</h3><p>抬头、金额和重复票需核对</p></span>
+            <span class="tag">去发票</span>
+          </button>
+          <button class="task-row" data-youzi-route="bossReport" type="button">
+            <span class="task-icon material-symbols-outlined">summarize</span>
+            <span><h3>本月老板汇报可生成草稿</h3><p>收入、成本、现金流已整理</p></span>
+            <span class="tag">生成</span>
+          </button>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-head">
+          <h2>企业账套</h2>
+          <span>多公司协助</span>
+        </div>
+        <button class="company-row" data-youzi-route="task" type="button">
+          <span><h3>青禾科技 · 2026 年 7 月</h3><p>资料完整度 86%，还缺 2 条流水和 3 份附件。</p></span>
+          <span class="company-score">86</span>
+        </button>
+      </section>
+
+      <section class="section">
+        <button class="insight-card" data-youzi-route="assistant" type="button">
+          <img src="../../assets/yuzu-qbot-cutout.png" alt="小柚建议" />
+          <span>
+            <h3>小柚建议</h3>
+            <p>今天先把流水补齐，再处理异常票。做完这两件，月报和汇报都会顺很多。</p>
+          </span>
+        </button>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="底部导航">
+      <button class="is-active" data-youzi-route="workbench" type="button"><span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1;">home</span><span>工作台</span></button>
+      <button data-youzi-route="assistant" type="button"><span class="material-symbols-outlined">smart_toy</span><span>助手</span></button>
+      <button data-youzi-route="material" type="button"><span class="material-symbols-outlined">folder_open</span><span>材料</span></button>
+      <button data-youzi-route="tools" type="button"><span class="material-symbols-outlined">apps</span><span>工具</span></button>
+      <button data-youzi-route="profile" type="button"><span class="material-symbols-outlined">person</span><span>我的</span></button>
+    </nav>
+
+    <script src="../../assets/yuzu-pet.js?v=20260708"></script>
+    <script src="../../assets/youzi-motion.js?v=20260708"></script>
+    <script src="../../assets/youzi-h5-interactions.js?v=20260709a"></script>
+  </body>
+</html>
+
+

@@ -1,0 +1,785 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>资料详情</title>
+  <link href="data:," rel="icon" />
+<link href="../../assets/tailwind-all.generated.css?v=20260707-local" rel="stylesheet" />
+  <link href="../../assets/material-symbols-local.css?v=20260707-local" rel="stylesheet" />
+  <style>
+    :root {
+      --surface: #fcf8f7;
+      --milk: #fff7f3;
+      --card: rgba(255, 255, 255, 0.78);
+      --card-strong: #ffffff;
+      --ink: #2f2522;
+      --muted: #806a66;
+      --primary: #874f4c;
+      --primary-soft: #ffdad7;
+      --peach: #ffb7b2;
+      --sky: #b7e7f7;
+      --tea: #dcebc8;
+      --line: rgba(135, 79, 76, 0.11);
+      --shadow: 0 18px 44px rgba(135, 79, 76, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.88);
+      --soft-shadow: 0 12px 28px rgba(135, 79, 76, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      width: 100%;
+      min-height: 100%;
+      margin: 0;
+      overflow-x: hidden;
+      color: var(--ink);
+      background: var(--surface);
+      font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      min-height: max(884px, 100dvh);
+      background:
+        radial-gradient(circle at 12% 4%, rgba(255, 183, 178, 0.35), transparent 220px),
+        radial-gradient(circle at 92% 16%, rgba(183, 231, 247, 0.42), transparent 240px),
+        linear-gradient(180deg, #fffafb 0%, #fff5f2 52%, #fbfdf8 100%);
+    }
+
+    button {
+      font: inherit;
+      border: 0;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    .page-shell {
+      width: min(100vw, 430px);
+      min-height: max(884px, 100dvh);
+      margin: 0 auto;
+      position: relative;
+      padding-bottom: 154px;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 72px;
+      padding: 12px 18px;
+      background: rgba(252, 248, 247, 0.78);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.74);
+    }
+
+    .topbar-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .logo-orb {
+      width: 42px;
+      height: 42px;
+      flex-shrink: 0;
+      border-radius: 999px;
+      padding: 3px;
+      background: linear-gradient(145deg, rgba(255, 183, 178, 0.68), rgba(183, 231, 247, 0.62));
+      box-shadow: var(--soft-shadow);
+    }
+
+    .logo-orb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: inherit;
+      border: 2px solid rgba(255, 255, 255, 0.86);
+    }
+
+    .topbar h1 {
+      margin: 0;
+      color: var(--primary);
+      font-size: 24px;
+      line-height: 1.08;
+      font-weight: 900;
+      letter-spacing: 0;
+    }
+
+    .topbar p {
+      margin: 3px 0 0;
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.2;
+      font-weight: 800;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .icon-button {
+      width: 42px;
+      height: 42px;
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+      border-radius: 18px;
+      color: var(--primary);
+      background: rgba(255, 255, 255, 0.72);
+      box-shadow: var(--shadow);
+      transition: transform 0.22s cubic-bezier(0.22, 1.12, 0.36, 1);
+    }
+
+    .icon-button:active,
+    .soft-button:active,
+    .nav-item:active {
+      transform: scale(0.94);
+    }
+
+    main {
+      padding: 18px 18px 0;
+    }
+
+    .hero-card,
+    .soft-card,
+    .document-preview,
+    .action-sheet,
+    .bottom-nav {
+      border: 1px solid rgba(255, 255, 255, 0.82);
+      background: var(--card);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+    }
+
+    .hero-card {
+      position: relative;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 96px 1fr;
+      gap: 14px;
+      align-items: center;
+      padding: 16px;
+      border-radius: 30px;
+    }
+
+    .hero-card::before {
+      content: "";
+      position: absolute;
+      right: -46px;
+      top: -54px;
+      width: 150px;
+      height: 150px;
+      border-radius: 999px;
+      background: radial-gradient(circle, rgba(183, 231, 247, 0.48), rgba(183, 231, 247, 0));
+      pointer-events: none;
+    }
+
+    .mascot-stage {
+      position: relative;
+      width: 96px;
+      height: 96px;
+      display: grid;
+      place-items: center;
+      border-radius: 30px;
+      background:
+        radial-gradient(circle at 42% 30%, rgba(255, 255, 255, 0.9), rgba(255, 218, 215, 0.5) 54%, rgba(255, 218, 215, 0.14));
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.88), 0 14px 24px rgba(135, 79, 76, 0.1);
+    }
+
+    .mascot-stage img {
+      width: 88px;
+      height: 88px;
+      object-fit: cover;
+      border-radius: 24px;
+      filter: drop-shadow(0 12px 14px rgba(135, 79, 76, 0.14));
+      animation: mascotFloat 4.4s ease-in-out infinite;
+    }
+
+    @keyframes mascotFloat {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-5px) rotate(1.5deg); }
+    }
+
+    .hero-card h2 {
+      position: relative;
+      margin: 0;
+      color: var(--ink);
+      font-size: 20px;
+      line-height: 1.26;
+      font-weight: 950;
+    }
+
+    .hero-card p {
+      position: relative;
+      margin: 8px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.55;
+      font-weight: 700;
+    }
+
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .pill {
+      min-height: 28px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 0 10px;
+      border-radius: 999px;
+      color: var(--primary);
+      background: rgba(255, 255, 255, 0.7);
+      border: 1px solid rgba(255, 255, 255, 0.84);
+      font-size: 11px;
+      font-weight: 900;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 20px 4px 10px;
+    }
+
+    .section-title h2 {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0;
+      color: var(--primary);
+      font-size: 18px;
+      line-height: 1.2;
+      font-weight: 950;
+    }
+
+    .section-title p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .document-preview {
+      position: relative;
+      overflow: hidden;
+      padding: 14px;
+      border-radius: 30px;
+    }
+
+    .document-preview::before {
+      content: "";
+      position: absolute;
+      inset: 10px;
+      border-radius: 24px;
+      background: radial-gradient(circle at 50% 12%, rgba(255, 218, 215, 0.38), transparent 58%);
+      pointer-events: none;
+    }
+
+    .paper {
+      position: relative;
+      padding: 16px;
+      border-radius: 22px;
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.94), 0 10px 28px rgba(135, 79, 76, 0.07);
+    }
+
+    .paper-head {
+      text-align: center;
+      padding-bottom: 12px;
+      border-bottom: 1px dashed rgba(135, 79, 76, 0.18);
+    }
+
+    .paper-head span {
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 900;
+    }
+
+    .paper-head h3 {
+      margin: 5px 0 0;
+      color: var(--ink);
+      font-size: 17px;
+      line-height: 1.25;
+      font-weight: 950;
+    }
+
+    .doc-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .doc-cell,
+    .field-row,
+    .task-card {
+      background: rgba(252, 248, 247, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.86);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.82);
+    }
+
+    .doc-cell {
+      min-height: 58px;
+      padding: 9px 10px;
+      border-radius: 16px;
+    }
+
+    .doc-cell span,
+    .field-label {
+      display: block;
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.2;
+      font-weight: 850;
+    }
+
+    .doc-cell strong {
+      display: block;
+      margin-top: 6px;
+      color: var(--ink);
+      font-size: 11px;
+      line-height: 1.25;
+      font-weight: 950;
+      overflow-wrap: anywhere;
+    }
+
+    .mini-table {
+      display: grid;
+      grid-template-columns: 1.1fr 0.95fr 0.95fr 0.75fr;
+      overflow: hidden;
+      margin-top: 12px;
+      border-radius: 16px;
+      border: 1px solid rgba(135, 79, 76, 0.1);
+      font-size: 10px;
+      font-weight: 800;
+    }
+
+    .mini-table div {
+      min-height: 34px;
+      display: flex;
+      align-items: center;
+      padding: 7px 6px;
+      border-top: 1px solid rgba(135, 79, 76, 0.08);
+      background: rgba(255, 255, 255, 0.56);
+    }
+
+    .mini-table div:nth-child(-n + 4) {
+      border-top: 0;
+      color: var(--primary);
+      background: rgba(255, 218, 215, 0.34);
+      font-weight: 950;
+    }
+
+    .status-ok {
+      color: #356572;
+    }
+
+    .status-warn {
+      color: var(--primary);
+    }
+
+    .soft-card {
+      padding: 16px;
+      border-radius: 30px;
+    }
+
+    .field-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .field-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 10px;
+      align-items: center;
+      min-height: 58px;
+      padding: 10px 12px;
+      border-radius: 18px;
+    }
+
+    .field-value {
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 950;
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .field-value.important {
+      color: var(--primary);
+      font-size: 16px;
+    }
+
+    .task-card {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      padding: 12px;
+      border-radius: 20px;
+    }
+
+    .task-icon {
+      width: 46px;
+      height: 46px;
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+      border-radius: 18px;
+      color: #356572;
+      background: rgba(183, 231, 247, 0.58);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.82);
+    }
+
+    .task-card h3 {
+      margin: 0;
+      color: var(--ink);
+      font-size: 15px;
+      line-height: 1.25;
+      font-weight: 950;
+    }
+
+    .task-card p {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.35;
+      font-weight: 750;
+    }
+
+    .note {
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: 20px;
+      color: var(--primary);
+      background: rgba(255, 218, 215, 0.28);
+      border: 1px solid rgba(255, 255, 255, 0.82);
+      font-size: 12px;
+      line-height: 1.6;
+      font-weight: 800;
+    }
+
+    .action-sheet {
+      position: fixed;
+      left: 50%;
+      bottom: 74px;
+      z-index: 50;
+      width: min(calc(100vw - 28px), 402px);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      padding: 10px;
+      border-radius: 28px;
+      transform: translateX(-50%);
+    }
+
+    .soft-button {
+      min-height: 46px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      border-radius: 18px;
+      color: var(--primary);
+      text-decoration: none;
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.84);
+      font-size: 13px;
+      font-weight: 950;
+      transition: transform 0.22s cubic-bezier(0.22, 1.12, 0.36, 1);
+    }
+
+    .soft-button.primary {
+      color: #6b3836;
+      background:
+        radial-gradient(ellipse at 30% 18%, rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0) 40%),
+        linear-gradient(145deg, #ffe3de 0%, #ffc2bb 54%, #efa5a0 100%);
+      border-color: rgba(255, 255, 255, 0.82);
+      box-shadow: 0 15px 28px rgba(135, 79, 76, 0.13), inset 4px 5px 10px rgba(255, 255, 255, 0.58), inset -5px -7px 12px rgba(135, 79, 76, 0.065);
+    }
+
+    .bottom-nav {
+      position: fixed;
+      left: 50%;
+      bottom: 0;
+      z-index: 45;
+      width: min(100vw, 430px);
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      min-height: 82px;
+      padding: 9px 16px max(12px, env(safe-area-inset-bottom));
+      border-radius: 28px 28px 0 0;
+      transform: translateX(-50%);
+    }
+
+    .nav-item {
+      display: grid;
+      place-items: center;
+      gap: 3px;
+      min-height: 58px;
+      border-radius: 20px;
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 11px;
+      font-weight: 850;
+      transition: transform 0.22s cubic-bezier(0.22, 1.12, 0.36, 1);
+    }
+
+    .nav-item.is-active {
+      color: var(--primary);
+      background: rgba(255, 218, 215, 0.42);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8);
+    }
+
+    @media (max-width: 370px) {
+      main {
+        padding-left: 14px;
+        padding-right: 14px;
+      }
+
+      .hero-card {
+        grid-template-columns: 78px 1fr;
+        gap: 12px;
+      }
+
+      .mascot-stage {
+        width: 78px;
+        height: 78px;
+      }
+
+      .mascot-stage img {
+        width: 72px;
+        height: 72px;
+      }
+
+      .mini-table {
+        font-size: 9px;
+      }
+    }
+
+    @media (min-width: 860px) {
+      .page-shell {
+        width: min(100vw, 960px);
+        padding-bottom: 38px;
+      }
+
+      main {
+        display: grid;
+        grid-template-columns: 1.1fr 0.9fr;
+        gap: 18px;
+        align-items: start;
+      }
+
+      .hero-card,
+      .document-section {
+        grid-column: 1 / -1;
+      }
+
+      .action-sheet,
+      .bottom-nav {
+        display: none;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+  <link href="../../assets/youzi-motion.css?v=20260707" rel="stylesheet" />
+  <link href="../../assets/youzi-layout-polish.css?v=20260707" rel="stylesheet" />
+  <link href="../../assets/youzi-qsoft-depth.css?v=20260708" rel="stylesheet" />
+</head>
+<body>
+  <div class="page-shell">
+    <header class="topbar">
+      <button class="icon-button" type="button" aria-label="返回" onclick="history.back()">
+        <span class="material-symbols-outlined">arrow_back</span>
+      </button>
+      <div class="topbar-title">
+        <div class="logo-orb">
+          <img src="../../assets/yuzu-qbot-cutout.png" alt="小柚资料助手头像" />
+        </div>
+        <div>
+          <h1>资料详情</h1>
+          <p>报表预览 · 字段核验 · 关联任务</p>
+        </div>
+      </div>
+      <button class="icon-button" type="button" aria-label="更多操作">
+        <span class="material-symbols-outlined">more_horiz</span>
+      </button>
+    </header>
+
+    <main>
+      <section class="hero-card" aria-label="资料概览">
+        <div class="mascot-stage">
+          <img src="../../assets/yuzu-qbot-cutout.png" alt="小柚正在整理资料" />
+        </div>
+        <div>
+          <h2>报表摘要已整理</h2>
+          <p>核对字段后入库。</p>
+          <div class="meta-row" aria-label="资料元信息">
+            <span class="pill"><span class="material-symbols-outlined">description</span>税务申报报表</span>
+            <span class="pill"><span class="material-symbols-outlined">schedule</span>2024-01-15</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="document-section">
+        <div class="section-title">
+          <h2><span class="material-symbols-outlined">preview</span>文档预览</h2>
+          <p>AI 草稿</p>
+        </div>
+        <div class="document-preview">
+          <div class="paper">
+            <div class="paper-head">
+              <span>电子报表预览</span>
+              <h3>增值税及附加税费申报表</h3>
+            </div>
+
+            <div class="doc-grid">
+              <div class="doc-cell">
+                <span>纳税人识别号</span>
+                <strong>91110000X123456789</strong>
+              </div>
+              <div class="doc-cell">
+                <span>所属期间</span>
+                <strong>2023-10 至 2023-12</strong>
+              </div>
+            </div>
+
+            <div class="mini-table" aria-label="报表关键数据">
+              <div>项目</div>
+              <div>本期数</div>
+              <div>累计数</div>
+              <div>状态</div>
+              <div>销项税额</div>
+              <div>128,430</div>
+              <div>482,180</div>
+              <div class="status-ok">已识别</div>
+              <div>进项税额</div>
+              <div>83,200</div>
+              <div>316,950</div>
+              <div class="status-ok">已识别</div>
+              <div>应补退税额</div>
+              <div class="status-warn">45,230</div>
+              <div>165,230</div>
+              <div class="status-warn">待复核</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <div class="section-title">
+          <h2><span class="material-symbols-outlined">auto_awesome</span>AI 提取字段</h2>
+          <p>已核验 3/4</p>
+        </div>
+        <div class="soft-card">
+          <div class="field-list">
+            <div class="field-row">
+              <span class="field-label">纳税人识别号</span>
+              <span class="field-value">91110000X123456789</span>
+            </div>
+            <div class="field-row">
+              <span class="field-label">所属时期起</span>
+              <span class="field-value">2023-10-01</span>
+            </div>
+            <div class="field-row">
+              <span class="field-label">所属时期止</span>
+              <span class="field-value">2023-12-31</span>
+            </div>
+            <div class="field-row">
+              <span class="field-label">应补退税额</span>
+              <span class="field-value important">¥45,230.00</span>
+            </div>
+          </div>
+          <div class="note">金额待确认，已标出来源位置。</div>
+        </div>
+      </section>
+
+      <section>
+        <div class="section-title">
+          <h2><span class="material-symbols-outlined">hub</span>关联信息</h2>
+          <p>1 个任务</p>
+        </div>
+        <div class="soft-card">
+          <div class="task-card">
+            <div class="task-icon">
+              <span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1;">task_alt</span>
+            </div>
+            <div>
+              <h3>第四季度税务申报复核</h3>
+              <p>截止 2024-01-20 · 待人工确认后归档</p>
+            </div>
+          </div>
+          <div class="note">汇算清缴前再复核一次。</div>
+        </div>
+      </section>
+    </main>
+
+    <div class="action-sheet" aria-label="资料操作">
+      <button class="soft-button" type="button">
+        <span class="material-symbols-outlined">download</span>
+        导出摘要
+      </button>
+      <a class="soft-button primary" href="../ocr_1/code.html">
+        <span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1;">auto_awesome</span>
+        智能分析
+      </a>
+    </div>
+
+    <nav class="bottom-nav" aria-label="底部导航">
+      <a class="nav-item" href="#">
+        <span class="material-symbols-outlined">home</span>
+        工作台
+      </a>
+      <a class="nav-item" href="#">
+        <span class="material-symbols-outlined">smart_toy</span>
+        助手
+      </a>
+      <a class="nav-item" href="#">
+        <span class="material-symbols-outlined">receipt_long</span>
+        发票
+      </a>
+      <a class="nav-item is-active" href="#">
+        <span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1;">folder_open</span>
+        资料
+      </a>
+      <a class="nav-item" href="#">
+        <span class="material-symbols-outlined">person</span>
+        我的
+      </a>
+    </nav>
+  </div>
+  <script src="../../assets/youzi-motion.js?v=20260707"></script>
+  <script src="../../assets/youzi-h5-interactions.js?v=20260709a"></script>
+</body>
+</html>
+
+
+
+
+

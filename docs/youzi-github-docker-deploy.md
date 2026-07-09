@@ -15,15 +15,22 @@ mkdir -p /www/wwwroot/youzi_soft_app/server/storage/uploads
 
 ```env
 YOUZI_ENV=production
-YOUZI_DATABASE_URL=sqlite:///./youzi.db
+YOUZI_DATABASE_URL=mysql+pymysql://youzi_app:换成数据库密码@youzi-db:3306/youzi_soft_app?charset=utf8mb4
 YOUZI_SECRET_KEY=换成长随机字符串
-YOUZI_ENCRYPTION_KEY=
+YOUZI_ENCRYPTION_KEY=换成32字节base64加密Key
 YOUZI_ALLOWED_ORIGINS=https://cc.tutuaiyouzi.dpdns.org
 YOUZI_UPLOAD_DIR=storage/uploads
 YOUZI_MAX_UPLOAD_MB=30
 YOUZI_ADMIN_EMAIL=你的后台账号
 YOUZI_ADMIN_PASSWORD=你的后台强密码
+
+MYSQL_ROOT_PASSWORD=换成MySQL_root强密码
+MYSQL_DATABASE=youzi_soft_app
+MYSQL_USER=youzi_app
+MYSQL_PASSWORD=换成数据库密码
 ```
+
+`YOUZI_DATABASE_URL` 里的数据库密码必须和 `MYSQL_PASSWORD` 一致。Docker Compose 会启动 `youzi-db` MySQL 服务，API 容器通过 `youzi-db:3306` 连接数据库。
 
 ## GitHub Secrets
 
@@ -45,7 +52,7 @@ YOUZI_ADMIN_PASSWORD=你的后台强密码
 4. 使用 `rsync` 同步代码，但保留服务器上的：
    - `server/.env`
    - `server/storage/uploads/`
-   - `server/youzi.db`
+   - Docker 数据库卷 `youzi_mysql_data`
 5. 执行：
 
 ```bash

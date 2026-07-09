@@ -1,4 +1,22 @@
 services:
+  youzi-db:
+    image: mysql:8.4
+    container_name: youzi-db
+    restart: unless-stopped
+    env_file:
+      - server/.env
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+    volumes:
+      - youzi_mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -u$${MYSQL_USER} -p$${MYSQL_PASSWORD} --silent"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+
   youzi-api:
     build:
       context: .
@@ -7,6 +25,9 @@ services:
     restart: unless-stopped
     env_file:
       - server/.env
+    depends_on:
+      youzi-db:
+        condition: service_healthy
     ports:
       - "127.0.0.1:8008:8008"
     volumes:
@@ -17,3 +38,6 @@ services:
       timeout: 8s
       retries: 3
       start_period: 20s
+
+volumes:
+  youzi_mysql_data:

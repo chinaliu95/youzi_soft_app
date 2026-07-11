@@ -45,6 +45,7 @@
         : payloadOrMessage;
       return request("/ai/chat", { method: "POST", body: JSON.stringify(payload) });
     },
+    cpaTeamReview: (payload) => request("/ai/team-review", { method: "POST", body: JSON.stringify(payload) }),
     ocrImage: (file) => {
       const form = new FormData();
       form.append("file", file);

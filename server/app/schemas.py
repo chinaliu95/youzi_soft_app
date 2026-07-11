@@ -161,6 +161,47 @@ class AiChatResponse(BaseModel):
     source: str = "ai"
 
 
+class CpaTeamReviewRequest(BaseModel):
+    message: str = Field(min_length=1, max_length=4000)
+    history: list[AiChatMessage] = Field(default_factory=list, max_length=12)
+    reasoning_level: str = Field(default="high", pattern="^(low|medium|high|ultra)$")
+    context: dict[str, Any] = Field(default_factory=dict)
+
+
+class CpaAgentRunRead(BaseModel):
+    id: str
+    name: str
+    specialty: str
+    status: str
+    note: str
+
+
+class CpaSourceRead(BaseModel):
+    id: str
+    title: str = ""
+    effective_date: str = ""
+
+
+class CpaTeamReviewResponse(BaseModel):
+    run_id: str
+    intent: str
+    risk_level: str
+    delivery_status: str
+    summary: str
+    answer: str
+    assumptions: list[str] = Field(default_factory=list)
+    missing_inputs: list[str] = Field(default_factory=list)
+    sources_used: list[CpaSourceRead] = Field(default_factory=list)
+    next_actions: list[str] = Field(default_factory=list)
+    agents: list[CpaAgentRunRead] = Field(default_factory=list)
+    confidence: float = Field(ge=0, le=1)
+    review_required: bool
+    review_reason: str = ""
+    model: str
+    provider: str
+    source: str = "ai_cpa_agent_team"
+
+
 class AiOcrResponse(BaseModel):
     text: str
     layout_markdown: str

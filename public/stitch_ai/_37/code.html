@@ -199,6 +199,20 @@
             opacity: 1;
             color: theme('colors.primary');
         }
+        .profile-field {
+            width: 100%;
+            height: 52px;
+            border: 1px solid rgba(132, 115, 114, 0.24);
+            border-radius: 18px;
+            padding: 0 14px;
+            color: #392927;
+            background: rgba(255,255,255,0.82);
+            outline: none;
+            box-shadow: inset 3px 3px 10px rgba(135, 79, 76, 0.05), inset -3px -3px 10px rgba(255,255,255,0.82);
+        }
+        .profile-field:focus {
+            border-color: rgba(135, 79, 76, 0.56);
+        }
     </style>
 <style>
     body {
@@ -217,6 +231,25 @@
 <p class="font-body-lg text-body-lg text-on-surface-variant">选择角色和常用场景。</p>
 </div>
 <div class="w-full bg-surface rounded-xl border border-outline-variant shadow-sm p-lg md:p-xl mb-xl">
+<!-- Basic Profile -->
+<section class="mb-xl">
+<h2 class="font-headline-md text-headline-md text-on-surface mb-sm flex items-center">
+<span class="material-symbols-outlined text-primary mr-sm">badge</span>
+                    先认识一下你
+                </h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-lg pl-xl">这里会决定工作台如何称呼你，以及显示哪个账套。</p>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-md">
+<label class="block">
+<span class="font-label-md text-label-md text-on-surface-variant block mb-xs">你的称呼</span>
+<input class="profile-field" id="displayName" autocomplete="name" maxlength="16" placeholder="例如：张会计" />
+</label>
+<label class="block">
+<span class="font-label-md text-label-md text-on-surface-variant block mb-xs">主要账套 / 公司</span>
+<input class="profile-field" id="accountName" autocomplete="organization" maxlength="28" placeholder="例如：我的账套" />
+</label>
+</div>
+</section>
+<div class="w-full h-px bg-outline-variant my-lg"></div>
 <!-- Role Selection -->
 <section class="mb-xl">
 <h2 class="font-headline-md text-headline-md text-on-surface mb-lg flex items-center">
@@ -373,18 +406,17 @@
 </div>
 <!-- Action Buttons -->
 <div class="flex gap-md w-full max-w-md">
-<button class="flex-1 py-sm px-lg rounded-full border border-primary text-primary font-label-lg text-label-lg hover:bg-surface-container-low transition-colors duration-200">
-                跳过
+<button class="flex-1 py-sm px-lg rounded-full border border-primary text-primary font-label-lg text-label-lg hover:bg-surface-container-low transition-colors duration-200" data-onboarding-back type="button">
+                返回登录
             </button>
-<button class="flex-1 py-sm px-lg rounded-full bg-primary text-on-primary font-label-lg text-label-lg hover:brightness-95 transition-all duration-200 shadow-sm flex items-center justify-center" data-youzi-route="workbench" type="button">
-                进入工作台
+<button class="flex-1 py-sm px-lg rounded-full bg-primary text-on-primary font-label-lg text-label-lg hover:brightness-95 transition-all duration-200 shadow-sm flex items-center justify-center" data-onboarding-submit type="button">
+                保存并进入
                 <span class="material-symbols-outlined ml-xs text-[18px]">arrow_forward</span>
 </button>
 </div>
 </main>
   <script src="../../assets/youzi-motion.js?v=20260707"></script>
-  <script src="../../assets/youzi-h5-interactions.js?v=20260709g"></script>
+  <script src="../../assets/youzi-h5-interactions.js?v=20260711c"></script>
 </body></html>
-
 
 

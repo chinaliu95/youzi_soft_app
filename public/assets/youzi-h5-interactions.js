@@ -1,5 +1,5 @@
 (function () {
-  const appVersion = "20260709g";
+  const appVersion = "20260711c";
   const routeMap = {
     workbench: "_36",
     assistant: "ai_4",
@@ -721,8 +721,111 @@
     if (text) text.textContent = message;
   }
 
+  function assistantTeamContext() {
+    let profile = {};
+    try {
+      profile = JSON.parse(localStorage.getItem("youzi-profile") || "{}") || {};
+    } catch {
+      profile = {};
+    }
+    const now = new Date();
+    return {
+      jurisdiction: profile.jurisdiction || "中国大陆",
+      tax_period: profile.taxPeriod || `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}`,
+      entity_type: profile.entityType || "",
+      industry: profile.industry || "",
+      taxpayer_type: profile.taxpayerType || "",
+      document_summary: profile.accountName ? `当前账套：${profile.accountName}` : ""
+    };
+  }
+
+  function setTeamRunning() {
+    const panel = document.querySelector("[data-cpa-team-panel]");
+    if (!panel) return;
+    panel.querySelectorAll("[data-agent-id]").forEach((row, index) => {
+      row.dataset.status = index === 0 ? "running" : "queued";
+      const state = row.querySelector(".cpa-agent-state");
+      if (state) state.textContent = index === 0 ? "分诊中" : "排队中";
+    });
+    const status = panel.querySelector("[data-cpa-team-status]");
+    if (status) status.textContent = "正在核对上下文、分派专业 Agent 并执行质量门禁。";
+    const risk = panel.querySelector("[data-cpa-team-risk]");
+    if (risk) {
+      risk.dataset.level = "running";
+      risk.textContent = "专业复核中";
+    }
+  }
+
+  function updateTeamPanel(result) {
+    const panel = document.querySelector("[data-cpa-team-panel]");
+    if (!panel || !result) return;
+    const states = {
+      completed: "已复核",
+      needs_review: "待复核",
+      blocked: "已拦截",
+      queued: "排队中",
+      running: "处理中"
+    };
+    const agents = Array.isArray(result.agents) ? result.agents : [];
+    agents.forEach((agent) => {
+      const row = panel.querySelector(`[data-agent-id="${agent.id}"]`);
+      if (!row) return;
+      row.dataset.status = agent.status || "needs_review";
+      const state = row.querySelector(".cpa-agent-state");
+      if (state) state.textContent = states[agent.status] || "已分诊";
+      row.title = agent.note || "";
+    });
+    const risk = panel.querySelector("[data-cpa-team-risk]");
+    if (risk) {
+      risk.dataset.level = result.risk_level || result.delivery_status || "medium";
+      risk.textContent = result.review_required ? "需专业人员复核" : "AI 交叉复核完成";
+    }
+    const status = panel.querySelector("[data-cpa-team-status]");
+    if (status) {
+      const sourceCount = Array.isArray(result.sources_used) ? result.sources_used.length : 0;
+      const missingCount = Array.isArray(result.missing_inputs) ? result.missing_inputs.length : 0;
+      status.textContent = missingCount
+        ? `还缺 ${missingCount} 项关键信息，已停止输出确定结论。`
+        : `已完成 7 Agent 复核，引用 ${sourceCount} 项来源，状态：${result.delivery_status || "待确认"}。`;
+    }
+  }
+
+  function formatTeamAnswer(result) {
+    const parts = [result.answer || result.summary || "智囊团已完成分诊。"];
+    if (Array.isArray(result.missing_inputs) && result.missing_inputs.length) {
+      parts.push(`还需补充：${result.missing_inputs.join("、")}`);
+    }
+    if (Array.isArray(result.next_actions) && result.next_actions.length) {
+      parts.push(`下一步：${result.next_actions.join("；")}`);
+    }
+    if (result.review_required) {
+      parts.push(`复核状态：${result.review_reason || "涉及专业判断，需具备相应资质的专业人员复核。"}`);
+    } else {
+      parts.push("复核状态：AI Agent 交叉复核完成，仍请结合原始资料确认。");
+    }
+    return parts.filter(Boolean).join("\n\n");
+  }
+
+  function localTeamFallback(value) {
+    const specialized = /申报|报税|税率|处罚|稽查|抵扣|节税|合规|账套|主体|凭证|我公司|我们公司|青禾/.test(value);
+    const agentIds = ["orchestrator", "accounting_specialist", "tax_compliance_specialist", "audit_risk_specialist", "document_specialist", "policy_researcher", "quality_reviewer"];
+    return {
+      answer: specialized
+        ? "智囊团已完成本地分诊，但当前预览没有可验证的主体类型和权威政策来源，因此不会给出确定结论。"
+        : aiReply(value),
+      delivery_status: specialized ? "needs_input" : "preview_draft",
+      risk_level: specialized ? "high" : "low",
+      review_required: specialized,
+      review_reason: specialized ? "请补充主体类型，并在联网服务中完成来源检索和专业复核。" : "",
+      missing_inputs: specialized ? ["主体类型", "相关原始资料"] : [],
+      sources_used: [],
+      next_actions: specialized ? ["补充主体类型", "上传相关资料", "重新执行智囊团复核"] : ["结合原始资料确认"],
+      agents: agentIds.map((id, index) => ({ id, status: specialized && index > 0 ? "needs_review" : "completed" }))
+    };
+  }
+
   function bindAssistantChat() {
-    const input = document.querySelector('input[placeholder*="问问"]');
+    const input = document.querySelector('input[placeholder*="问问"], input[placeholder*="智囊团"]');
     const stream = document.querySelector("main .space-y-8.max-w-2xl") || document.querySelector("main .space-y-8");
     if (!input || !stream) return;
 
@@ -741,27 +844,30 @@
       const value = input.value.trim() || "帮我看看今天最该先处理什么";
       input.value = "";
       appendChatMessage(stream, "user", value);
-      const thinking = appendChatMessage(stream, "ai", "小柚正在认真整理，马上给你一版可执行建议...");
+      const thinking = appendChatMessage(stream, "ai", "AI CPA 智囊团正在分诊、检索和交叉复核...");
       pending = true;
+      setTeamRunning();
 
       try {
         await ensureApiClient();
-        if (!window.YouziApi || !window.YouziApi.chat) {
+        if (!window.YouziApi || !window.YouziApi.cpaTeamReview) {
           throw new Error("前端 API 客户端未加载");
         }
-        const result = await window.YouziApi.chat({
+        const result = await window.YouziApi.cpaTeamReview({
           message: value,
           history: chatHistory.slice(-8),
           reasoning_level: "high",
-          context: { page: currentFolder(), app: "youzi-h5" }
+          context: assistantTeamContext()
         });
-        const reply = result && result.reply ? result.reply : aiReply(value);
+        const reply = formatTeamAnswer(result);
+        updateTeamPanel(result);
         updateChatMessage(thinking, reply);
         chatHistory.push({ role: "user", content: value }, { role: "assistant", content: reply });
       } catch (error) {
-        const fallback = aiReply(value);
-        updateChatMessage(thinking, `${fallback}\n\n我先按当前页面信息给你整理了这版建议。需要更精确的判断时，可以补充票据、流水或账套资料。`);
-        showToast("已先给出可执行建议，补充资料后会更准确。");
+        const fallback = localTeamFallback(value);
+        updateTeamPanel(fallback);
+        updateChatMessage(thinking, formatTeamAnswer(fallback));
+        showToast("当前为本地安全分诊，未伪造专业确认结果。");
       } finally {
         pending = false;
       }
@@ -776,6 +882,15 @@
     input.addEventListener("keydown", (event) => {
       if (event.key === "Enter") send();
     });
+
+    const teamStart = document.querySelector("[data-cpa-team-start]");
+    if (teamStart && !teamStart.dataset.youziBound) {
+      teamStart.dataset.youziBound = "cpa-team-start";
+      teamStart.addEventListener("click", () => {
+        input.value = input.value || "请复核本月账套最需要先处理的合规事项";
+        send();
+      });
+    }
 
     if (micButton && !micButton.dataset.youziBound) {
       let recording = false;
@@ -1494,20 +1609,155 @@
     const phone = document.getElementById("phone");
     const submit = form && form.querySelector(".login-button");
     if (!form || !submit || submit.dataset.youziBound) return;
-    form.addEventListener("submit", (event) => event.preventDefault());
-    submit.dataset.youziBound = "login";
-    submit.addEventListener("click", (event) => {
-      event.preventDefault();
-      event.stopPropagation();
-      const value = (phone && phone.value ? phone.value : "").replace(/\D/g, "");
-      if (value.length < 11) {
-        showToast("请输入 11 位手机号。");
+
+    const sheet = document.getElementById("agreementSheet");
+    const agreementTitle = document.getElementById("agreementTitle");
+    const agreementBody = document.getElementById("agreementBody");
+    const agreementCopy = {
+      terms: {
+        title: "用户协议",
+        body: `
+          <p>小柚会帮你整理资料、生成待办、识别票据和准备草稿建议。关键金额、申报口径和对外文件仍需要你复核。</p>
+          <ul>
+            <li>手机号用于识别你的个人助手空间。</li>
+            <li>你录入或上传的内容会用于整理、识别、生成草稿和提醒。</li>
+            <li>AI 输出是工作辅助，不替代注册会计师、税务师或企业负责人最终判断。</li>
+          </ul>
+        `
+      },
+      privacy: {
+        title: "隐私政策",
+        body: `
+          <p>我们尽量少收集信息，只保存让助手能正常工作的必要内容。</p>
+          <ul>
+            <li>手机号、角色和账套名称用于本机登录状态与工作台展示。</li>
+            <li>票据、流水、资料会用于 OCR、分类、风险提示和草稿生成。</li>
+            <li>涉及敏感资料时，请先确认上传范围；后续接入云端接口会在后台配置中单独管理。</li>
+          </ul>
+        `
+      }
+    };
+
+    document.querySelectorAll("[data-agreement]").forEach((link) => {
+      link.addEventListener("click", (event) => {
+        event.preventDefault();
+        event.stopPropagation();
+        const copy = agreementCopy[link.dataset.agreement] || agreementCopy.terms;
+        if (agreementTitle) agreementTitle.textContent = copy.title;
+        if (agreementBody) agreementBody.innerHTML = copy.body;
+        if (sheet) {
+          sheet.classList.add("is-open");
+          sheet.setAttribute("aria-hidden", "false");
+        }
+      });
+    });
+
+    document.querySelectorAll("[data-agreement-close]").forEach((button) => {
+      button.addEventListener("click", () => {
+        if (sheet) {
+          sheet.classList.remove("is-open");
+          sheet.setAttribute("aria-hidden", "true");
+        }
+      });
+    });
+
+    const submitPhoneLogin = () => {
+      const value = (phone && phone.value ? phone.value : "").replace(/\D/g, "").slice(0, 11);
+      const isNewUser = localStorage.getItem("youzi-phone") !== value;
+      if (!/^1[3-9]\d{9}$/.test(value)) {
+        showToast("请输入正确的 11 位手机号。");
         phone && phone.focus();
         return;
       }
       localStorage.setItem("youzi-phone", value);
-      showToast("登录成功，正在进入工作台。");
-      window.setTimeout(() => routeTo(routeMap.workbench), 450);
+      const hasProfile = Boolean(localStorage.getItem("youzi-profile"));
+      showToast(hasProfile ? "欢迎回来，正在进入工作台。" : (isNewUser ? "先补充身份，小柚好为你布置工作台。" : "请先确认身份和账套。"));
+      window.setTimeout(() => routeTo(hasProfile ? routeMap.workbench : routeMap.roleSelect), 520);
+    };
+
+    if (phone) {
+      phone.addEventListener("input", () => {
+        const digits = phone.value.replace(/\D/g, "").slice(0, 11);
+        if (phone.value !== digits) phone.value = digits;
+      });
+    }
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      submitPhoneLogin();
+    });
+    submit.dataset.youziBound = "login";
+    submit.addEventListener("click", (event) => {
+      event.preventDefault();
+      event.stopPropagation();
+      submitPhoneLogin();
+    });
+  }
+
+  function bindRoleSelectPage() {
+    if (currentFolder() !== routeMap.roleSelect) return;
+    if (!localStorage.getItem("youzi-phone")) {
+      showToast("请先用手机号登录。");
+      window.setTimeout(() => routeTo(routeMap.login), 520);
+      return;
+    }
+
+    const displayName = document.getElementById("displayName");
+    const accountName = document.getElementById("accountName");
+    const saved = JSON.parse(localStorage.getItem("youzi-profile") || "null");
+    if (saved) {
+      if (displayName && saved.displayName) displayName.value = saved.displayName;
+      if (accountName && saved.accountName) accountName.value = saved.accountName;
+      const role = document.querySelector(`input[name="role"][value="${CSS.escape(saved.role || "")}"]`);
+      if (role) role.checked = true;
+      (saved.scenarios || []).forEach((scenario) => {
+        const item = document.querySelector(`input[name="scenario"][value="${CSS.escape(scenario)}"]`);
+        if (item) item.checked = true;
+      });
+    }
+
+    const back = document.querySelector("[data-onboarding-back]");
+    if (back && !back.dataset.youziBound) {
+      back.dataset.youziBound = "onboarding-back";
+      back.addEventListener("click", (event) => {
+        event.preventDefault();
+        event.stopPropagation();
+        routeTo(routeMap.login);
+      });
+    }
+
+    const submit = document.querySelector("[data-onboarding-submit]");
+    if (!submit || submit.dataset.youziBound) return;
+    submit.dataset.youziBound = "onboarding-submit";
+    submit.addEventListener("click", (event) => {
+      event.preventDefault();
+      event.stopPropagation();
+      const role = document.querySelector('input[name="role"]:checked');
+      const scenarios = Array.from(document.querySelectorAll('input[name="scenario"]:checked')).map((item) => item.value);
+      const name = (displayName && displayName.value ? displayName.value.trim() : "") || "我";
+      const account = (accountName && accountName.value ? accountName.value.trim() : "");
+
+      if (!account) {
+        showToast("请填写主要账套或公司名称。");
+        accountName && accountName.focus();
+        return;
+      }
+      if (!role) {
+        showToast("请选择你的身份。");
+        return;
+      }
+
+      const profile = {
+        displayName: name,
+        accountName: account,
+        role: role.value,
+        scenarios,
+        savedAt: new Date().toISOString()
+      };
+      localStorage.setItem("youzi-profile", JSON.stringify(profile));
+      localStorage.setItem("youzi-user-onboarded", "1");
+      showToast("已为你整理好工作台。");
+      window.setTimeout(() => routeTo(routeMap.workbench), 520);
     });
   }
 

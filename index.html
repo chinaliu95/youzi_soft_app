@@ -2,622 +2,290 @@
 <html lang="zh-CN">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta http-equiv="Cache-Control" content="no-store" />
     <meta http-equiv="Pragma" content="no-cache" />
     <meta http-equiv="Expires" content="0" />
-    <title>柚子 · 原型预览</title>
+    <meta name="theme-color" content="#fff8f6" />
+    <title>柚子 H5</title>
     <link href="data:," rel="icon" />
+    <link rel="stylesheet" href="public/assets/material-symbols-local.css" />
     <style>
       :root {
-        --bg: #fff7f8;
-        --panel: rgba(255, 255, 255, 0.82);
-        --panel-strong: #ffffff;
-        --text: #2f2522;
-        --muted: #806f68;
-        --line: rgba(132, 96, 78, 0.14);
-        --primary: #a36a66;
-        --primary-strong: #854844;
-        --peach: #ffd0b6;
-        --pink: #ffb7b2;
-        --blue: #bdeffa;
-        --shadow: 0 24px 70px rgba(132, 96, 78, 0.16);
-        --soft-shadow: 10px 10px 28px rgba(157, 116, 96, 0.13), -10px -10px 28px rgba(255, 255, 255, 0.94);
+        --page-bg: #fff8f6;
+        --ink: #342421;
+        --muted: #7b6560;
+        --primary: #874f4c;
+        --line: rgba(135, 79, 76, 0.14);
+        --soft-shadow: 0 24px 70px rgba(135, 79, 76, 0.14);
       }
 
       * {
         box-sizing: border-box;
       }
 
+      html,
       body {
         margin: 0;
-        min-height: 100vh;
-        color: var(--text);
+        min-height: 100%;
+        background: var(--page-bg);
+        color: var(--ink);
         font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+      }
+
+      body {
+        overflow: hidden;
         background:
-          radial-gradient(circle at 8% 10%, rgba(255, 183, 178, 0.72), transparent 28rem),
-          radial-gradient(circle at 85% 0%, rgba(183, 231, 247, 0.72), transparent 24rem),
-          radial-gradient(circle at 70% 88%, rgba(255, 218, 193, 0.64), transparent 28rem),
-          var(--bg);
+          radial-gradient(circle at 14% 12%, rgba(255, 218, 210, 0.72), transparent 18rem),
+          radial-gradient(circle at 86% 12%, rgba(211, 241, 247, 0.64), transparent 18rem),
+          radial-gradient(circle at 48% 96%, rgba(232, 243, 217, 0.62), transparent 21rem),
+          var(--page-bg);
       }
 
-      button,
-      input,
-      select {
-        font: inherit;
-      }
-
-      .app-shell {
+      .h5-stage {
         display: grid;
-        grid-template-columns: 360px minmax(0, 1fr);
-        gap: 24px;
-        min-height: 100vh;
-        padding: 24px;
-      }
-
-      .sidebar {
-        position: sticky;
-        top: 24px;
-        height: calc(100vh - 48px);
-        overflow: hidden;
-        display: flex;
-        flex-direction: column;
-        border: 1px solid var(--line);
-        border-radius: 32px;
-        background: var(--panel);
-        box-shadow: var(--soft-shadow);
-        backdrop-filter: blur(20px);
-      }
-
-      .brand {
-        padding: 24px 22px 18px;
-        border-bottom: 1px solid var(--line);
-      }
-
-      .brand-mark {
-        display: inline-grid;
         place-items: center;
-        width: 52px;
-        height: 52px;
-        padding: 4px;
-        margin-bottom: 12px;
-        border-radius: 18px;
-        color: #fff;
-        font-size: 26px;
-        font-weight: 800;
-        background: linear-gradient(145deg, #ffb7b2, #b7e7f7);
-        box-shadow: 0 14px 28px rgba(163, 106, 102, 0.26), inset 0 1px 0 rgba(255, 255, 255, 0.75);
-        overflow: hidden;
+        width: 100vw;
+        height: 100dvh;
+        padding: 18px;
       }
 
-      .brand-mark img {
+      .phone-shell {
+        position: relative;
+        width: min(430px, 100vw);
+        height: min(932px, 100dvh);
+        overflow: hidden;
+        border: 1px solid rgba(255, 255, 255, 0.82);
+        border-radius: 34px;
+        background: #fcf8f7;
+        box-shadow: var(--soft-shadow), inset 0 1px 0 rgba(255, 255, 255, 0.74);
+      }
+
+      .app-frame {
+        display: block;
         width: 100%;
         height: 100%;
-        object-fit: cover;
-        border-radius: 15px;
-      }
-
-      h1 {
-        margin: 0;
-        font-size: 24px;
-        line-height: 1.2;
-        letter-spacing: 0;
-      }
-
-      .subtitle {
-        margin: 8px 0 0;
-        color: var(--muted);
-        font-size: 13px;
-        line-height: 1.6;
-      }
-
-      .controls {
-        display: grid;
-        gap: 10px;
-        padding: 16px;
-      }
-
-      .search {
-        width: 100%;
-        height: 44px;
         border: 0;
-        outline: 0;
-        border-radius: 999px;
-        padding: 0 16px;
-        color: var(--text);
-        background: rgba(255, 255, 255, 0.7);
-        box-shadow: inset 5px 5px 12px rgba(123, 91, 78, 0.08), inset -5px -5px 12px rgba(255, 255, 255, 0.92);
+        background: #fcf8f7;
       }
 
-      .tabs {
-        display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 8px;
-      }
-
-      .tab-button {
-        height: 38px;
-        border: 0;
-        border-radius: 999px;
-        color: var(--muted);
-        background: rgba(255, 255, 255, 0.62);
-        cursor: pointer;
-        transition: transform 0.18s ease, background 0.18s ease, color 0.18s ease;
-      }
-
-      .tab-button:active,
-      .page-button:active,
-      .toolbar-button:active {
-        transform: scale(0.96);
-      }
-
-      .tab-button.active {
-        color: #fff;
-        background: linear-gradient(145deg, var(--primary), var(--primary-strong));
-        box-shadow: 0 10px 22px rgba(163, 106, 102, 0.2);
-      }
-
-      .page-list {
-        overflow: auto;
-        padding: 4px 12px 18px;
-      }
-
-      .section-title {
-        margin: 14px 10px 8px;
-        color: var(--muted);
-        font-size: 12px;
-        font-weight: 700;
-      }
-
-      .page-button {
-        width: 100%;
-        border: 0;
-        display: grid;
-        grid-template-columns: 34px minmax(0, 1fr) auto;
-        align-items: center;
-        gap: 10px;
-        margin: 7px 0;
-        padding: 10px;
-        border-radius: 20px;
-        color: var(--text);
-        text-align: left;
-        background: transparent;
-        cursor: pointer;
-        transition: transform 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
-      }
-
-      .page-button:hover,
-      .page-button.active {
-        background: rgba(255, 255, 255, 0.84);
-        box-shadow: 0 10px 22px rgba(132, 96, 78, 0.09);
-      }
-
-      .page-index {
-        display: grid;
-        place-items: center;
-        width: 34px;
-        height: 34px;
-        border-radius: 14px;
-        color: var(--primary-strong);
-        font-size: 12px;
-        font-weight: 800;
-        background: linear-gradient(145deg, rgba(255, 183, 178, 0.82), rgba(183, 231, 247, 0.62));
-      }
-
-      .page-title {
-        overflow: hidden;
-        font-size: 14px;
-        font-weight: 700;
-        white-space: nowrap;
-        text-overflow: ellipsis;
-      }
-
-      .page-folder {
-        color: var(--muted);
-        font-size: 11px;
-        font-weight: 700;
-      }
-
-      .preview-area {
-        min-width: 0;
-        display: grid;
-        grid-template-rows: auto minmax(0, 1fr);
-        gap: 16px;
-      }
-
-      .topbar {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 16px;
-        padding: 16px 18px;
-        border: 1px solid var(--line);
-        border-radius: 28px;
-        background: var(--panel);
-        box-shadow: var(--shadow);
-        backdrop-filter: blur(20px);
-      }
-
-      .current-title {
-        margin: 0;
-        font-size: 20px;
-        line-height: 1.3;
-      }
-
-      .current-meta {
-        margin-top: 4px;
-        color: var(--muted);
-        font-size: 13px;
-      }
-
-      .toolbar {
-        display: flex;
-        gap: 10px;
-        flex-wrap: wrap;
-        justify-content: flex-end;
-      }
-
-      .toolbar-button {
-        min-height: 40px;
-        border: 0;
-        border-radius: 999px;
-        padding: 0 14px;
-        color: var(--text);
-        text-decoration: none;
+      .download-app {
+        position: absolute;
+        z-index: 5;
+        top: calc(72px + env(safe-area-inset-top));
+        right: 14px;
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        background: rgba(255, 255, 255, 0.78);
-        box-shadow: 0 9px 20px rgba(132, 96, 78, 0.09);
-        cursor: pointer;
+        gap: 6px;
+        min-height: 38px;
+        padding: 0 12px;
+        border: 1px solid rgba(255, 255, 255, 0.82);
+        border-radius: 999px;
+        color: #6b3836;
+        text-decoration: none;
+        font-size: 12px;
+        font-weight: 900;
+        background:
+          radial-gradient(ellipse at 32% 18%, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0) 42%),
+          linear-gradient(145deg, rgba(255, 238, 234, 0.96), rgba(255, 197, 190, 0.9));
+        box-shadow:
+          0 12px 24px rgba(135, 79, 76, 0.12),
+          inset 0 1px 0 rgba(255, 255, 255, 0.82),
+          inset 0 -4px 8px rgba(135, 79, 76, 0.05);
+        backdrop-filter: blur(18px);
+        -webkit-tap-highlight-color: transparent;
+        transition: transform 180ms ease, box-shadow 180ms ease;
       }
 
-      .toolbar-button.primary {
-        color: #fff;
-        background: linear-gradient(145deg, var(--primary), var(--primary-strong));
+      .download-app:active {
+        transform: scale(0.95);
+        box-shadow:
+          0 8px 18px rgba(135, 79, 76, 0.1),
+          inset 2px 3px 8px rgba(135, 79, 76, 0.08);
       }
 
-      .stage {
-        min-height: 0;
-        display: grid;
-        place-items: center;
-        padding: 20px;
-        border: 1px solid var(--line);
-        border-radius: 34px;
-        background: rgba(255, 255, 255, 0.46);
-        box-shadow: var(--soft-shadow);
-        overflow: auto;
+      .download-app .material-symbols-outlined {
+        font-size: 18px;
       }
 
-      .phone-frame {
-        width: min(430px, 100%);
-        height: min(880px, calc(100vh - 154px));
-        min-height: 620px;
-        padding: 12px;
-        border-radius: 42px;
-        background: linear-gradient(145deg, rgba(255, 255, 255, 0.92), rgba(255, 232, 218, 0.86));
-        box-shadow: 0 30px 80px rgba(97, 69, 53, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+      .h5-toast {
+        position: fixed;
+        left: 50%;
+        bottom: max(28px, env(safe-area-inset-bottom));
+        z-index: 20;
+        max-width: min(320px, calc(100vw - 40px));
+        padding: 12px 16px;
+        border: 1px solid rgba(255, 255, 255, 0.72);
+        border-radius: 999px;
+        color: #5f3937;
+        background: rgba(255, 250, 248, 0.92);
+        box-shadow: 0 18px 42px rgba(135, 79, 76, 0.16);
+        backdrop-filter: blur(18px);
+        font-size: 13px;
+        font-weight: 850;
+        line-height: 1.45;
+        opacity: 0;
+        pointer-events: none;
+        transform: translate(-50%, 12px) scale(0.98);
+        transition: opacity 180ms ease, transform 180ms ease;
       }
 
-      .phone-frame.desktop-frame {
-        width: min(1180px, 100%);
-        height: min(840px, calc(100vh - 154px));
-        min-height: 620px;
-        border-radius: 32px;
-        background: linear-gradient(145deg, rgba(255, 255, 255, 0.94), rgba(255, 232, 218, 0.76));
+      .h5-toast.is-show {
+        opacity: 1;
+        transform: translate(-50%, 0) scale(1);
       }
 
-      iframe {
-        width: 100%;
-        height: 100%;
-        border: 0;
-        border-radius: 32px;
-        background: #fff;
-        box-shadow: inset 0 0 0 1px rgba(132, 96, 78, 0.08);
-      }
-
-      .desktop-frame iframe {
-        border-radius: 22px;
-      }
-
-      .empty-note {
-        color: var(--muted);
-        padding: 24px;
-        text-align: center;
-      }
-
-      @media (max-width: 980px) {
-        .app-shell {
-          grid-template-columns: 1fr;
-          padding: 12px;
+      @media (max-width: 540px) {
+        .h5-stage {
+          display: block;
+          padding: 0;
         }
 
-        .sidebar {
-          position: relative;
-          top: 0;
-          height: 42vh;
-          min-height: 360px;
+        .phone-shell {
+          width: 100vw;
+          height: 100dvh;
+          border: 0;
+          border-radius: 0;
+          box-shadow: none;
         }
+      }
 
-        .topbar {
-          align-items: flex-start;
-          flex-direction: column;
-        }
-
-        .toolbar {
-          width: 100%;
-          justify-content: flex-start;
-        }
-
-        .stage {
-          padding: 10px;
-        }
-
-        .phone-frame {
-          height: 78vh;
+      @media (min-width: 900px) {
+        .h5-stage::after {
+          content: "本地预览与 H5 / App 共用同一套界面和交互";
+          position: fixed;
+          left: calc(50% + 250px);
+          top: 50%;
+          max-width: 230px;
+          padding: 14px 16px;
+          border: 1px solid var(--line);
+          border-radius: 24px;
+          color: var(--muted);
+          background: rgba(255, 255, 255, 0.72);
+          box-shadow: 0 18px 40px rgba(135, 79, 76, 0.1);
+          backdrop-filter: blur(18px);
+          font-size: 13px;
+          font-weight: 850;
+          line-height: 1.5;
+          transform: translateY(-50%);
         }
       }
     </style>
   </head>
   <body>
-    <main class="app-shell">
-      <aside class="sidebar" aria-label="页面目录">
-        <div class="brand">
-          <div class="brand-mark"><img src="public/assets/yuzu-qbot-crop.png" alt="柚子 3D Q萌 logo" /></div>
-          <h1>柚子</h1>
-          <p class="subtitle">软糯 3D Q 萌财务效率助手。业务页标题以功能为主，品牌露出保持克制。</p>
-        </div>
-        <div class="controls">
-          <input id="searchInput" class="search" type="search" placeholder="搜索页面，例如：发票、任务、风险" />
-          <div class="tabs" role="tablist" aria-label="页面分组">
-            <button id="tabCore" class="tab-button active" type="button">Q萌主线</button>
-            <button id="tabAdmin" class="tab-button" type="button">平台后台</button>
-            <button id="tabAll" class="tab-button" type="button">全部导出</button>
-          </div>
-        </div>
-        <div id="pageList" class="page-list"></div>
-      </aside>
-
-      <section class="preview-area" aria-label="页面预览">
-        <header class="topbar">
-          <div>
-            <h2 id="currentTitle" class="current-title">助手首页</h2>
-            <div id="currentMeta" class="current-meta">ai_4 / code.html</div>
-          </div>
-          <div class="toolbar">
-            <a id="openOriginal" class="toolbar-button" href="#" target="_blank" rel="noreferrer">打开原始页</a>
-            <button id="reloadFrame" class="toolbar-button" type="button">刷新预览</button>
-            <button id="copyPath" class="toolbar-button primary" type="button">复制路径</button>
-          </div>
-        </header>
-        <div class="stage">
-          <div id="frameShell" class="phone-frame">
-            <iframe id="previewFrame" title="Stitch 页面预览"></iframe>
-          </div>
-        </div>
+    <main class="h5-stage">
+      <section class="phone-shell" aria-label="柚子手机端 H5">
+        <iframe class="app-frame" id="appFrame" title="柚子手机端"></iframe>
+        <button class="download-app" id="downloadApp" type="button" title="下载柚子 Android 安装包" aria-label="下载柚子 App 安装包">
+          <span class="material-symbols-outlined" aria-hidden="true">download</span>
+          <span>下载APP</span>
+        </button>
       </section>
     </main>
-
     <script>
-      const corePages = [
-        ["工作台首页", "_36"],
-        ["助手首页", "ai_4"],
-        ["发票首页", "_46"],
-        ["发票拍照", "_26"],
-        ["消息中心", "_58"],
-        ["月报", "_43"],
-        ["财务规划详情", "ai_1"],
-        ["日常记账", "_15"],
-        ["记账明细录入", "_9"],
-        ["账单统计", "_17"],
-        ["资料库", "_21"],
-        ["资料上传", "_38"],
-        ["资料详情", "_32"],
-        ["AI 图片识别", "ocr_1"],
-        ["任务中心", "_20"],
-        ["任务详情", "_52"],
-        ["个人工具箱", "_39"],
-        ["工具", "_51"],
-        ["叠叠消挑战", "sheep_stack"],
-        ["个税测算 Q版", "_49"],
-        ["软糯计算器", "_56"],
-        ["模板详情", "_48"],
-        ["老板汇报生成", "_14"],
-        ["风险详情", "_59"],
-        ["安全与隐私", "_1"],
-        ["角色与场景选择", "_37"],
-        ["登录 Q萌版", "_44"]
-      ];
-
-      const adminPages = [
-        ["后台登录", "admin_login"],
-        ["后台总览", "admin_overview"],
-        ["用户与公司", "admin_companies"],
-        ["材料中心", "admin_materials"],
-        ["AI 任务队列", "admin_ai_queue"],
-        ["模型 Key 配置", "admin_model_keys"],
-        ["知识库", "admin_knowledge"],
-        ["审计日志", "admin_audit"],
-        ["功能开关", "admin_flags"]
-      ];
-
-      const allExports = [
-        ...corePages,
-        ...adminPages,
-        ["免责声明旧版", "_22"],
-        ["空状态旧版", "_11"],
-        ["加载状态旧版", "_2"],
-        ["错误状态旧版", "_54"],
-        ["个人年度财税健康报告", "_24"],
-        ["梦幻空间", "_27"],
-        ["税务计算详情", "_29"]
-      ];
-
+      const appVersion = "20260711c";
+      const defaultFolder = "_44";
+      const validFolderPattern = /^(?:_[0-9]+|ai_[0-9]+|ocr_[0-9]+|sheep_stack|admin_[a-z_]+)$/;
       const legacyRedirects = {
-        "_60": "ai_4",
-        "_13": "_44",
-        "_19": "_46",
-        "_4": "_59",
-        "_7": "_58",
-        "_10": "_39",
-        "_28": "_49",
-        "_30": "_56",
-        "_31": "_56",
-        "_33": "ai_1",
-        "_34": "_49",
-        "_35": "_49",
-        "_45": "ai_1",
-        "_47": "_39",
-        "_50": "ai_1",
-        "ai_2": "ai_4",
-        "ai_3": "_43",
-        "ai_5": "ai_4",
-        "ai_6": "ai_4",
-        "ai_2026_3d_v3": "ai_4",
-        "cpa": "ai_4",
-        "app_logo": "ai_4",
-        "ai_pc": "ai_4",
-        "pc_1": "_44",
-        "pc_2": "_44",
-        "pc_3": "_44",
-        "pc_4": "_44"
+        _60: "ai_4",
+        _13: "_44",
+        _19: "_46",
+        _4: "_59",
+        _7: "_58",
+        _10: "_39",
+        _28: "_49",
+        _30: "_56",
+        _31: "_56",
+        _33: "ai_1",
+        _34: "_49",
+        _35: "_49",
+        _45: "ai_1",
+        _47: "_39",
+        _50: "ai_1",
+        ai_2: "ai_4",
+        ai_3: "_43",
+        ai_5: "ai_4",
+        ai_6: "ai_4",
+        ai_2026_3d_v3: "ai_4",
+        cpa: "ai_4",
+        app_logo: "ai_4",
+        ai_pc: "ai_4",
+        pc_1: "_44",
+        pc_2: "_44",
+        pc_3: "_44",
+        pc_4: "_44"
       };
+
+      const frame = document.getElementById("appFrame");
+      const toast = document.createElement("div");
+      toast.className = "h5-toast";
+      toast.setAttribute("role", "status");
+      toast.setAttribute("aria-live", "polite");
+      document.body.appendChild(toast);
+
+      let toastTimer = 0;
+      function showToast(message) {
+        toast.textContent = message;
+        toast.classList.add("is-show");
+        clearTimeout(toastTimer);
+        toastTimer = window.setTimeout(() => toast.classList.remove("is-show"), 2800);
+      }
 
       function normalizeFolder(folder) {
-        if (!folder) return "ai_4";
-        return legacyRedirects[folder] || folder;
+        const clean = String(folder || "").replace(/^#/, "").trim();
+        const redirected = legacyRedirects[clean] || clean || defaultFolder;
+        return validFolderPattern.test(redirected) ? redirected : defaultFolder;
       }
 
-      const requestedFolder = new URLSearchParams(location.search).get("page") || location.hash.replace("#", "");
-
-      const state = {
-        mode: adminPages.some(([, folder]) => folder === normalizeFolder(requestedFolder)) ? "admin" : "core",
-        selectedFolder: normalizeFolder(requestedFolder),
-        query: ""
-      };
-
-      const pageList = document.getElementById("pageList");
-      const frame = document.getElementById("previewFrame");
-      const frameShell = document.getElementById("frameShell");
-      const currentTitle = document.getElementById("currentTitle");
-      const currentMeta = document.getElementById("currentMeta");
-      const openOriginal = document.getElementById("openOriginal");
-      const searchInput = document.getElementById("searchInput");
-      const tabCore = document.getElementById("tabCore");
-      const tabAdmin = document.getElementById("tabAdmin");
-      const tabAll = document.getElementById("tabAll");
-      const assetVersion = Date.now().toString();
-
-      function srcFor(folder, version = assetVersion) {
-        return `public/stitch_ai/${folder}/code.html?v=${version}`;
+      function folderFromUrl(url) {
+        const match = String(url || "").match(/\/stitch_ai\/([^/]+)\/code\.html/);
+        return match ? normalizeFolder(match[1]) : defaultFolder;
       }
 
-      function cleanSrcFor(folder) {
-        return `public/stitch_ai/${folder}/code.html`;
+      function pageSrc(folder) {
+        return `public/stitch_ai/${normalizeFolder(folder)}/code.html?v=${appVersion}`;
       }
 
-      function pagesForMode() {
-        if (state.mode === "core") return corePages;
-        if (state.mode === "admin") return adminPages;
-        return allExports;
+      function requestedFolder() {
+        const params = new URLSearchParams(location.search);
+        return normalizeFolder(params.get("page") || location.hash);
       }
 
-      function selectedPage() {
-        return allExports.find(([, folder]) => folder === state.selectedFolder) || corePages[0];
+      function openFolder(folder, replace = true) {
+        const normalized = normalizeFolder(folder);
+        frame.src = pageSrc(normalized);
+        if (replace) history.replaceState(null, "", `#${normalized}`);
       }
 
-      function renderList() {
-        const pages = pagesForMode().filter(([title, folder]) => {
-          const text = `${title} ${folder}`.toLowerCase();
-          return text.includes(state.query.toLowerCase().trim());
-        });
+      window.addEventListener("hashchange", () => openFolder(requestedFolder(), false));
 
-        pageList.innerHTML = "";
-
-        if (!pages.length) {
-          const note = document.createElement("div");
-          note.className = "empty-note";
-          note.textContent = "没有找到匹配页面";
-          pageList.appendChild(note);
-          return;
-        }
-
-        const title = document.createElement("div");
-        title.className = "section-title";
-        title.textContent = state.mode === "core" ? "Q萌软糯主线页面" : state.mode === "admin" ? "平台后台页面" : "Stitch 全部导出";
-        pageList.appendChild(title);
-
-        pages.forEach(([pageTitle, folder], index) => {
-          const button = document.createElement("button");
-          button.type = "button";
-          button.className = `page-button ${folder === state.selectedFolder ? "active" : ""}`;
-          button.innerHTML = `
-            <span class="page-index">${String(index + 1).padStart(2, "0")}</span>
-            <span>
-              <span class="page-title">${pageTitle}</span>
-            </span>
-            <span class="page-folder">${folder}</span>
-          `;
-          button.addEventListener("click", () => selectPage(folder));
-          pageList.appendChild(button);
-        });
-      }
-
-      function selectPage(folder) {
-        state.selectedFolder = folder;
-        const [title] = selectedPage();
-        const src = srcFor(folder);
-        frame.src = src;
-        frameShell.classList.toggle("desktop-frame", folder.startsWith("admin_"));
-        currentTitle.textContent = title;
-        currentMeta.textContent = `${folder} / code.html`;
-        openOriginal.href = src;
-        history.replaceState(null, "", `#${folder}`);
-        renderList();
-      }
-
-      function activateTab(mode) {
-        state.mode = mode;
-        tabCore.classList.toggle("active", mode === "core");
-        tabAdmin.classList.toggle("active", mode === "admin");
-        tabAll.classList.toggle("active", mode === "all");
-        renderList();
-      }
-
-      tabCore.addEventListener("click", () => {
-        activateTab("core");
-      });
-
-      tabAdmin.addEventListener("click", () => {
-        activateTab("admin");
-      });
-
-      tabAll.addEventListener("click", () => {
-        activateTab("all");
-      });
-
-      searchInput.addEventListener("input", (event) => {
-        state.query = event.target.value;
-        renderList();
-      });
-
-      document.getElementById("reloadFrame").addEventListener("click", () => {
-        frame.src = srcFor(state.selectedFolder, Date.now().toString());
-      });
-
-      document.getElementById("copyPath").addEventListener("click", async () => {
-        const path = `${location.origin}${location.pathname.replace(/index\.html$/, "")}${cleanSrcFor(state.selectedFolder)}`;
+      frame.addEventListener("load", () => {
         try {
-          await navigator.clipboard.writeText(path);
-          document.getElementById("copyPath").textContent = "已复制";
-          setTimeout(() => (document.getElementById("copyPath").textContent = "复制路径"), 1100);
+          const folder = folderFromUrl(frame.contentWindow.location.href);
+          if (folder && location.hash !== `#${folder}`) {
+            history.replaceState(null, "", `#${folder}`);
+          }
         } catch {
-          prompt("复制页面路径", path);
+          // The frame is same-origin locally and in production; this keeps the shell tolerant.
         }
       });
 
-      activateTab(state.mode);
-      selectPage(state.selectedFolder);
+      document.getElementById("downloadApp").addEventListener("click", async () => {
+        try {
+          const response = await fetch("public/downloads/app-release.json", { cache: "no-store" });
+          const release = response.ok ? await response.json() : null;
+          if (release && release.available && release.url) {
+            window.location.href = release.url;
+            return;
+          }
+        } catch (_) {
+          // Keep the H5 surface usable when release metadata is temporarily unavailable.
+        }
+        showToast("当前可直接使用 H5，安装包上架后这里会自动下载。");
+      });
+
+      openFolder(requestedFolder());
     </script>
   </body>
 </html>

@@ -173,7 +173,7 @@
   <body>
     <main class="h5-stage">
       <section class="phone-shell" aria-label="柚子手机端 H5">
-        <iframe class="app-frame" src="../stitch_ai/_36/code.html?v=20260709g" title="柚子手机端"></iframe>
+        <iframe class="app-frame" id="appFrame" title="柚子手机端"></iframe>
         <button class="download-app" id="downloadApp" type="button" title="下载柚子 Android 安装包" aria-label="下载柚子 App 安装包">
           <span class="material-symbols-outlined" aria-hidden="true">download</span>
           <span>下载APP</span>
@@ -181,6 +181,40 @@
       </section>
     </main>
     <script>
+      const appVersion = "20260711c";
+      const defaultFolder = "_44";
+      const validFolderPattern = /^(?:_[0-9]+|ai_[0-9]+|ocr_[0-9]+|sheep_stack|admin_[a-z_]+)$/;
+      const legacyRedirects = {
+        _60: "ai_4",
+        _13: "_44",
+        _19: "_46",
+        _4: "_59",
+        _7: "_58",
+        _10: "_39",
+        _28: "_49",
+        _30: "_56",
+        _31: "_56",
+        _33: "ai_1",
+        _34: "_49",
+        _35: "_49",
+        _45: "ai_1",
+        _47: "_39",
+        _50: "ai_1",
+        ai_2: "ai_4",
+        ai_3: "_43",
+        ai_5: "ai_4",
+        ai_6: "ai_4",
+        ai_2026_3d_v3: "ai_4",
+        cpa: "ai_4",
+        app_logo: "ai_4",
+        ai_pc: "ai_4",
+        pc_1: "_44",
+        pc_2: "_44",
+        pc_3: "_44",
+        pc_4: "_44"
+      };
+
+      const frame = document.getElementById("appFrame");
       const toast = document.createElement("div");
       toast.className = "h5-toast";
       toast.setAttribute("role", "status");
@@ -195,6 +229,45 @@
         toastTimer = window.setTimeout(() => toast.classList.remove("is-show"), 2800);
       }
 
+      function normalizeFolder(folder) {
+        const clean = String(folder || "").replace(/^#/, "").trim();
+        const redirected = legacyRedirects[clean] || clean || defaultFolder;
+        return validFolderPattern.test(redirected) ? redirected : defaultFolder;
+      }
+
+      function folderFromUrl(url) {
+        const match = String(url || "").match(/\/stitch_ai\/([^/]+)\/code\.html/);
+        return match ? normalizeFolder(match[1]) : defaultFolder;
+      }
+
+      function pageSrc(folder) {
+        return `../stitch_ai/${normalizeFolder(folder)}/code.html?v=${appVersion}`;
+      }
+
+      function requestedFolder() {
+        const params = new URLSearchParams(location.search);
+        return normalizeFolder(params.get("page") || location.hash);
+      }
+
+      function openFolder(folder, replace = true) {
+        const normalized = normalizeFolder(folder);
+        frame.src = pageSrc(normalized);
+        if (replace) history.replaceState(null, "", `#${normalized}`);
+      }
+
+      window.addEventListener("hashchange", () => openFolder(requestedFolder(), false));
+
+      frame.addEventListener("load", () => {
+        try {
+          const folder = folderFromUrl(frame.contentWindow.location.href);
+          if (folder && location.hash !== `#${folder}`) {
+            history.replaceState(null, "", `#${folder}`);
+          }
+        } catch {
+          // Same-origin in local and production; tolerate deployment rewrites.
+        }
+      });
+
       document.getElementById("downloadApp").addEventListener("click", async () => {
         try {
           const response = await fetch("../downloads/app-release.json", { cache: "no-store" });
@@ -208,6 +281,8 @@
         }
         showToast("当前可直接使用 H5，安装包上架后这里会自动下载。");
       });
+
+      openFolder(requestedFolder());
     </script>
   </body>
 </html>

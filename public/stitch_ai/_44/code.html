@@ -251,6 +251,14 @@
       color: rgba(139, 111, 108, 0.62);
     }
 
+    .login-note {
+      margin: 10px 6px 0;
+      color: rgba(139, 111, 108, 0.86);
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1.55;
+    }
+
     .login-button {
       width: 100%;
       height: 54px;
@@ -286,6 +294,62 @@
       color: var(--primary);
       text-decoration: none;
       font-weight: 700;
+    }
+
+    .agreement-sheet {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      display: none;
+      place-items: end center;
+      padding: 18px;
+      background: rgba(57, 41, 39, 0.16);
+      backdrop-filter: blur(10px);
+    }
+
+    .agreement-sheet.is-open {
+      display: grid;
+    }
+
+    .agreement-panel {
+      width: min(100%, 410px);
+      max-height: min(72dvh, 560px);
+      overflow: auto;
+      border-radius: 28px;
+      border: 1px solid rgba(255, 255, 255, 0.86);
+      background: rgba(255, 250, 250, 0.96);
+      box-shadow: 0 28px 72px rgba(135, 79, 76, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.92);
+      padding: 20px;
+    }
+
+    .agreement-panel h2 {
+      margin: 0;
+      color: var(--primary);
+      font-size: 20px;
+      line-height: 1.35;
+    }
+
+    .agreement-panel p,
+    .agreement-panel li {
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 650;
+      line-height: 1.65;
+    }
+
+    .agreement-panel ul {
+      margin: 12px 0 18px;
+      padding-left: 18px;
+    }
+
+    .agreement-close {
+      width: 100%;
+      height: 46px;
+      border: 0;
+      border-radius: 999px;
+      color: #fff;
+      background: linear-gradient(145deg, #a66a66, var(--primary));
+      font-weight: 850;
     }
 
     @keyframes softDrift {
@@ -355,35 +419,47 @@
 
       <section class="hero">
         <div>
-          <div class="bubble">我已经准备好陪你开工啦</div>
+          <div class="bubble">小柚在这儿，今天慢慢来</div>
           <div class="mascot-wrap" aria-hidden="true">
             <span class="mascot-bg"></span>
             <img src="../../assets/yuzu-qbot-cutout.png" alt="" />
           </div>
           <div class="copy">
             <h1>欢迎回来</h1>
-            <p>继续处理任务和资料。</p>
+            <p>手机号一填，小柚就把你的工作台轻轻打开。</p>
           </div>
         </div>
 
         <form class="login-card" action="../_36/code.html">
           <label class="field" for="phone">
             <span class="material-symbols-outlined">phone_iphone</span>
-            <input id="phone" name="phone" autocomplete="tel" inputmode="tel" type="tel" placeholder="请输入手机号" />
+            <input id="phone" name="phone" autocomplete="tel" inputmode="numeric" maxlength="11" pattern="1[3-9][0-9]{9}" type="tel" placeholder="输入手机号" />
           </label>
+          <p class="login-note">不用单独注册，第一次来，也会为你留好专属空间。</p>
           <button class="login-button" type="button">
-            <span>一键登录</span>
+            <span>进入我的工作台</span>
             <span class="material-symbols-outlined">arrow_forward</span>
           </button>
-          <p class="agreements">登录即代表同意 <a href="../_1/code.html">用户协议</a> 与 <a href="../_1/code.html">隐私政策</a></p>
+          <p class="agreements">登录即代表同意 <a href="#" data-agreement="terms">用户协议</a> 与 <a href="#" data-agreement="privacy">隐私政策</a></p>
         </form>
       </section>
     </main>
+    <section class="agreement-sheet" id="agreementSheet" aria-hidden="true">
+      <div class="agreement-panel" role="dialog" aria-modal="true" aria-labelledby="agreementTitle">
+        <h2 id="agreementTitle">用户协议</h2>
+        <div id="agreementBody">
+          <p>小柚会帮你整理财务资料、生成待办和草稿建议。涉及申报、税务口径和关键金额时，请以原始凭证、企业制度和主管机关要求为准。</p>
+          <ul>
+            <li>你提交的手机号用于本机登录状态和个人助手空间识别。</li>
+            <li>你上传或录入的资料会用于识别、整理、生成草稿和提醒。</li>
+            <li>AI 结果是工作辅助，不替代注册会计师、税务师或企业负责人最终复核。</li>
+          </ul>
+        </div>
+        <button class="agreement-close" type="button" data-agreement-close>我知道了</button>
+      </div>
+    </section>
   </div>
   <script src="../../assets/youzi-motion.js?v=20260707"></script>
-  <script src="../../assets/youzi-h5-interactions.js?v=20260709g"></script>
+  <script src="../../assets/youzi-h5-interactions.js?v=20260711c"></script>
 </body>
 </html>
-
-
-

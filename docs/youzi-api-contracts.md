@@ -201,3 +201,33 @@
 - `ai_drafted`: AI 草稿。
 - `confirmed`: 已确认。
 - `overdue`: 已逾期。
+# AI CPA 智囊团复核
+
+## `POST /api/ai/team-review`
+
+请求：
+
+```json
+{
+  "message": "请复核本月增值税申报事项",
+  "history": [],
+  "reasoning_level": "high",
+  "context": {
+    "jurisdiction": "中国大陆",
+    "tax_period": "2026-07",
+    "entity_type": "有限公司",
+    "industry": "软件服务",
+    "taxpayer_type": "一般纳税人",
+    "document_summary": "已上传销项发票和银行流水"
+  }
+}
+```
+
+响应遵循 `docs/youzi-ai-cpa-agent-team.md` 的输出合约。主要交付状态：
+
+- `needs_input`：缺地区、期间、主体或关键材料。
+- `needs_source`：政策敏感问题没有认可来源。
+- `needs_human_review`：申报、处罚、稽查、重大节税或正式交付等高风险事项。
+- `completed`：低风险 AI Agent 交叉复核完成，仍由用户结合原始资料确认。
+
+安全约束：服务端只允许白名单上下文字段进入模型；完整问题和敏感材料不写入审计详情；非结构化模型输出由质量门禁拦截。

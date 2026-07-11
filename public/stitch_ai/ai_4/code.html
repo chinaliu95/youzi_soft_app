@@ -413,6 +413,139 @@
             box-shadow: 0 18px 36px rgba(135, 79, 76, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.88);
         }
 
+        .cpa-team-panel {
+            padding: 1.35rem;
+            border: 1px solid rgba(118, 92, 89, 0.14);
+            border-radius: 2rem;
+            background: rgba(255, 255, 255, 0.9);
+            box-shadow: 0 16px 34px rgba(88, 66, 64, 0.08), inset 0 1px 0 rgba(255,255,255,0.95);
+        }
+
+        .cpa-team-header,
+        .cpa-team-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.85rem;
+        }
+
+        .cpa-team-kicker {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            color: #6f5552;
+            font-size: 0.72rem;
+            font-weight: 800;
+        }
+
+        .cpa-team-risk {
+            flex: 0 0 auto;
+            padding: 0.38rem 0.65rem;
+            border-radius: 999px;
+            background: #eef7f3;
+            color: #356b58;
+            font-size: 0.68rem;
+            font-weight: 800;
+        }
+
+        .cpa-team-risk[data-level="high"],
+        .cpa-team-risk[data-level="needs_human_review"] {
+            background: #fff0ed;
+            color: #9b453d;
+        }
+
+        .cpa-agent-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 0.55rem;
+            margin-top: 1rem;
+        }
+
+        .cpa-agent-row {
+            min-width: 0;
+            display: grid;
+            grid-template-columns: 2rem minmax(0, 1fr) auto;
+            align-items: center;
+            gap: 0.55rem;
+            padding: 0.62rem;
+            border-radius: 1rem;
+            background: rgba(248, 245, 243, 0.82);
+        }
+
+        .cpa-agent-row:first-child {
+            grid-column: 1 / -1;
+        }
+
+        .cpa-agent-icon {
+            width: 2rem;
+            height: 2rem;
+            display: grid;
+            place-items: center;
+            border-radius: 0.75rem;
+            background: #fff;
+            color: #765c59;
+            box-shadow: 0 5px 12px rgba(88, 66, 64, 0.08);
+        }
+
+        .cpa-agent-copy {
+            min-width: 0;
+        }
+
+        .cpa-agent-copy strong,
+        .cpa-agent-copy span {
+            display: block;
+            overflow-wrap: anywhere;
+        }
+
+        .cpa-agent-copy strong {
+            color: #3d2d2b;
+            font-size: 0.75rem;
+        }
+
+        .cpa-agent-copy span {
+            margin-top: 0.1rem;
+            color: #81716f;
+            font-size: 0.65rem;
+        }
+
+        .cpa-agent-state {
+            color: #8b7774;
+            font-size: 0.62rem;
+            font-style: normal;
+            font-weight: 800;
+            white-space: nowrap;
+        }
+
+        .cpa-agent-row[data-status="running"] .cpa-agent-state,
+        .cpa-agent-row[data-status="completed"] .cpa-agent-state {
+            color: #39745f;
+        }
+
+        .cpa-team-footer {
+            align-items: flex-end;
+            margin-top: 1rem;
+            padding-top: 0.9rem;
+            border-top: 1px solid rgba(118, 92, 89, 0.1);
+        }
+
+        .cpa-team-status {
+            margin: 0;
+            color: #6f605e;
+            font-size: 0.72rem;
+            line-height: 1.5;
+        }
+
+        .cpa-team-start {
+            flex: 0 0 auto;
+            min-height: 2.45rem;
+            padding: 0 0.9rem;
+            border-radius: 0.9rem;
+            background: #765c59;
+            color: white;
+            font-size: 0.72rem;
+            font-weight: 800;
+        }
+
         .workflow-header {
             display: flex;
             align-items: flex-start;
@@ -527,9 +660,18 @@
             }
 
             .workflow-card,
+            .cpa-team-panel,
             .bg-white\/88,
             .bg-white\/90 {
                 padding: 1.15rem !important;
+            }
+
+            .cpa-agent-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .cpa-agent-row:first-child {
+                grid-column: auto;
             }
 
             main .space-y-8 > :not([hidden]) ~ :not([hidden]) {
@@ -676,6 +818,31 @@
 </div>
 </div>
 <!-- Reminder Card -->
+<div class="mochi-enter" style="animation-delay: 0.32s;">
+<section class="cpa-team-panel" data-cpa-team-panel aria-labelledby="cpa-team-title">
+<div class="cpa-team-header">
+<div>
+<span class="cpa-team-kicker"><span class="material-symbols-outlined text-base">verified_user</span>AI Agent 专业工作流</span>
+<h3 id="cpa-team-title" class="font-title-md text-lg text-on-surface mt-1">AI CPA 智囊团</h3>
+</div>
+<span class="cpa-team-risk" data-cpa-team-risk data-level="idle">低风险待命</span>
+</div>
+<div class="cpa-agent-grid" aria-label="AI CPA 智囊团成员状态">
+<div class="cpa-agent-row" data-agent-id="orchestrator" data-status="idle"><span class="cpa-agent-icon material-symbols-outlined">account_tree</span><span class="cpa-agent-copy"><strong>总协调 Agent</strong><span>分诊、编排、审计轨迹</span></span><em class="cpa-agent-state">待命</em></div>
+<div class="cpa-agent-row" data-agent-id="accounting_specialist" data-status="idle"><span class="cpa-agent-icon material-symbols-outlined">calculate</span><span class="cpa-agent-copy"><strong>会计核算</strong><span>业务实质与分录草稿</span></span><em class="cpa-agent-state">待命</em></div>
+<div class="cpa-agent-row" data-agent-id="tax_compliance_specialist" data-status="idle"><span class="cpa-agent-icon material-symbols-outlined">gavel</span><span class="cpa-agent-copy"><strong>税务合规</strong><span>税种、期间与申报边界</span></span><em class="cpa-agent-state">待命</em></div>
+<div class="cpa-agent-row" data-agent-id="audit_risk_specialist" data-status="idle"><span class="cpa-agent-icon material-symbols-outlined">policy</span><span class="cpa-agent-copy"><strong>审计风控</strong><span>证据链与异常复核</span></span><em class="cpa-agent-state">待命</em></div>
+<div class="cpa-agent-row" data-agent-id="document_specialist" data-status="idle"><span class="cpa-agent-icon material-symbols-outlined">document_scanner</span><span class="cpa-agent-copy"><strong>票据材料</strong><span>OCR、原件与缺口</span></span><em class="cpa-agent-state">待命</em></div>
+<div class="cpa-agent-row" data-agent-id="policy_researcher" data-status="idle"><span class="cpa-agent-icon material-symbols-outlined">travel_explore</span><span class="cpa-agent-copy"><strong>政策检索</strong><span>权威来源与生效期</span></span><em class="cpa-agent-state">待命</em></div>
+<div class="cpa-agent-row" data-agent-id="quality_reviewer" data-status="idle"><span class="cpa-agent-icon material-symbols-outlined">fact_check</span><span class="cpa-agent-copy"><strong>质量复核</strong><span>交叉检查与交付门禁</span></span><em class="cpa-agent-state">待命</em></div>
+</div>
+<div class="cpa-team-footer">
+<p class="cpa-team-status" data-cpa-team-status aria-live="polite">先核对地区、期间、主体和资料，再给专业草稿。</p>
+<button class="cpa-team-start squishy-active" data-cpa-team-start type="button">启动专业复核</button>
+</div>
+</section>
+</div>
+<!-- Reminder Card -->
 <div class="mochi-enter" style="animation-delay: 0.4s;">
 <div class="bg-white/90 backdrop-blur-md p-6 super-ellipse jelly-shadow border border-white flex items-center gap-5">
 <div class="w-14 h-14 bg-error-container/50 rounded-2xl flex items-center justify-center text-error shadow-inner">
@@ -780,7 +947,7 @@
 <button class="w-11 h-11 flex items-center justify-center text-primary/50 hover:text-primary transition-colors squishy-active">
 <span class="material-symbols-outlined text-2xl">add_circle</span>
 </button>
-<input class="flex-1 bg-transparent border-none focus:ring-0 text-on-surface placeholder:text-on-surface/40 font-body-md text-base py-2 px-1" placeholder="问问关于财税的一切..." type="text"/>
+<input class="flex-1 bg-transparent border-none focus:ring-0 text-on-surface placeholder:text-on-surface/40 font-body-md text-base py-2 px-1" placeholder="交给 AI CPA 智囊团..." type="text"/>
 <button class="w-11 h-11 rounded-full bg-secondary-container/40 text-on-secondary-container flex items-center justify-center hover:bg-secondary-container/60 squishy-active transition-all">
 <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">mic</span>
 </button>
@@ -837,10 +1004,9 @@
 </script>
 <script src="../../assets/yuzu-pet.js?v=20260707-hover"></script>
   <script src="../../assets/youzi-motion.js?v=20260707"></script>
-  <script src="../../assets/youzi-api-client.js?v=20260709g"></script>
-  <script src="../../assets/youzi-h5-interactions.js?v=20260709g"></script>
+  <script src="../../assets/youzi-api-client.js?v=20260711c"></script>
+  <script src="../../assets/youzi-h5-interactions.js?v=20260711c"></script>
 </body></html>
-
 
 
 

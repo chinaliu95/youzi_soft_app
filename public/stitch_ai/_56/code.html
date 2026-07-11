@@ -312,7 +312,7 @@
         const expressionDisplay = document.getElementById('expression');
         const modeTabs = Array.from(document.querySelectorAll('.flex.gap-2.p-1.bg-surface-container button'));
         const keypad = document.querySelector('.grid.grid-cols-4.gap-4.w-full');
-        const formulaCards = Array.from(document.querySelectorAll('.cloud-card.group'));
+        const formulaCards = Array.from(document.querySelectorAll('.mt-4 .grid .cloud-card.group'));
         let expression = '';
         let mode = '标准';
         let taxRate = 0.13;
@@ -324,8 +324,8 @@
                 keys: ['C', '⌫', '%', '÷', '7', '8', '9', '×', '4', '5', '6', '−', '1', '2', '3', '+', '0', '.', '00', '=']
             },
             科学: {
-                helper: [['角度函数', 'sin / cos / tan 按角度计算'], ['幂与开方', '平方、开方、括号组合']],
-                keys: ['C', '⌫', '(', ')', 'sin', 'cos', 'tan', '÷', '√', 'x²', 'π', '×', '7', '8', '9', '−', '4', '5', '6', '+', '1', '2', '3', '=', '0', '.', '±', '%']
+                helper: [['三角函数', '角度 sin / cos / tan'], ['幂与开方', '平方、立方、开方、倒数']],
+                keys: ['C', '⌫', '(', ')', 'sin', 'cos', 'tan', '÷', 'log', 'ln', '√', '×', 'x²', 'x³', 'xʸ', '−', 'π', 'e', '1/x', '+', '7', '8', '9', '=', '4', '5', '6', '%', '1', '2', '3', '.', '0', '00', '±', 'EXP']
             },
             财税: {
                 helper: [['增值税', '含税价、不含税价、税额'], ['薪酬', '个税、社保、公积金快算']],
@@ -346,15 +346,32 @@
             return raw.replace(/×/g, '*').replace(/÷/g, '/').replace(/−/g, '-');
         }
 
+        function normalizeNumberTokens(raw) {
+            return raw.replace(/(?:\d*\.\d+|\d+)/g, (token) => {
+                if (token.includes('.')) {
+                    const [integer, decimal] = token.split('.');
+                    const cleanInteger = (integer || '0').replace(/^0+(?=\d)/, '') || '0';
+                    return `${cleanInteger}.${decimal}`;
+                }
+                return token.replace(/^0+(?=\d)/, '') || '0';
+            });
+        }
+
         function isExpressionComplete(raw) {
-            const text = normalize(raw).trim();
+            const text = normalizeNumberTokens(normalize(raw)).trim();
             return !!text && !/[+\-*/.(]$/.test(text) && /^[0-9+\-*/().\s%]+$/.test(text);
         }
 
         function safeEval(raw) {
-            const normalized = normalize(raw);
+            const normalized = normalizeNumberTokens(normalize(raw));
             if (!isExpressionComplete(normalized)) throw new Error('incomplete');
             return Function(`"use strict"; return (${normalized.replace(/%/g, '/100')})`)();
+        }
+
+        function setCalculatedExpression(value, message = '') {
+            expression = Number.isFinite(value) ? String(value) : '';
+            renderExpression(message);
+            flashResult();
         }
 
         function currentValue() {
@@ -445,13 +462,38 @@
 
         function applyScientific(key) {
             const value = currentValue();
-            if (key === 'π') expression += String(Math.PI);
-            if (key === '√') expression = String(Math.sqrt(Math.max(0, value)));
-            if (key === 'x²') expression = String(value * value);
-            if (key === 'sin') expression = String(Math.sin(value * Math.PI / 180));
-            if (key === 'cos') expression = String(Math.cos(value * Math.PI / 180));
-            if (key === 'tan') expression = String(Math.tan(value * Math.PI / 180));
-            if (key === '±') expression = expression ? (String(expression).startsWith('-') ? expression.slice(1) : '-' + expression) : '-';
+            const degree = value * Math.PI / 180;
+            if (key === 'π') {
+                expression += String(Math.PI);
+                return;
+            }
+            if (key === 'e') {
+                expression += String(Math.E);
+                return;
+            }
+            if (key === 'EXP') {
+                if (!expression || /[+−×÷(]$/.test(expression)) expression += '1';
+                expression += '×10';
+                return;
+            }
+            if (key === 'xʸ') {
+                if (!expression) expression = '0';
+                if (!/[+−×÷(]$/.test(expression)) expression += '**';
+                return;
+            }
+            if (key === '±') {
+                expression = expression ? (String(expression).startsWith('-') ? expression.slice(1) : '-' + expression) : '-';
+                return;
+            }
+            if (key === '√') return setCalculatedExpression(Math.sqrt(Math.max(0, value)), `√(${format(value)})`);
+            if (key === 'x²') return setCalculatedExpression(value * value, `${format(value)} 的平方`);
+            if (key === 'x³') return setCalculatedExpression(value * value * value, `${format(value)} 的立方`);
+            if (key === '1/x') return setCalculatedExpression(value === 0 ? 0 : 1 / value, `${format(value)} 的倒数`);
+            if (key === 'sin') return setCalculatedExpression(Math.sin(degree), `sin(${format(value)}°)`);
+            if (key === 'cos') return setCalculatedExpression(Math.cos(degree), `cos(${format(value)}°)`);
+            if (key === 'tan') return setCalculatedExpression(Math.tan(degree), `tan(${format(value)}°)`);
+            if (key === 'log') return setCalculatedExpression(value > 0 ? Math.log10(value) : 0, `log(${format(value)})`);
+            if (key === 'ln') return setCalculatedExpression(value > 0 ? Math.log(value) : 0, `ln(${format(value)})`);
         }
 
         function applyTax(key) {
@@ -521,12 +563,17 @@
                     renderExpression();
                     return;
                 }
-                const value = safeEval(expression);
-                history.unshift(`${pretty(expression)} = ${format(value)}`);
-                expression = String(value);
-                flashResult();
+                try {
+                    const value = safeEval(expression);
+                    history.unshift(`${pretty(expression)} = ${format(value)}`);
+                    expression = String(value);
+                    flashResult();
+                } catch {
+                    resultDisplay.textContent = '请检查表达式';
+                    return;
+                }
             } else if (['+', '−', '×', '÷'].includes(key)) appendOperator(key);
-            else if (['sin', 'cos', 'tan', '√', 'x²', 'π', '±'].includes(key)) applyScientific(key);
+            else if (['sin', 'cos', 'tan', 'log', 'ln', '√', 'x²', 'x³', 'xʸ', 'π', 'e', '1/x', '±', 'EXP'].includes(key)) applyScientific(key);
             else if (['税率13%', '税率6%', '含税→未税', '未税→含税', '税额', '个税', '社保', '公积金'].includes(key)) {
                 applyTax(key);
                 return;
@@ -542,6 +589,9 @@
         });
 
         formulaCards.forEach((card, index) => {
+            card.setAttribute('role', 'button');
+            card.setAttribute('tabindex', '0');
+            card.dataset.youziBound = 'calculator-formula';
             card.addEventListener('click', () => {
                 const helperKey = mode === '标准' ? (index === 0 ? '⌫' : '%') : mode === '科学' ? (index === 0 ? 'sin' : '√') : (index === 0 ? '含税→未税' : '个税');
                 if (helperKey === '⌫') expression = expression.slice(0, -1);
@@ -553,11 +603,16 @@
                 }
                 renderExpression();
             });
+            card.addEventListener('keydown', (event) => {
+                if (event.key === 'Enter' || event.key === ' ') {
+                    event.preventDefault();
+                    card.click();
+                }
+            });
         });
 
         setMode(mode);
     </script>
   <script src="../../assets/youzi-motion.js?v=20260707"></script>
-  <script src="../../assets/youzi-h5-interactions.js?v=20260709g"></script>
+  <script src="../../assets/youzi-h5-interactions.js?v=20260711c"></script>
 </body></html>
-

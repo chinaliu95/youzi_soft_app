@@ -1,5 +1,13 @@
 # 柚子整改进度记录
 
+## 2026-07-11 身份保存按钮修复
+- 已用独立 Playwright 会话复现用户报告，确认按钮被全局通用反馈接管。
+- 已定位到初始化漏调 `bindRoleSelectPage()`，准备先添加失败合同再修复。
+- 已添加失败合同，确认修复前报 `role selection binder must be called during initialization`。
+- 已在 `init()` 中按正确顺序调用 `bindRoleSelectPage()`，并把缓存版本升级到 `20260711e`。
+- 新增 `bindSavedProfile()`，工作台和助手页使用已保存称呼、账套与当前账期，不再显示预置身份。
+- 真实浏览器复测通过：保存后跳转 `#_36`；显示测试称呼和测试账套；控制台 0 error / 0 warning。
+
 ## 2026-07-11 AI CPA 智囊团
 - 已读取目标会话完整历史并确认最新产品边界。
 - 已读取 CPA AI 工作流、CPA 全团队协作、工程协调、产品、测试、安全、接口和前端相关技能规则。

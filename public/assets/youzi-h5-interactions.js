@@ -1,5 +1,5 @@
 (function () {
-  const appVersion = "20260711c";
+  const appVersion = "20260711e";
   const routeMap = {
     workbench: "_36",
     assistant: "ai_4",
@@ -721,13 +721,16 @@
     if (text) text.textContent = message;
   }
 
-  function assistantTeamContext() {
-    let profile = {};
+  function readSavedProfile() {
     try {
-      profile = JSON.parse(localStorage.getItem("youzi-profile") || "{}") || {};
+      return JSON.parse(localStorage.getItem("youzi-profile") || "null");
     } catch {
-      profile = {};
+      return null;
     }
+  }
+
+  function assistantTeamContext() {
+    const profile = readSavedProfile() || {};
     const now = new Date();
     return {
       jurisdiction: profile.jurisdiction || "中国大陆",
@@ -737,6 +740,28 @@
       taxpayer_type: profile.taxpayerType || "",
       document_summary: profile.accountName ? `当前账套：${profile.accountName}` : ""
     };
+  }
+
+  function bindSavedProfile() {
+    const profile = readSavedProfile();
+    if (!profile || !profile.accountName) return;
+    const now = new Date();
+    const year = now.getFullYear();
+    const month = now.getMonth() + 1;
+    const displayName = profile.displayName || "我";
+    const summary = `${displayName} · ${profile.accountName} · ${month}月账套`;
+    document.querySelectorAll("[data-profile-summary]").forEach((element) => {
+      element.textContent = summary;
+    });
+    document.querySelectorAll("[data-account-summary]").forEach((element) => {
+      element.textContent = `${profile.accountName} · ${year} 年 ${month} 月`;
+    });
+    document.querySelectorAll("[data-account-name]").forEach((element) => {
+      element.textContent = profile.accountName;
+    });
+    document.querySelectorAll("[data-period-name]").forEach((element) => {
+      element.textContent = `${year}年${month}月账套`;
+    });
   }
 
   function setTeamRunning() {
@@ -1839,6 +1864,8 @@
     bindVoiceActions();
     bindBookkeepingPage();
     bindLoginPage();
+    bindRoleSelectPage();
+    bindSavedProfile();
     bindUtilityActions();
     bindGenericFeedback();
     installUnifiedTabBar();

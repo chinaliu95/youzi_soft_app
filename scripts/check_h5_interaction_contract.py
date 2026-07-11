@@ -10,6 +10,7 @@ CALCULATOR = (ROOT / "public" / "stitch_ai" / "_56" / "code.html").read_text(enc
 CAMERA = (ROOT / "public" / "stitch_ai" / "_26" / "code.html").read_text(encoding="utf-8")
 LOGIN = (ROOT / "public" / "stitch_ai" / "_44" / "code.html").read_text(encoding="utf-8")
 ASSISTANT = (ROOT / "public" / "stitch_ai" / "ai_4" / "code.html").read_text(encoding="utf-8")
+WORKBENCH = (ROOT / "public" / "stitch_ai" / "_36" / "code.html").read_text(encoding="utf-8")
 API_CLIENT = (ROOT / "public" / "assets" / "youzi-api-client.js").read_text(encoding="utf-8")
 
 
@@ -69,6 +70,15 @@ def main() -> None:
     require('id="phone"' in LOGIN and 'type="password"' not in LOGIN, "app login must use phone-only login without password fields")
     require("不用单独注册" in LOGIN and "进入我的工作台" in LOGIN, "app login must not present a separate registration flow")
     require("submitPhoneLogin" in TEXT and "youzi-user-onboarded" in TEXT, "phone login interaction must create first-time app access locally")
+    require("function bindRoleSelectPage()" in TEXT, "role selection page must have a dedicated binder")
+    require("bindRoleSelectPage();" in TEXT, "role selection binder must be called during initialization")
+    require(
+        TEXT.index("bindRoleSelectPage();") < TEXT.index("bindGenericFeedback();"),
+        "role selection binder must run before generic feedback",
+    )
+    require("function bindSavedProfile()" in TEXT and "bindSavedProfile();" in TEXT, "saved profile must bind into app pages")
+    require('data-profile-summary' in WORKBENCH, "workbench must expose a profile summary binding target")
+    require('data-account-summary' in WORKBENCH, "workbench must expose an account binding target")
     require("/^1[3-9]\\d{9}$/.test(value)" in TEXT, "phone login must validate mainland China mobile numbers")
     require('body class="capture-ready"' in CAMERA, "invoice capture must open in camera-ready mode")
     require('class="camera-preview"' in CAMERA, "invoice capture must render a live camera preview layer")
